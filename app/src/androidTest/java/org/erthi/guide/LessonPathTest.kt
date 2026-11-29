@@ -4,11 +4,9 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import junit.framework.TestCase
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestRule
-import org.junit.runner.Description
 import org.junit.runner.RunWith
 import org.junit.runners.model.Statement
 
@@ -82,9 +80,15 @@ class LessonPathTest {
         val step2Title = if (arabic) "تدرّب ثم اسأل" else "Practise and ask"
         rule.onNodeWithText(step2Title).assertExists()
         rule.onNodeWithText(prayerTitle).performClick()
-        waitForText(startLesson)
-        scrollTo(startLesson)
-        rule.onNodeWithText(startLesson).assertIsDisplayed()
+        val resume = rule.activity.getString(R.string.lesson_resume)
+        waitForText(resume)
+        scrollTo(resume)
+        rule.onNodeWithText(resume).performClick()
+        waitForText(step3Text)
+        val previous = rule.activity.getString(R.string.previous)
+        scrollTo(previous)
+        rule.onNodeWithText(previous).performClick()
+        waitForText(step2Text)
     }
 
     @Test fun lessonAllDoneBannerShowsWhenBothActivitiesCompleted() {
@@ -94,8 +98,6 @@ class LessonPathTest {
         scrollTo(prayerTitle)
         rule.onNodeWithText(prayerTitle).performClick()
 
-        // Enter lesson mode (lessonStep = 0). With cleared prefs both activities
-        // are undone, so allActivitiesDone = false and step 1 is shown.
         val startLesson = rule.activity.getString(R.string.lesson_start)
         scrollTo(startLesson)
         rule.onNodeWithText(startLesson).performClick()
@@ -115,16 +117,18 @@ class LessonPathTest {
         scrollTo(next)
         rule.onNodeWithText(next).performClick()
 
-        // Step 2 of 3 (lessonStep = 1): QuranReading — no checkbox. Advance step 2 → step 3.
         val step2 = rule.activity.getString(R.string.lesson_step, 2, 3)
         waitForText(step2)
+        val readingFinished = rule.activity.getString(R.string.reading_finished)
+        scrollTo(readingFinished)
+        rule.onNodeWithText(readingFinished).assertIsOff().performClick()
+        rule.onNodeWithText(readingFinished).assertIsOn()
+        val capture = InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/lesson-prayer-reading.png")
+        android.os.ParcelFileDescriptor.AutoCloseInputStream(capture).use { it.readBytes() }
         scrollTo(next)
         rule.onNodeWithText(next).performClick()
 
-        // Step 3 of 3 (lessonStep = 2): only LearningActivityCard(lessons[1]) = prayer:1
-        // is visible. Toggle it. After this toggle allActivitiesDone becomes true while
-        // lessonStep is still >= 0, so the composition immediately replaces the step
-        // counter with the allDone banner.
         val step3 = rule.activity.getString(R.string.lesson_step, 3, 3)
         waitForText(step3)
         scrollTo(activityFinished)

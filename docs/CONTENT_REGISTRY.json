@@ -11,6 +11,22 @@
       "version": "Uthmani 1.1; 16 verbatim verses across 11 modules",
       "sha256": "08f04afce3d58d22f7e487a7cb2f7c75bb3e20ec43d29164bb70079f0cdf0fd5",
       "review_status": "pending"
+    },
+    {
+      "path": "app/src/main/assets/learning-activities.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Original bilingual alpha prompts",
+      "sha256": "5e2a37672196bfdaa884a05cd02a450ecef23a485e38736d6e706ad792eab44c",
+      "review_status": "pending"
+    },
+    {
+      "path": "app/src/main/assets/lesson-paths.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Lesson path schema 1",
+      "sha256": "a28b87c5c262951db9bb0fded88158080cd371a78a0594a4b90e800ac1273fd2",
+      "review_status": "pending"
     }
   ]
 }

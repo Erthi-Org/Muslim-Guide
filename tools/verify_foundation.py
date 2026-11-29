@@ -46,3 +46,31 @@ module_ids = set(re.findall(r'LearningModule\("([^"]+)"', (r/'app/src/main/java/
 assert set(activities) == module_ids
 assert all(len(rows) == 2 and all(len(row) == 4 and all(isinstance(x, str) and x.strip() for x in row) for row in rows) for rows in activities.values())
 print("Offline activities: two bilingual entries per module")
+
+assets = r / 'app/src/main/assets'
+catalog = json.loads((assets / 'lesson-paths.json').read_text())
+assert catalog['schema'] == 1
+assert set(catalog['modules']) == module_ids
+records = [
+    line.split('|', 2) for line in
+    (assets / 'quran/dua-uthmani-1.1.txt').read_text().splitlines()
+    if line and line[0].isdigit()
+]
+verses = {f'{surah}:{ayah}' for surah, ayah, text in records if text}
+assert len(verses) == len(records) == 16
+all_references = []
+for module_id, steps in catalog['modules'].items():
+    assert len(steps) > 1, module_id
+    ids = [step['id'] for step in steps]
+    assert len(ids) == len(set(ids)), module_id
+    assert {step['id'] for step in steps if step['type'] == 'activity'} == {
+        f'{module_id}:{index}' for index in range(len(activities[module_id]))
+    }, module_id
+    for step in steps:
+        assert step['type'] in {'activity', 'reading'}, step
+        if step['type'] == 'reading':
+            references = step['references']
+            assert references and step['id'] == f"{module_id}:read:{references[0]}", step
+            all_references.extend(references)
+assert set(all_references) == verses and len(all_references) == len(verses)
+print('Lesson schema, stable activity IDs and exact Quran reference coverage: PASS')

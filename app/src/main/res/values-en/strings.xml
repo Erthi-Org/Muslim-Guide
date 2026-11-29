@@ -79,4 +79,9 @@
  <string name="lesson_start">Start Lesson</string>
  <string name="lesson_step">Step %1$d of %2$d</string>
  <string name="lesson_all_done">All lesson steps completed</string>
+ <string name="previous">Previous</string>
+ <string name="lesson_resume">Resume lesson</string>
+ <string name="reading_finished">Mark reading complete</string>
+ <string name="lesson_progress">Lesson steps completed: %1$d of %2$d</string>
+ <string name="english_content">This activity is in English</string>
 </resources>

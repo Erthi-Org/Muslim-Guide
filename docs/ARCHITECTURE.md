@@ -5,3 +5,5 @@
 - Bundled assets contain original bilingual activities and a registered Quran excerpt. Activity identifiers use stable module IDs and existing positional identifiers, which are already stored on devices.
 - `guide-learning-v1` and `appearance` are private SharedPreferences stores. Keep existing keys readable during changes. Goals and activity completion represent distinct user actions.
 - Repository source and APK checks run in Android CI. Debug builds support technical testing, with release packaging gated in `app/build.gradle.kts`.
+
+`GuideContentRepository.kt` loads the versioned `lesson-paths.json` asset, localizes activity display and resolves verse references to the unchanged Tanzil asset. Paths use stable step IDs. The `supplications` path contains five steps, while other paths currently contain three. The ViewModel stores per-module cursor and reading confirmations separately from activities and goals, using the existing learning preferences file. An opened lesson advances completion only when the learner explicitly checks a reading or activity.

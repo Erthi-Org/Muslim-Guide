@@ -22,6 +22,9 @@ class ProcessRestartTest {
                         goal("fasting")
                         toggleFinished("fasting")
                         toggleActivity("prayer:0")
+                        val reading = content.paths.getValue("prayer").filterIsInstance<LessonStep.Reading>().single()
+                        saveLessonPosition("prayer", reading)
+                        toggleReading(reading)
                     }
                 }
             }
@@ -31,6 +34,8 @@ class ProcessRestartTest {
                 assertEquals(setOf("fasting"), model.goals)
                 assertEquals(setOf("fasting"), model.finished)
                 assertEquals(setOf("prayer:0"), model.completedActivities)
+                assertEquals("prayer:read:2:43", model.lessonPosition("prayer"))
+                assertEquals(setOf("prayer:read:2:43"), model.readSteps)
             }
             else -> error("Missing restart phase")
         }

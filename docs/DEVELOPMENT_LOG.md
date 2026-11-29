@@ -7,3 +7,9 @@
 - Integration branch `work/release-readiness`, [draft PR #8](https://github.com/Erthi-Org/Muslim-Guide/pull/8). The APK integrity fix was committed at `5e254d2cffd67ac9541ba67a2480dab687b60b06`. Local source checks and twelve APK checker tests passed.
 - The 16 Tanzil records matched the upstream source exactly. See [content review](CONTENT_REVIEW.md) and [requirements](FEATURE_PARITY.md).
 - Existing gaps include fixed step counts, no persisted lesson cursor, positional activity IDs, search coverage limited to module/activity text, no portable progress data, no content pack install, and no accepted religious curriculum or human review.
+
+## Data-driven lessons
+
+- The existing 11 modules now use bundled lesson paths with stable activity and verse step identifiers. The supplications path exercises a different length by giving each existing verse its own step.
+- Previous/next navigation, lesson resume and explicit reading confirmations use private storage. Existing activity and goal identifiers stay readable. Added locale fallback labels and a separate count for completed steps.
+- Local source, schema, reference coverage and APK-checker tests passed. The connected lesson tests exercise reading confirmation and navigation, and process-restart coverage now includes reading and last step. Emulator results and capture are tracked in PR #8.

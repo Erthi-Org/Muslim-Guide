@@ -79,4 +79,9 @@
  <string name="lesson_start">سبق شروع کریں</string>
  <string name="lesson_step">مرحلہ %1$d از %2$d</string>
  <string name="lesson_all_done">سبق کے تمام مراحل مکمل ہو گئے</string>
+ <string name="previous">پچھلا</string>
+ <string name="lesson_resume">سبق جاری رکھیں</string>
+ <string name="reading_finished">مطالعہ مکمل قرار دیں</string>
+ <string name="lesson_progress">سبق کے مکمل مراحل: %1$d از %2$d</string>
+ <string name="english_content">یہ سرگرمی انگریزی میں ہے</string>
 </resources>

@@ -79,4 +79,9 @@
  <string name="lesson_start">Lektion starten</string>
  <string name="lesson_step">Schritt %1$d von %2$d</string>
  <string name="lesson_all_done">Alle Lernschritte abgeschlossen</string>
+ <string name="previous">Zurück zum vorherigen Schritt</string>
+ <string name="lesson_resume">Lektion fortsetzen</string>
+ <string name="reading_finished">Lesen als abgeschlossen markieren</string>
+ <string name="lesson_progress">Abgeschlossene Schritte: %1$d von %2$d</string>
+ <string name="english_content">Diese Aktivität ist auf Englisch</string>
 </resources>

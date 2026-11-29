@@ -79,4 +79,9 @@
  <string name="lesson_start">Dersi başlat</string>
  <string name="lesson_step">%2$d adımdan %1$d</string>
  <string name="lesson_all_done">Tüm ders adımları tamamlandı</string>
+ <string name="previous">Önceki</string>
+ <string name="lesson_resume">Derse devam et</string>
+ <string name="reading_finished">Okumayı tamamlandı olarak işaretle</string>
+ <string name="lesson_progress">Tamamlanan ders adımları: %1$d / %2$d</string>
+ <string name="english_content">Bu etkinlik İngilizcedir</string>
 </resources>

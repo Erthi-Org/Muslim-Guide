@@ -32,7 +32,7 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-004 | P1 | Keep cloud AI workflows outside application integration | Implemented | Git tree | Branch comparison | 5e254d2 / local or PR |
 | MG-005 | P2 | Kotlin, Material 3, Compose, ViewModels and offline startup | Verified | MainActivity; HomeScreen | Build and connected suites | Baseline / see below |
 | MG-006 | P2 | Separate UI, content repository, domain and local persistence | Partial | HomeScreen; GuideModel | Existing connected suite | Baseline / see below |
-| MG-007 | P2 | Versioned, validated content schema independent of UI | Partial | learning-activities.json | Source checks | Baseline / see below |
+| MG-007 | P2 | Versioned, validated content schema independent of UI | Implemented | GuideContentRepository; lesson-paths.json | Schema 1, stable IDs and coverage pass locally | Integration PR #8 |
 
 ## Original curriculum
 
@@ -57,12 +57,12 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-022 | P7 | Render variable-length, data-driven lesson steps | Partial | HomeScreen | Fixed three-step test | Baseline / see below |
-| MG-023 | P7 | Navigate previous/next and resume a step after restart | Partial | HomeScreen; GuideModel | Current tests cover next and recreation | Baseline / see below |
+| MG-022 | P7 | Render variable-length, data-driven lesson steps | Implemented | GuideContentRepository; lesson-paths.json; HomeScreen | Static variable-length catalog checks pass; emulator coverage pending | Integration PR #8 |
+| MG-023 | P7 | Navigate previous/next and resume a step after restart | Implemented | HomeScreen; GuideModel | LessonPathTest and ProcessRestartTest updated; CI pending | Integration PR #8 |
 | MG-024 | P7 | Render text, verses and activities inside paths | Partial | HomeScreen | LessonPathTest | Baseline / see below |
 | MG-025 | P7 | Include licensed lesson media, assessments and review steps where approved | Missing | Content schema; lesson UI | Pending content and tests | — |
 | MG-026 | P8 | Define learning paths, prerequisites and objectives | Partial | HomeScreen | Prayer path exists | Baseline / see below |
-| MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Partial | GuideModel; HomeScreen | Activity and goal tracking separate | Baseline / see below |
+| MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Partial | GuideModel; HomeScreen | Lesson position, reading, activity and goal now distinct; quizzes pending | Integration PR #8 |
 | MG-028 | P8 | Implement multiple choice and true/false | Missing | Learning engine | Pending domain and UI tests | — |
 | MG-029 | P8 | Implement matching and ordering | Missing | Learning engine | Pending domain and UI tests | — |
 | MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Missing | Learning engine; CONTENT_REVIEW | Pending engine and sourced items | — |
@@ -88,7 +88,7 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-045 | P13 | Render licensed inline images and illustrate modules | Partial | HomeScreen; NOTICE | Dashboard art present; lesson media and rights review pending | Baseline / see below |
 | MG-046 | P13 | Confirm media rights and audio scope | Blocked | NOTICE; CONTENT_REVIEW | Rights and editorial review pending | Human or owner |
 | MG-047 | P13 | Support accessible playback, pause, speed, repeat and audio focus if adopted | Missing | Media services | Pending scope and device tests | — |
-| MG-048 | P14 | Persist favorites, goals and activity completion through restart | Verified | GuideModel; ProcessRestartTest | Restart CI | Baseline / see below |
+| MG-048 | P14 | Persist favorites, goals and activity completion through restart | Partial | GuideModel; AppearanceModel | Lesson resume and reading persisted; quizzes and bookmarks pending | Integration PR #8 |
 | MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; AppearanceModel | Settings and activity persistence covered | Baseline / see below |
 | MG-050 | P14 | Import/export local versioned learning progress and optional backup | Missing | Local persistence; PRIVACY | Pending round-trip tests | — |
 | MG-051 | P14 | Migrate and validate progress, survive write failure and confirm deletion | Missing | GuideModel | Pending migration, fault and deletion tests | — |
