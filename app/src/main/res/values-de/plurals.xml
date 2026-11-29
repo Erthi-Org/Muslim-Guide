@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <plurals name="unit_activities">
+  <item quantity="one">%1$d Aktivität</item>
+  <item quantity="other">%1$d Aktivitäten</item>
+ </plurals>
+ <plurals name="unit_verses">
+  <item quantity="one">%1$d Vers</item>
+  <item quantity="other">%1$d Verse</item>
+ </plurals>
+</resources>

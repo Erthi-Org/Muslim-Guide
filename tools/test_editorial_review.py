@@ -59,6 +59,9 @@ class EditorialReviewTest(unittest.TestCase):
         record["hadith"]["translation"]["source"]["license"] = ""
         with self.assertRaisesRegex(ValueError, "license"):
             validate_record(record)
+        record["hadith"]["translation"] = {}
+        with self.assertRaisesRegex(ValueError, "language"):
+            validate_record(record)
 
     def test_revised_asset_gets_new_version_and_pending_decisions(self):
         draft, revised = fixture(), fixture()

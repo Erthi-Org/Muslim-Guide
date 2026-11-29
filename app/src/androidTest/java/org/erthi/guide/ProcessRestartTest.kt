@@ -15,6 +15,30 @@ class ProcessRestartTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val phase = InstrumentationRegistry.getArguments().getString("restartPhase")
         val app = instrumentation.targetContext.applicationContext as Application
+        if (phase == "assessment-seed" || phase == "assessment-verify") {
+            val assessment = LessonStep.Assessment("prayer:quiz:fixture-restart", emptySet())
+            val paths = GuideContentRepository(app.assets).paths.toMutableMap().apply {
+                this["prayer"] = getValue("prayer") + assessment
+            }
+            val snapshot = AtomicFile(File(app.cacheDir, "synthetic-assessment-restart.json"))
+            val store = LearningProgressStore(app, snapshot, "synthetic-assessment-legacy")
+            val expected = LearningProgress(
+                positions = mapOf("prayer" to assessment.id),
+                assessmentAttempts = mapOf(assessment.id to AssessmentAttempt(listOf("red", "")))
+            )
+            if (phase == "assessment-seed") {
+                snapshot.delete()
+                assertTrue(store.save(expected, paths))
+            } else {
+                try {
+                    assertEquals(expected, store.load(paths))
+                    assertTrue(store.load(paths).passedAssessments.isEmpty())
+                } finally {
+                    snapshot.delete()
+                }
+            }
+            return
+        }
         val base = File(app.filesDir, "learning-progress-v1.json")
         val marker = File(app.filesDir, "progress-write-staged")
         val packDirectory = File(app.cacheDir, "interrupted-pack-test")

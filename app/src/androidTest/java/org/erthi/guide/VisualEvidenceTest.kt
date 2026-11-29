@@ -1,6 +1,11 @@
 package org.erthi.guide
 
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
@@ -52,6 +57,17 @@ class VisualEvidenceTest {
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(sourceButton)
             rule.onNode(sourceButton).performClick()
             rule.onNodeWithText(sources).assertIsDisplayed()
+            val locale = rule.activity.resources.configuration.locales[0]
+            val sourceDate = LocalDate.parse(rule.activity.getString(R.string.quran_source_revision_date))
+            val expectedDate = sourceDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+            val date = rule.activity.getString(R.string.quran_source_updated, expectedDate)
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(date))
+            val layouts = mutableListOf<TextLayoutResult>()
+            rule.onNodeWithText(date).performScrollTo().assertIsDisplayed()
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action ->
+                    assertTrue(action(layouts))
+                }
+            assertTrue(layouts.isNotEmpty() && layouts.none { it.hasVisualOverflow })
             capture("sources-${code}-200")
             chooseSetting(rule.activity.getString(R.string.back))
 

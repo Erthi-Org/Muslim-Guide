@@ -111,7 +111,12 @@ class LessonPathTest {
         val title = rule.activity.getString(R.string.supplications)
         scrollTo(title)
         rule.onNodeWithText(title).performClick()
-        val outline = rule.activity.getString(R.string.unit_outline, 2, 3)
+        val resources = rule.activity.resources
+        val outline = resources.getString(
+            R.string.unit_outline,
+            resources.getQuantityString(R.plurals.unit_activities, 2, 2),
+            resources.getQuantityString(R.plurals.unit_verses, 3, 3)
+        )
         scrollTo(outline)
         rule.onNodeWithText(outline).assertExists()
         captureGuideScreen("supplications-outline")

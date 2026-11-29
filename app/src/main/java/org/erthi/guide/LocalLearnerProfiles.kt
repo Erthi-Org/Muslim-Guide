@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.util.AtomicFile
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.InputStream
 import java.util.UUID
 import org.json.JSONArray
 import org.json.JSONObject
@@ -47,6 +48,11 @@ internal class LocalLearnerProfiles(
         write(records)
         true
     }
+
+    fun exportProgress(id: UUID): String? = progress(id)?.toBackup()
+
+    fun restoreProgress(id: UUID, input: InputStream): Boolean =
+        save(id, readLearningBackup(input, paths))
 
     fun delete(id: UUID): Boolean = synchronized(lock) {
         val records = read()

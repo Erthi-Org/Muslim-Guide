@@ -1,8 +1,16 @@
 import java.security.MessageDigest
+import java.time.LocalDate
 import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
+val quranSourceDate = providers.fileContents(rootProject.layout.projectDirectory.file("docs/CONTENT_REGISTRY.json")).asText.map { text ->
+    val registry = JsonSlurper().parseText(text) as Map<*, *>
+    val entries = (registry["entries"] as List<*>).filterIsInstance<Map<*, *>>()
+    val asset = entries.single { it["path"] == "app/src/main/assets/quran/dua-uthmani-1.1.txt" }
+    LocalDate.parse(asset["last_content_change"] as String).toString()
+}
 android {
  namespace = "org.erthi.guide"
  compileSdk = 35
@@ -12,6 +20,7 @@ android {
   targetSdk = 35
   versionCode = 2
   versionName = "0.1.0-alpha.1"
+  resValue("string", "quran_source_revision_date", quranSourceDate.get())
   testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
  }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

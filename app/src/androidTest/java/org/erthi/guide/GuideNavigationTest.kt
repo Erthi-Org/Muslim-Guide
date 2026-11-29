@@ -4,6 +4,7 @@ import android.content.ClipboardManager
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.*
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.ResolvedTextDirection
@@ -232,6 +233,29 @@ class GuideNavigationTest {
         scrollTo("admin@erthi.org")
         rule.onNodeWithText("admin@erthi.org").assertIsDisplayed()
         captureGuideScreen("about-contact")
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun keyboardActivatesTheLibraryAndOfflineSources() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val originalTouchMode = rule.runOnIdle { rule.activity.window.decorView.isInTouchMode }
+        instrumentation.setInTouchMode(false)
+        try {
+            fun activate(label: Int) {
+                val match = hasText(rule.activity.getString(label)) and hasClickAction()
+                val node = rule.onNode(match)
+                node.performSemanticsAction(SemanticsActions.RequestFocus) { request -> assertTrue(request()) }
+                node.assertIsFocused().performKeyInput { pressKey(Key.Enter) }
+            }
+            activate(R.string.library)
+            scrollTo(rule.activity.getString(R.string.sources))
+            activate(R.string.sources)
+            val credit = "CC BY 3.0 · Tanzil Project"
+            scrollTo(credit)
+            rule.onNodeWithText(credit).assertIsDisplayed()
+        } finally {
+            instrumentation.setInTouchMode(originalTouchMode)
+        }
     }
 
     @Test fun libraryShowsOfflineSourceLicensesAndPendingReview() {

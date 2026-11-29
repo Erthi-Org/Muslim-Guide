@@ -15,6 +15,18 @@ for folder in ['values','values-en','values-fr','values-tr','values-ur','values-
  for k,v in t.items():
   assert v.strip(),(folder,k)
   assert sorted(re.findall(r'%\d+\$[ds]',v))==sorted(re.findall(r'%\d+\$[ds]',strings[k])),(folder,k)
+plural_names = {'unit_activities', 'unit_verses'}
+for folder in ['values','values-en','values-fr','values-tr','values-ur','values-in','values-de','values-es']:
+ plurals = ET.parse(r/'app/src/main/res'/folder/'plurals.xml').getroot().findall('plurals')
+ assert len(plurals) == len(plural_names) and {x.attrib['name'] for x in plurals} == plural_names
+ for plural in plurals:
+  categories = {item.attrib['quantity'] for item in plural}
+  assert len(categories) == len(plural) and 'other' in categories
+  if folder == 'values':
+   assert categories == {'zero', 'one', 'two', 'few', 'many', 'other'}
+  for item in plural:
+   value = item.text or ''
+   assert value.strip() and all(token == '%1$d' for token in re.findall(r'%[^\s]+', value))
 manifest=ET.parse(r/'app/src/main/AndroidManifest.xml').getroot()
 assert not manifest.findall('uses-permission'),'No network, recording, location or broad storage permissions allowed in foundation'
 a=manifest.find('application');ns='{http://schemas.android.com/apk/res/android}'

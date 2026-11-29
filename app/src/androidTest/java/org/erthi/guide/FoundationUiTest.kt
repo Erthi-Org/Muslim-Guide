@@ -49,6 +49,18 @@ class FoundationUiTest {
             val title = rule.activity.getString(R.string.settings)
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(title))
             rule.onNodeWithText(title).assertIsDisplayed()
+            val resources = rule.activity.resources
+            listOf(R.plurals.unit_activities, R.plurals.unit_verses).forEach { resource ->
+                val values = listOf(0, 1, 2, 3, 11, 100).map { resources.getQuantityString(resource, it, it) }
+                assertTrue(values.all { it.isNotBlank() && "%" !in it })
+                if (code == "ar") assertEquals(3, values.take(3).distinct().size)
+                if (code == "en") {
+                    assertNotEquals(
+                        resources.getQuantityString(resource, 1, 1),
+                        resources.getQuantityString(resource, 2, 1)
+                    )
+                }
+            }
             // The shell owns this capture and its directory, independently of app uninstall.
             runCatching {
                 val output = InstrumentationRegistry.getInstrumentation().uiAutomation

@@ -40,4 +40,10 @@ run_phase() {
   adb shell "run-as $package sh -c 'test ! -e files/learning-progress-v1.json.new'"
   adb shell run-as "$package" rm files/progress-write-staged
   echo "Last committed progress and pack survived a process stop during staged writes"
+
+  run_phase assessment-seed
+  adb shell am force-stop "$package"
+  test -z "$(adb shell pidof "$package" || true)"
+  run_phase assessment-verify
+  echo "Partial synthetic assessment answers and resume position survived process death"
 } 2>&1 | tee "$report"

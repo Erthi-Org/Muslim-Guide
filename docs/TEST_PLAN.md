@@ -36,3 +36,5 @@ The connected Quran display case finds all 16 registered excerpts through the se
 ### Controlled emulator startup
 
 API 35 runs `tools/compare_emulator_startup.sh` after the stateful checks. It builds the recorded pre-slowdown revision with the same SDK, JDK and Gradle as the candidate. The two APKs share a disposable emulator and signer. The ABBA order uses four batches, one discarded launch per batch, and ten measured process-cold starts per version after a data reset per batch. The report preserves revisions and sample order. Compare its results separately from the independent hosted runs and physical-device acceptance.
+
+The restart harness seeds a separate synthetic assessment snapshot, force-stops the process, then verifies the exact partial answers and resume step before cleaning that fixture. Family fixtures additionally exercise a bounded export/restore for one generated ID while checking the other profile and the last valid snapshot.

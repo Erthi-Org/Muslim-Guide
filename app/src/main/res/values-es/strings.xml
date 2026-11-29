@@ -134,7 +134,7 @@
  <string name="lesson_objectives_practice">Completa las actividades prácticas de la lección.</string>
  <string name="guide_contact_address">admin@erthi.org</string>
  <string name="guide_navigation">Navegación</string>
- <string name="unit_outline">Actividades %1$d · Versículos %2$d</string>
+ <string name="unit_outline">%1$s · %2$s</string>
  <string name="unit_review">Repaso de la unidad</string>
  <string name="step_complete">Completado</string>
  <string name="step_incomplete">Pendiente</string>
@@ -147,4 +147,5 @@
  <string name="audio_stop">Detener audio</string>
  <string name="audio_speed">Velocidad de reproducción %1$s×</string>
  <string name="audio_repeat">Repetir audio</string>
+ <string name="quran_source_updated">Archivo fuente actualizado el %1$s</string>
 </resources>

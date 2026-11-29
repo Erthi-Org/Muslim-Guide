@@ -48,6 +48,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -310,7 +315,11 @@ fun HomeScreen(
                                 modifier = Modifier.fillMaxWidth()) {
                                 Text(stringResource(R.string.unit_review))
                             }
-                            Text(stringResource(R.string.unit_outline, lessons.size, verses.size))
+                            Text(stringResource(
+                                R.string.unit_outline,
+                                pluralStringResource(R.plurals.unit_activities, lessons.size, lessons.size),
+                                pluralStringResource(R.plurals.unit_verses, verses.size, verses.size)
+                            ))
                             lessons.forEach { LearningActivityCard(it, model, language) }
 
                             Button(onClick = { model.goal(detail.id) }, enabled = detail.id !in model.goals) {
@@ -390,6 +399,12 @@ fun HomeScreen(
                             PageTitle(title)
                             Text(stringResource(R.string.source_credit), modifier = Modifier.semantics { heading() })
                             Text("CC BY 3.0 · Tanzil Project")
+                            val locale = LocalConfiguration.current.locales[0]
+                            val revisionDate = LocalDate.parse(stringResource(R.string.quran_source_revision_date))
+                            val formatted = remember(locale, revisionDate) {
+                                revisionDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+                            }
+                            Text(stringResource(R.string.quran_source_updated, formatted))
                             Text(stringResource(R.string.quran_scholarly_pending))
                             Text(stringResource(R.string.activity_source), modifier = Modifier.semantics { heading() })
                             Text("Apache-2.0 · Erthi")

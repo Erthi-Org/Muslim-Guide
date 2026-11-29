@@ -39,7 +39,7 @@ def validate_record(record):
         raise ValueError("Invalid editorial item ID")
     if record["moduleId"] not in SCHEMA["properties"]["moduleId"]["enum"]:
         raise ValueError("Unknown module")
-    if not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*", record["language"]):
+    if not re.fullmatch(SCHEMA["$defs"]["language"]["pattern"], record["language"]):
         raise ValueError("Invalid source language")
     for field in ("type", "difficulty", "status"):
         if record[field] not in SCHEMA["properties"][field]["enum"]:
@@ -61,8 +61,11 @@ def validate_record(record):
         required = set(SCHEMA["properties"]["hadith"]["required"]) - {"gradingSource"}
         require_text(data, sorted(required))
         validate_source(data["gradingSource"])
-        if translation := data.get("translation"):
+        if "translation" in data:
+            translation = data["translation"]
             require_text(translation, ("language", "text"))
+            if not re.fullmatch(SCHEMA["$defs"]["language"]["pattern"], translation["language"]):
+                raise ValueError("Invalid translation language")
             validate_source(translation["source"])
     elif "hadith" in record:
         raise ValueError("Hadith metadata belongs to a hadith record")

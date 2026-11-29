@@ -12,7 +12,7 @@
 
 **الخصوصية والملفات.** افتح «التقدّم ← بيانات التعلّم» لتصدير نسخة JSON أو استعادتها. اختر الملف في منتقي مستندات Android. راجع عملية الاستبدال قبل التأكيد. يمحو تأكيد الحذف بيانات التعلّم داخل التطبيق. احذف النسخ التي صدّرتها من موضع حفظها عند الحاجة. تتبع اللغة والمظهر إعدادات الجهاز والتطبيق. توجد صفحة الخصوصية والمساعدة وحول التطبيق في «المزيد».
 
-**المصادر والحزم.** تعرض «المكتبة ← المصادر» بيانات Tanzil وإرثي والتراخيص. تتيح «حزم المحتوى» تثبيت حزم يقرّها سجل التطبيق. سجل هذه النسخة الاختبارية فارغ.
+**المصادر والحزم.** تعرض «المكتبة ← المصادر» بيانات Tanzil وإرثي والتراخيص وتاريخ تحديث ملف المصدر وفق لغة الواجهة. تتيح «حزم المحتوى» تثبيت حزم يقرّها سجل التطبيق. سجل هذه النسخة الاختبارية فارغ.
 
 ## English
 
@@ -26,7 +26,7 @@
 
 **Privacy and files.** Open **Progress → Learning data** to export or restore a JSON backup through Android's document picker. Review the replacement prompt before confirming. Confirmed deletion clears learning data inside the app. Remove any exported copies from their storage locations as needed. Language and appearance follow the settings on each device. Open **More** for Privacy, Help and About.
 
-**Sources and packs.** Open **Library → Sources** for Tanzil and Erthi notices and licenses. **Content packs** installs bundles allowed by the app registry. The test build currently has an empty approval registry.
+**Sources and packs.** Open **Library → Sources** for Tanzil and Erthi notices, licenses and the localized source-file update date. **Content packs** installs bundles allowed by the app registry. The test build currently has an empty approval registry.
 
 For bilingual reporting and the planned physical-device scenarios, use the [accessibility worksheet](ACCESSIBILITY.md) and [acceptance packet](HUMAN_ACCEPTANCE.md). For build, tests and contributions, see the [repository guide](../README.md), [test plan](TEST_PLAN.md) and [contribution guide](../CONTRIBUTING.md).
 

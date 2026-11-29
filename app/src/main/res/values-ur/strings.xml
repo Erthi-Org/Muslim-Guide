@@ -134,7 +134,7 @@
  <string name="lesson_objectives_practice">سبق کی عملی سرگرمیاں مکمل کریں۔</string>
  <string name="guide_contact_address">admin@erthi.org</string>
  <string name="guide_navigation">نیویگیشن</string>
- <string name="unit_outline">سرگرمیاں %1$d · آیات %2$d</string>
+ <string name="unit_outline">%1$s · %2$s</string>
  <string name="unit_review">یونٹ کا اعادہ</string>
  <string name="step_complete">مکمل</string>
  <string name="step_incomplete">نامکمل</string>
@@ -147,4 +147,5 @@
  <string name="audio_stop">آڈیو بند کریں</string>
  <string name="audio_speed">چلانے کی رفتار %1$s×</string>
  <string name="audio_repeat">آڈیو دہرائیں</string>
+ <string name="quran_source_updated">ماخذ کی فائل کی تازہ کاری %1$s</string>
 </resources>

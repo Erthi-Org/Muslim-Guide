@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <plurals name="unit_activities">
+  <item quantity="zero">لا أنشطة</item>
+  <item quantity="one">نشاط واحد</item>
+  <item quantity="two">نشاطان</item>
+  <item quantity="few">%1$d أنشطة</item>
+  <item quantity="many">%1$d نشاطًا</item>
+  <item quantity="other">%1$d نشاط</item>
+ </plurals>
+ <plurals name="unit_verses">
+  <item quantity="zero">لا آيات</item>
+  <item quantity="one">آية واحدة</item>
+  <item quantity="two">آيتان</item>
+  <item quantity="few">%1$d آيات</item>
+  <item quantity="many">%1$d آيةً</item>
+  <item quantity="other">%1$d آية</item>
+ </plurals>
+</resources>

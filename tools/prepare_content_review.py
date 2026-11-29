@@ -59,6 +59,8 @@ def write_archive(destination, evidence, tracks_dir=None):
         qualifier = {"ar": "values", "id": "values-in"}.get(locale, f"values-{locale}")
         path = f"app/src/main/res/{qualifier}/strings.xml"
         files[path] = (ROOT / path).read_bytes()
+        plural_path = f"app/src/main/res/{qualifier}/plurals.xml"
+        files[plural_path] = (ROOT / plural_path).read_bytes()
         resources[locale] = {
             element.attrib["name"]: "".join(element.itertext())
             for element in ET.fromstring(files[path]).findall("string")
@@ -89,7 +91,7 @@ def write_archive(destination, evidence, tracks_dir=None):
         "linguistic-review": {
             "docs/review/linguistic-track.md", "docs/review/interface-strings.tsv",
             "app/src/main/assets/learning-activities.json",
-            *(path for path in files if path.endswith("/strings.xml")),
+            *(path for path in files if path.endswith(("/strings.xml", "/plurals.xml"))),
         },
         "rights-review": {
             "docs/review/rights-track.md", "docs/CONTENT_REGISTRY.json", "NOTICE.md", "LICENSE",
