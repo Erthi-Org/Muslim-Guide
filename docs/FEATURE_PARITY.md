@@ -11,6 +11,8 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 - PR head `58e296149d5df2e6a2fcd496d36fafc32d6e8425` passed the build, API 26 and 35 suites, compact 200% capture, and reviewer archive. The emulator reports record the checkout SHA `e9b95a6ea7c0546a817f5ba83871b209de781f00`. [Continuation CI and artifacts](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46230251173)
 - Human review is pending for all religious curriculum and accessibility acceptance, regardless of engineering status. Open technical work and its missing verification are listed in the matrix.
 
+- Resumption audit at `dff570b967273fe24f972aee022d4488364b8f4f` confirmed the open draft PR, fixed IDs MG-001–MG-089 and the baseline counts of 45 Verified, 3 Implemented, 22 Partial, 6 Missing and 13 Blocked. The reference run passed build, both emulator APIs and reviewer packaging. [Reference CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46230786124)
+
 ## Original 11 modules
 
 | Stable ID | Arabic interface title | English interface title |
@@ -31,12 +33,12 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-001 | P0 | Audit repository, branches, manifests, source, dependencies and tests | Implemented | DEVELOPMENT_LOG; ARCHITECTURE | Git inspection | Integration audit |
+| MG-001 | P0 | Audit repository, branches, manifests, source, dependencies and tests | Implemented | DEVELOPMENT_LOG; ARCHITECTURE | Resumption audit records branch, manifest, content, dependency and test evidence | Resumption audit |
 | MG-002 | P0 | Freeze requirement scope and publish development evidence | Verified | FEATURE_PARITY; DEVELOPMENT_LOG | Fixed identifiers, status enum, and displayed total are enforced by the source CI check | 58e2961 / run 46230251173 build |
 | MG-003 | P1 | Integrate foundation, PR #7 and reusable later APK tooling | Verified | Git tree; PR #8 | Integrated base and initial lesson work exercised by the complete Android run | a461ffb / run 46210714712 |
 | MG-004 | P1 | Keep cloud AI workflows outside application integration | Verified | Git tree | Git tree inspection found only the Android workflow in the application branch | a461ffb / git tree audit |
 | MG-005 | P2 | Kotlin, Material 3, Compose, ViewModels and offline startup | Verified | MainActivity; HomeScreen | Build and connected suites | Baseline / see below |
-| MG-006 | P2 | Separate UI, content repository, domain and local persistence | Implemented | GuideModel; GuideContentRepository; LearningProgressStore | Module registry and search index extracted; content, state and UI remain independently testable | Integration PR #8 |
+| MG-006 | P2 | Separate UI, content repository, domain and local persistence | Implemented | GuideModel; GuideContentRepository; LearningProgressStore | Architecture audit traces UI entry, asset loading, grading and snapshot persistence; Android test suites exercise each boundary | Integration PR #8 |
 | MG-007 | P2 | Versioned, validated content schema independent of UI | Verified | GuideContentRepository; lesson-paths.json | Schema 1, stable IDs and coverage passed in CI | 9e90e6e / run 46208769230 |
 
 ## Original curriculum
@@ -113,7 +115,7 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Partial | HomeScreen; content assets | UI and content coverage differ | Baseline / see below |
 | MG-061 | P16 | Obtain human native-speaker review | Blocked | ACCESSIBILITY; RELEASE_CHECKLIST | Eight locale reviews pending | Human or owner |
 | MG-062 | P17 | Provide dashboard, library, detail, search, favorites, goals, progress and settings | Verified | HomeScreen; MainActivity | Connected UI suites | Baseline / see below |
-| MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Implemented | AssessmentCard; GuideInformationScreen; HomeScreen | Assessment, sources/licensing, privacy, help, about and contact surfaces; connected test pending | Integration PR #8 |
+| MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Implemented | AssessmentCard; GuideInformationScreen; HomeScreen | GuideNavigationTest checks the offline routes and Erthi address; AssessmentCardTest exercises all formats with synthetic data. Awaiting connected CI for this batch | Integration PR #8 |
 | MG-064 | P17 | Support theme, high contrast, responsive/tablet layouts and state messages | Partial | MainActivity; HomeScreen | Theme, contrast and search-empty coverage | Baseline / see below |
 
 ## Security, stability and verification

@@ -144,7 +144,7 @@ class GuideNavigationTest {
         rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
     }
 
-    @Test fun settingsOpensOfflinePrivacyAndHelp() {
+    @Test fun settingsOpensOfflinePrivacyHelpAndErthiContact() {
         rule.onNodeWithText(rule.activity.getString(R.string.more)).performClick()
         val privacy = rule.activity.getString(R.string.guide_privacy)
         scrollTo(privacy)
@@ -162,6 +162,27 @@ class GuideNavigationTest {
         val searchInstructions = rule.activity.getString(R.string.guide_help_search)
         scrollTo(searchInstructions)
         rule.onNodeWithText(searchInstructions).assertIsDisplayed()
+
+        scrollTo(back)
+        rule.onNodeWithText(back).performClick()
+        val about = rule.activity.getString(R.string.guide_about)
+        scrollTo(about)
+        rule.onNodeWithText(about).performClick()
+        val contact = rule.activity.getString(R.string.guide_contact)
+        scrollTo(contact)
+        rule.onNodeWithText(contact).assertIsDisplayed()
+        scrollTo("admin@erthi.org")
+        rule.onNodeWithText("admin@erthi.org").assertIsDisplayed()
+    }
+
+    @Test fun libraryShowsOfflineSourceLicensesAndPendingReview() {
+        rule.onNodeWithText(rule.activity.getString(R.string.library)).performClick()
+        val sources = rule.activity.getString(R.string.sources)
+        scrollTo(sources)
+        rule.onNodeWithText(sources).performClick()
+        rule.onNodeWithText("CC BY 3.0 · Tanzil Project").assertIsDisplayed()
+        rule.onNodeWithText(rule.activity.getString(R.string.quran_scholarly_pending)).assertIsDisplayed()
+        rule.onNodeWithText("Apache-2.0 · Erthi").assertIsDisplayed()
     }
 
     @Test fun libraryOpensOfflineQuranSupplications() {
