@@ -6,7 +6,7 @@ The owner froze functional expansion and requested the first-release acceptance 
 
 An independent API 26 smoke check verified that a fresh process displayed Arabic after an ADB force-stop. The preceding local suite passed all 49 connected tests. Shipped source files and the manifest remain unchanged in this stabilization pass. The content-review assembly now keeps screenshot metadata separate from lesson metadata when generating per-unit archives with emulator evidence. The archive test covers both together.
 
-The Play target policy requires API 36 for new phone and tablet submissions. Compile and target SDK move to 36 with the existing supported Android Gradle Plugin. API 26 remains the minimum. CI records the built target and verifies 16 KiB APK alignment. Keep the API 26 and 35 instrumented lanes and verify Android 16 system navigation and document behavior as part of acceptance.
+The Play target policy requires API 36 for new phone and tablet submissions. Compile and target SDK move to 36 with the existing supported Android Gradle Plugin. API 26 remains the minimum. CI records the built target and verifies 16 KiB APK alignment. The API 26 and 35 instrumented lanes keep full coverage. The API 35 job also runs navigation, document-contract and viewport smoke cases on Android 16 and uploads their report separately.
 
 ## Multi-question review and independent acceptance
 
