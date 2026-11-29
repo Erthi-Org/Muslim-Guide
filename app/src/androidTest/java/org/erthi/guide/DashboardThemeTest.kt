@@ -28,6 +28,32 @@ class DashboardThemeTest {
         return pixels[1, pixels.height / 2].luminance()
     }
 
+    @Test fun textAndControlColorsMeetContrastTargets() {
+        fun ratio(foreground: androidx.compose.ui.graphics.Color, background: androidx.compose.ui.graphics.Color): Float {
+            val light = foreground.luminance()
+            val dark = background.luminance()
+            return (maxOf(light, dark) + .05f) / (minOf(light, dark) + .05f)
+        }
+        for (dark in listOf(false, true)) for (highContrast in listOf(false, true)) {
+            val scheme = guideColorScheme(dark, highContrast)
+            val textPairs = mapOf(
+                "surface" to (scheme.onSurface to scheme.surface),
+                "surface variant" to (scheme.onSurfaceVariant to scheme.surfaceVariant),
+                "background" to (scheme.onBackground to scheme.background),
+                "primary button" to (scheme.onPrimary to scheme.primary),
+                "primary label" to (scheme.primary to scheme.surface),
+                "selected destination" to (scheme.primary to scheme.primaryContainer),
+                "error label" to (scheme.error to scheme.surface)
+            )
+            for ((role, pair) in textPairs) {
+                val measured = ratio(pair.first, pair.second)
+                assertTrue("$role dark=$dark highContrast=$highContrast ratio=$measured", measured >= 4.5f)
+            }
+            val outline = ratio(scheme.outline, scheme.surface)
+            assertTrue("control outline dark=$dark highContrast=$highContrast ratio=$outline", outline >= 3f)
+        }
+    }
+
     @Test fun highContrastReplacesDashboardBackgroundWithBlackOrWhite() {
         chooseTheme(R.string.light)
         rule.onNodeWithContentDescription(rule.activity.getString(R.string.settings)).performClick()

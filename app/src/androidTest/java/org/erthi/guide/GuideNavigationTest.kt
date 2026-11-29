@@ -48,16 +48,14 @@ class GuideNavigationTest {
         rule.onNode(row).performClick()
         scrollTo(bookmark)
         rule.onNodeWithText(bookmark).assertIsOn()
-        captureGuideScreen("saved-verse")
+        captureGuideScreen("saved-verse", rule.activity.resources.configuration)
         rule.onNodeWithText(bookmark).performClick().assertIsOff()
     }
 
     @Test fun searchDoesNotHideFavoritesAfterReturningFromDetail() {
         rule.onNodeWithText(rule.activity.getString(R.string.app_name)).assertIsDisplayed()
         runCatching {
-            val capture = InstrumentationRegistry.getInstrumentation().uiAutomation
-                .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/guide-home.png")
-            android.os.ParcelFileDescriptor.AutoCloseInputStream(capture).use { it.readBytes() }
+            captureGuideScreen("guide-home", rule.activity.resources.configuration)
         }.onFailure { android.util.Log.w("ErthiUiTest", "Home screenshot capture failed", it) }
         val title = rule.activity.getString(R.string.child)
         rule.onNode(hasSetTextAction()).assertIsDisplayed().performTextInput(title)
@@ -209,7 +207,7 @@ class GuideNavigationTest {
         val privacyCopy = rule.activity.getString(R.string.guide_privacy_device)
         scrollTo(privacyCopy)
         rule.onNodeWithText(privacyCopy).assertIsDisplayed()
-        captureGuideScreen("privacy")
+        captureGuideScreen("privacy", rule.activity.resources.configuration)
 
         val back = rule.activity.getString(R.string.back)
         scrollTo(back)
@@ -220,7 +218,7 @@ class GuideNavigationTest {
         val searchInstructions = rule.activity.getString(R.string.guide_help_search)
         scrollTo(searchInstructions)
         rule.onNodeWithText(searchInstructions).assertIsDisplayed()
-        captureGuideScreen("help")
+        captureGuideScreen("help", rule.activity.resources.configuration)
 
         scrollTo(back)
         rule.onNodeWithText(back).performClick()
@@ -232,7 +230,7 @@ class GuideNavigationTest {
         rule.onNodeWithText(contact).assertIsDisplayed()
         scrollTo("admin@erthi.org")
         rule.onNodeWithText("admin@erthi.org").assertIsDisplayed()
-        captureGuideScreen("about-contact")
+        captureGuideScreen("about-contact", rule.activity.resources.configuration)
     }
 
     @OptIn(ExperimentalTestApi::class)

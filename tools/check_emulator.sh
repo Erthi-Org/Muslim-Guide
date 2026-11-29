@@ -7,7 +7,17 @@ adb shell mkdir -p "$remote_screenshots"
 mkdir -p screenshots
 git rev-parse HEAD > screenshots/TESTED_COMMIT
 printf '%s\n' "$api" > screenshots/ANDROID_API
-trap 'adb pull "$remote_screenshots/." screenshots || true' EXIT
+collect_screenshots() {
+  local marker capture_api locale width height scale
+  adb pull "$remote_screenshots/." screenshots || return
+  for marker in screenshots/*.screen-meta.*; do
+    [[ -f "$marker" ]] || continue
+    IFS=_ read -r capture_api locale width height scale <<< "${marker##*.screen-meta.}"
+    printf '%s\t%s\t%s\t%s\t%s\n' "$capture_api" "$locale" "$width" "$height" "$scale" > "${marker%.screen-meta.*}.tsv"
+    rm -- "$marker"
+  done
+}
+trap collect_screenshots EXIT
 
 gradle :app:connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.notClass=org.erthi.guide.ProcessRestartTest,org.erthi.guide.VisualEvidenceTest,org.erthi.guide.SearchPerformanceTest \

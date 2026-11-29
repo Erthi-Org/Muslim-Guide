@@ -27,6 +27,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -118,9 +125,11 @@ fun HomeScreen(
     }
     val titles = modules.associateWith { stringResource(it.title) }
     val searchIndex = remember(titles, activities, model.content) {
-        GuideSearchIndex(titles, activities, model.content)
+        lazy { GuideSearchIndex(titles, activities, model.content) }
     }
-    val results = remember(query, searchFilter, searchIndex) { searchIndex.find(query, searchFilter) }
+    val results = remember(query, searchFilter, searchIndex) {
+        if (query.isBlank()) GuideSearchResults(modules) else searchIndex.value.find(query, searchFilter)
+    }
     val visible = results.modules
     val activityMatches = results.activities
     val verseMatches = results.verses
@@ -434,7 +443,7 @@ fun HomeScreen(
                         else -> modules
                     }
                     val savedVerses = if (section == "favorites") {
-                        searchIndex.verses.filter { it.verse.reference in model.progress.bookmarks }
+                        model.content.moduleVerses(modules).filter { it.verse.reference in model.progress.bookmarks }
                     } else emptyList()
                     if (list.isEmpty() && savedVerses.isEmpty()) item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -491,6 +500,14 @@ fun HomeScreen(
             OutlinedTextField(
                 value = query, onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+                    .onPreviewKeyEvent { event ->
+                        if (event.key != Key.Tab) return@onPreviewKeyEvent false
+                        if (event.type == KeyEventType.KeyDown) {
+                            val direction = if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next
+                            focusManager.moveFocus(direction)
+                        }
+                        true
+                    }
                     .semantics { traversalIndex = -1f }, singleLine = true,
                 label = { Text(stringResource(R.string.search)) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),

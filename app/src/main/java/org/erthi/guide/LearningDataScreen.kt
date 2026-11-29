@@ -33,7 +33,7 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
     val resolver = LocalContext.current.contentResolver
-    val scope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope { Dispatchers.Main.immediate }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<Int?>(null) }
     var pendingImport by remember { mutableStateOf<LearningProgress?>(null) }

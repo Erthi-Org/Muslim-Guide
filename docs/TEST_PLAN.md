@@ -53,3 +53,11 @@ The 40 warnings in the reference build fall into these groups. The goal summary 
 | Compatibility | One `OldTargetApi` and one `UnusedAttribute` | API 35 is the current verified target. Android 13 and later consume `localeConfig`. AppCompat provides in-app language selection on API 26. |
 | Maintainability | Nine `GradleDependency`, 25 `UnusedResources`, and two `UseKtx` | Upgrades require verification against current resolved pins. Dormant translation keys are retained during editorial review. The two preference writes now use KTX with asynchronous apply. |
 | Security, accessibility, correctness and performance | No warnings with those categories in the reference lint report | Their regression suites and human acceptance continue independently. |
+
+## Document-provider and display fixtures
+
+The instrumentation APK owns a non-exported ContentProvider with platform URI grant support. The app receives its content URI through the OpenDocument contract test boundary, then reads the real cross-process stream using ContentResolver. The grant is issued and revoked by the provider package. The interrupted fixture writes a prefix, revokes the grant and closes the reliable pipe with an error. Each rejected operation compares the on-disk snapshot bytes and confirms that the replacement dialog stays closed. The positive case requires explicit replacement confirmation. The system picker interface and shared-device policy still require their device acceptance cases.
+
+The contrast regression exercises the WCAG relative-luminance ratio for selected text roles and control outlines in the normal and high-contrast palettes. The emulator display script measures 48 dp navigation controls at 100%, 150% and 200% in compact portrait and 150% in landscape. Physical TalkBack, Switch Access and low-vision acceptance use the human worksheet. The device plan records proposed performance thresholds and steps for three hardware tiers.
+
+Capture sidecars record Android API, active BCP 47 locale, app viewport width and height in dp, and font scale. The PNG provides pixel dimensions. The API artifact identifies the tested Git revision. The reviewer bundle keeps the metadata beside its matching capture.

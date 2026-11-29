@@ -3,11 +3,11 @@ package org.erthi.guide
 import androidx.compose.ui.test.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -30,11 +30,7 @@ class VisualEvidenceTest {
         rule.waitForIdle()
     }
 
-    private fun capture(name: String) {
-        val capture = InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/$name.png")
-        android.os.ParcelFileDescriptor.AutoCloseInputStream(capture).use { it.readBytes() }
-    }
+    private fun capture(name: String) = captureGuideScreen(name, rule.activity.resources.configuration)
 
     @Test fun prayerAndSourcesRemainReachableAtDoubleFontScale() {
         assertEquals(2f, rule.activity.resources.configuration.fontScale, 0.05f)
@@ -120,6 +116,24 @@ class VisualEvidenceTest {
             capture("unit-${module.id}-tablet")
             chooseSetting(rule.activity.getString(R.string.back))
         }
+    }
+
+    @Test fun navigationTargetsInCompactAndLandscapeViewports() {
+        val configuration = rule.activity.resources.configuration
+        val enlarged = configuration.fontScale >= 1.5f
+        val destinations = listOf(R.string.progress, R.string.favorites, R.string.home, R.string.library, R.string.more)
+        if (enlarged) {
+            val label = rule.activity.getString(R.string.guide_navigation)
+            rule.onNode(hasText(label) and hasClickAction()).assertHeightIsAtLeast(48.dp).performClick()
+        }
+        for (destination in destinations) {
+            val label = rule.activity.getString(destination)
+            val node = rule.onNode(hasText(label) and hasClickAction())
+            if (enlarged) node.performScrollTo()
+            node.assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        }
+        val orientation = if (configuration.screenWidthDp > configuration.screenHeightDp) "landscape" else "portrait"
+        capture("nav-targets-$orientation-${(configuration.fontScale * 100).toInt()}")
     }
 
 }

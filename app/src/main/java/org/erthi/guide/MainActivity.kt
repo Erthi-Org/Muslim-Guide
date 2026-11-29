@@ -67,19 +67,7 @@ private fun ErthiApp(window: Window, appearance: AppearanceModel = viewModel(), 
         systemBars.isAppearanceLightStatusBars = !dark
         systemBars.isAppearanceLightNavigationBars = !dark
     }
-    val colors = if (dark) darkColorScheme(
-        primary = Color(0xFFE8CE88), onPrimary = Color(0xFF241B04), background = Color(0xFF0B1526),
-        surface = Color(0xFF111E33), onSurface = Color(0xFFF6F3EA), onBackground = Color(0xFFF6F3EA),
-        secondary = Color(0xFF78DDD0), surfaceVariant = Color(0xFF25334B), onSurfaceVariant = Color(0xFFF1EBDD)
-    ) else lightColorScheme(primary = Color(0xFF69500C), background = Color(0xFFFAF7EF), surface = Color(0xFFFAF7EF),
-        onSurface = Color(0xFF111827), onBackground = Color(0xFF111827), secondary = Color(0xFF006A61))
-    val contrasted = if (!appearance.contrast) colors else colors.copy(
-        background = if (dark) Color.Black else Color.White,
-        surface = if (dark) Color.Black else Color.White,
-        onBackground = if (dark) Color.White else Color.Black,
-        onSurface = if (dark) Color.White else Color.Black,
-        onSurfaceVariant = if (dark) Color.White else Color.Black,
-        surfaceVariant = if (dark) Color.Black else Color.White)
+    val contrasted = remember(dark, appearance.contrast) { guideColorScheme(dark, appearance.contrast) }
     MaterialTheme(colorScheme = contrasted) { Surface(Modifier.fillMaxSize()) {
         val nav = rememberNavController()
         NavHost(nav, startDestination = "home") {
@@ -104,6 +92,22 @@ private fun ErthiApp(window: Window, appearance: AppearanceModel = viewModel(), 
             }
         }
     } }
+}
+
+internal fun guideColorScheme(dark: Boolean, highContrast: Boolean): ColorScheme {
+    val colors = if (dark) darkColorScheme(
+        primary = Color(0xFFE8CE88), onPrimary = Color(0xFF241B04), background = Color(0xFF0B1526),
+        surface = Color(0xFF111E33), onSurface = Color(0xFFF6F3EA), onBackground = Color(0xFFF6F3EA),
+        secondary = Color(0xFF78DDD0), surfaceVariant = Color(0xFF25334B), onSurfaceVariant = Color(0xFFF1EBDD)
+    ) else lightColorScheme(primary = Color(0xFF69500C), background = Color(0xFFFAF7EF), surface = Color(0xFFFAF7EF),
+        onSurface = Color(0xFF111827), onBackground = Color(0xFF111827), secondary = Color(0xFF006A61))
+    return if (!highContrast) colors else colors.copy(
+        background = if (dark) Color.Black else Color.White,
+        surface = if (dark) Color.Black else Color.White,
+        onBackground = if (dark) Color.White else Color.Black,
+        onSurface = if (dark) Color.White else Color.Black,
+        onSurfaceVariant = if (dark) Color.White else Color.Black,
+        surfaceVariant = if (dark) Color.Black else Color.White)
 }
 
 @Composable fun PageTitle(text: String) { Text(text, style = MaterialTheme.typography.headlineMedium,

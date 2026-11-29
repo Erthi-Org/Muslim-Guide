@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
+import android.os.Bundle
+import android.os.ResultReceiver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
@@ -19,7 +21,11 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.core.util.AtomicFile
 import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -29,6 +35,7 @@ class DocumentFlowTest {
     private class DocumentRegistry(private val context: Activity) : ActivityResultRegistry(), ActivityResultRegistryOwner {
         override val activityResultRegistry get() = this
         var selected: File? = null
+        var selectedUri: Uri? = null
         var action: String? = null
             private set
         var launches = 0
@@ -40,9 +47,90 @@ class DocumentFlowTest {
             val intent = contract.createIntent(context, input)
             action = intent.action
             launches++
-            val file = selected
-            dispatchResult(requestCode, if (file != null) Activity.RESULT_OK else Activity.RESULT_CANCELED,
-                file?.let { Intent().setData(Uri.fromFile(it)) })
+            val uri = selectedUri ?: selected?.let(Uri::fromFile)
+            dispatchResult(requestCode, if (uri != null) Activity.RESULT_OK else Activity.RESULT_CANCELED,
+                uri?.let { Intent().setData(it) })
+        }
+    }
+
+    private fun changeReadGrant(fixture: BackupFixture, revoke: Boolean = false) {
+        val acknowledged = CountDownLatch(1)
+        val reply = object : ResultReceiver(null) {
+            override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
+                if (resultCode == Activity.RESULT_OK) acknowledged.countDown()
+            }
+        }
+        val host = rule.activity
+        host.startActivity(Intent().setClassName("${host.packageName}.test", BackupFixtureGrantActivity::class.java.name)
+            .putExtra("fixture", fixture.name).putExtra("revoke", revoke).putExtra("reply", reply))
+        assertTrue("Provider grant callback for $fixture", acknowledged.await(20, TimeUnit.SECONDS))
+        rule.waitForIdle()
+    }
+
+    @Test fun documentProviderGrantsAndBrokenTransfersPreserveTheCommittedBackup() {
+        val file = AtomicFile(File.createTempFile("provider-backup", ".json", rule.activity.cacheDir))
+        file.delete()
+        val app = rule.activity.application as Application
+        val store = LearningProgressStore(app, file, "provider-backup-legacy")
+        val guide = GuideModel(app, store)
+        val previous = LearningProgress(favorites = setOf("prayer"))
+        val documents = DocumentRegistry(rule.activity)
+        try {
+            rule.runOnUiThread { check(guide.replaceProgress(previous)) }
+            rule.setContent {
+                MaterialTheme {
+                    CompositionLocalProvider(LocalActivityResultRegistryOwner provides documents) {
+                        LearningDataScreen(guide) {}
+                    }
+                }
+            }
+            val committed = file.readFully()
+            fun choose(fixture: BackupFixture) {
+                val expectedLaunch = rule.runOnIdle {
+                    documents.selectedUri = fixture.uri
+                    documents.launches + 1
+                }
+                click(R.string.backup_import)
+                rule.runOnIdle {
+                    assertEquals(Intent.ACTION_OPEN_DOCUMENT, documents.action)
+                    assertEquals(expectedLaunch, documents.launches)
+                }
+            }
+            fun assertPreserved() {
+                await(R.string.backup_error)
+                rule.onNode(isDialog()).assertDoesNotExist()
+                rule.runOnIdle { assertEquals(previous, guide.progress) }
+                assertTrue(committed.contentEquals(file.readFully()))
+            }
+            changeReadGrant(BackupFixture.Valid)
+            val resolver = rule.activity.contentResolver
+            resolver.openInputStream(BackupFixture.Valid.uri)!!.use { assertTrue(it.read() >= 0) }
+            changeReadGrant(BackupFixture.Valid, revoke = true)
+            assertThrows(SecurityException::class.java) { resolver.openInputStream(BackupFixture.Valid.uri)?.close() }
+            choose(BackupFixture.Valid)
+            assertPreserved()
+
+            for (fixture in BackupFixture.entries.filterNot { it == BackupFixture.Valid }) {
+                changeReadGrant(fixture)
+                choose(fixture)
+                assertPreserved()
+                if (fixture == BackupFixture.Interrupted) {
+                    assertThrows(SecurityException::class.java) { resolver.openInputStream(fixture.uri)?.close() }
+                }
+                changeReadGrant(fixture, revoke = true)
+            }
+
+            changeReadGrant(BackupFixture.Valid)
+            choose(BackupFixture.Valid)
+            await(R.string.backup_replace_confirm)
+            assertTrue(committed.contentEquals(file.readFully()))
+            rule.onNode(hasText(text(R.string.backup_replace)) and hasClickAction()).performClick()
+            await(R.string.backup_imported)
+            assertEquals(setOf("2:43"), store.load(guide.content.paths).bookmarks)
+            captureGuideScreen("provider-restore-synthetic", rule.activity.resources.configuration)
+            changeReadGrant(BackupFixture.Valid, revoke = true)
+        } finally {
+            file.delete()
         }
     }
 
@@ -121,7 +209,7 @@ class DocumentFlowTest {
             rule.onNode(hasText(text(R.string.backup_replace)) and hasClickAction()).performClick()
             await(R.string.backup_imported)
             rule.runOnIdle { assertEquals(restored, guide.progress) }
-            captureGuideScreen("learning-data-synthetic")
+            captureGuideScreen("learning-data-synthetic", rule.activity.resources.configuration)
 
             documents.selected = null
             click(R.string.backup_import)
@@ -185,7 +273,7 @@ class DocumentFlowTest {
             pickPack(documents, secondFile)
             await(R.string.pack_installed)
             assertEquals(2, store.installed().single().version)
-            captureGuideScreen("content-pack-synthetic")
+            captureGuideScreen("content-pack-synthetic", rule.activity.resources.configuration)
 
             click(R.string.pack_remove)
             rule.onNode(hasText(text(R.string.pack_remove)) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()

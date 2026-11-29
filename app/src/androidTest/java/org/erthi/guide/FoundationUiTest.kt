@@ -64,9 +64,7 @@ class FoundationUiTest {
             }
             // The shell owns this capture and its directory, independently of app uninstall.
             runCatching {
-                val output = InstrumentationRegistry.getInstrumentation().uiAutomation
-                    .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/settings-$code.png")
-                android.os.ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes() }
+                captureGuideScreen("settings-$code", rule.activity.resources.configuration)
             }.onFailure { android.util.Log.w("ErthiUiTest", "Screenshot capture failed", it) }
         }
         assertEquals(!before,prefs.getBoolean("contrast",false))

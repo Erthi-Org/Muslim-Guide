@@ -2,7 +2,7 @@
 # Run against the disposable API 35 emulator after other stateful test phases.
 set -euo pipefail
 
-baseline=a4d9420165d32952b9e14921946a123955332921
+baseline=52a4dc355d3c494f02362b72895250bffd30cb48
 package=org.erthi.guide
 report=app/build/emulator-startup-comparison.tsv
 root=$(git rev-parse --show-toplevel)

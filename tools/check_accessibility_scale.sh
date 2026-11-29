@@ -29,3 +29,7 @@ run_visual_case() {
 
 run_visual_case 320x640 2.0 prayerAndSourcesRemainReachableAtDoubleFontScale
 run_visual_case 800x1280 1.0 tabletLibraryOpensAllElevenUnits
+run_visual_case 320x640 1.0 navigationTargetsInCompactAndLandscapeViewports
+run_visual_case 320x640 1.5 navigationTargetsInCompactAndLandscapeViewports
+run_visual_case 640x320 1.5 navigationTargetsInCompactAndLandscapeViewports
+run_visual_case 320x640 2.0 navigationTargetsInCompactAndLandscapeViewports

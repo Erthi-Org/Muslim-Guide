@@ -1,5 +1,28 @@
 # Development log
 
+## Document provider, accessibility and device handoff
+
+This pass starts from `52a4dc355d3c494f02362b72895250bffd30cb48` on `work/release-readiness`, draft PR #8. The fixed scope starts at 62 Verified, 14 Partial and 13 Blocked. Use the published PR head and its CI run for the tested commit, APK, screenshots and current results.
+
+| Partial row | Implemented and evidence | Required test or decision and acceptance owner |
+| --- | --- | --- |
+| MG-008 | Stable unit screens and bilingual review-only introductions and goals | Review public introductions and objectives with the curriculum editor and scholar (external). |
+| MG-009 | 35 stable ordered steps and saved completion across 11 units | Review remaining sources and topic sequences with the curriculum editor and rights reviewer (external). |
+| MG-025 | Synthetic lesson assessments, review and restart | Exercise approved questions and licensed lesson media with the curriculum and rights reviewers (external). |
+| MG-026 | Ordered paths, assessment prerequisites, resume and an acyclic review map | Accept the proposed unit-level objectives and prerequisites with the curriculum owner (external). |
+| MG-030 | Four question formats, feedback, review, retry and restored attempts | Verify reviewed bank sessions and approved feedback with curriculum and scholarly reviewers (engineering and external). |
+| MG-032 | Short offline activities and a child review worksheet | Review instructions and activities with child-suitability specialists and supervising adults (external). |
+| MG-033 | Private generated profiles, isolated snapshots and bounded transfers | Confirm deletion, sharing behavior and public scope with the owner and privacy reviewers (external). |
+| MG-045 | Dashboard illustrations and source notices | Obtain and verify rights-cleared inline lesson imagery with rights and editorial reviewers (external). |
+| MG-047 | Offline playback and synthetic controls with a text alternative | Verify intended deployed media, headset behavior and controls on hardware with scope, rights and accessibility reviewers (external). |
+| MG-053 | Keyboard focus, result live region and a pre-submission answer-review check | Record spoken focus order and announcement duplication with physical-device accessibility reviewers (external). |
+| MG-054 | Keyboard journey through the real lesson UI, assessment controls and retry | Verify navigation, D-pad, TalkBack and Switch Access with device accessibility reviewers (engineering and external). |
+| MG-055 | WCAG ratio assertions on the color scheme and navigation-control size at 100%, 150% and 200% | Inspect visual hierarchy and reachability with low-vision reviewers on phones and tablets (external). |
+| MG-067 | Instrumentation-only ContentProvider with actual grant revocation, interrupted pipe and snapshot comparisons | Test user-visible system picker, representative providers and shared Android devices with the privacy reviewer (external). |
+| MG-082 | Arabic and English workflow notes for Switch Access, keyboard, favorites and review | Walk through the guide on an actual device with user-accessibility reviewers (external). |
+
+The prior API 35 Arabic index build took 43.3 ms in the measured workload. The dashboard now defers full normalization and index construction until a nonblank search. Favorites uses registered verse references directly. The same-runner startup comparison uses the last published baseline. Audit the first-query and controlled launch timings before any further startup tuning. Resume with the D-pad and physical accessibility cases, provider tests on representative shared devices, and the [bilingual owner decisions](review/owner-acceptance.md).
+
 ## Final acceptance pass
 
 Starting point is `fa055ba97ae0c5eda9bdeb0e4de85f91ff77184a` on `work/release-readiness`, draft PR #8. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46262218571) had four successful jobs and 41 connected cases on each Android API. The fixed matrix started this pass with 62 Verified, 14 Partial and 13 Blocked. See the current PR head and its CI run for published build identity and exact package digest.

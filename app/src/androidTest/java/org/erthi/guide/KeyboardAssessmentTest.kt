@@ -78,6 +78,7 @@ class KeyboardAssessmentTest {
                 keepSnapshot = true
                 return
             }
+            rule.onNodeWithText(text(R.string.assessment_answer_review)).assertDoesNotExist()
             submit()
             feedback("choice", correct = false)
             rule.onNodeWithText("Blue").assertIsSelected()
@@ -91,7 +92,11 @@ class KeyboardAssessmentTest {
             activate(R.string.next)
 
             activate("false")
-            activate("true")
+            moveFocusTo(hasText("false"))
+            press(Key.DirectionUp)
+            rule.onNodeWithText("true").assertIsFocused()
+            press(Key.DirectionCenter)
+            rule.onNodeWithText("true").assertIsSelected()
             submit()
             feedback("boolean", correct = true)
             activate(R.string.next)
@@ -111,7 +116,7 @@ class KeyboardAssessmentTest {
             feedback("order", correct = true)
             rule.onNodeWithText("1. One").assertExists()
             rule.onNodeWithText("2. Two").assertExists()
-            captureGuideScreen("assessment-keyboard-synthetic")
+            captureGuideScreen("assessment-keyboard-synthetic", rule.activity.resources.configuration)
 
             activate(R.string.retry)
             activate("One")
@@ -149,14 +154,16 @@ class KeyboardAssessmentTest {
     private fun text(id: Int) = rule.activity.getString(id)
 
     private fun activate(target: SemanticsMatcher) {
+        moveFocusTo(target)
+        press(Key.Enter)
+    }
+
+    private fun moveFocusTo(target: SemanticsMatcher) {
         val activatable = target and hasClickAction() and isEnabled()
         val visited = linkedSetOf<String>()
         repeat(70) {
             val focused = rule.onAllNodes(isFocused()).fetchSemanticsNodes()
-            if (focused.any(activatable::matches)) {
-                press(Key.Enter)
-                return
-            }
+            if (focused.any(activatable::matches)) return
             visited += focused.mapNotNull { node ->
                 node.config.getOrNull(SemanticsProperties.Text)?.joinToString()
                     ?: node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()

@@ -157,7 +157,7 @@ class LessonPathTest {
         )
         scrollTo(outline)
         rule.onNodeWithText(outline).assertExists()
-        captureGuideScreen("supplications-outline")
+        captureGuideScreen("supplications-outline", rule.activity.resources.configuration)
         val start = rule.activity.getString(R.string.lesson_start)
         scrollTo(start)
         rule.onNodeWithText(start).performClick()
@@ -210,9 +210,7 @@ class LessonPathTest {
         scrollTo(readingFinished)
         rule.onNodeWithText(readingFinished).assertIsOff().performClick()
         rule.onNodeWithText(readingFinished).assertIsOn()
-        val capture = InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/lesson-prayer-reading.png")
-        android.os.ParcelFileDescriptor.AutoCloseInputStream(capture).use { it.readBytes() }
+        captureGuideScreen("lesson-prayer-reading", rule.activity.resources.configuration)
         scrollTo(next)
         rule.onNodeWithText(next).performClick()
 
@@ -265,7 +263,7 @@ class LessonPathTest {
         clickText(rule.activity.getString(R.string.back))
         val completed = rule.activity.getString(R.string.step_complete)
         rule.onNode(hasText(reference) and hasText(completed) and hasClickAction()).assertIsDisplayed()
-        captureGuideScreen("prayer-unit-review")
+        captureGuideScreen("prayer-unit-review", rule.activity.resources.configuration)
         clickText(rule.activity.getString(R.string.back))
 
         clickText(rule.activity.getString(R.string.lesson_resume))

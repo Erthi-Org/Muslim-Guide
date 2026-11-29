@@ -41,6 +41,7 @@ def write_archive(destination, evidence, tracks_dir=None):
                      "docs/review/item-decision.md", "docs/review/item.schema.json",
                      "docs/review/linguistic-track.md", "docs/review/rights-track.md",
                      "docs/review/acceptance-track.md", "docs/review/scope-proposals.md",
+                     "docs/review/owner-acceptance.md", "docs/review/device-performance.md",
                      "docs/RELEASE_GATES.md",
                      "docs/ACCESSIBILITY.md", "docs/WORK_PROFILE.md", "PRIVACY.md",
                      "app/src/main/res/drawable-nodpi/guide_reference.jpg",
@@ -55,12 +56,14 @@ def write_archive(destination, evidence, tracks_dir=None):
         json.dumps(lesson_metadata(ROOT), ensure_ascii=False, indent=2) + "\n"
     ).encode()
     resources = {}
+    resource_paths = {}
     for locale in ("ar", "en", "fr", "tr", "ur", "id", "de", "es"):
         qualifier = {"ar": "values", "id": "values-in"}.get(locale, f"values-{locale}")
         path = f"app/src/main/res/{qualifier}/strings.xml"
         files[path] = (ROOT / path).read_bytes()
         plural_path = f"app/src/main/res/{qualifier}/plurals.xml"
         files[plural_path] = (ROOT / plural_path).read_bytes()
+        resource_paths[locale] = {path, plural_path}
         resources[locale] = {
             element.attrib["name"]: "".join(element.itertext())
             for element in ET.fromstring(files[path]).findall("string")
@@ -76,6 +79,13 @@ def write_archive(destination, evidence, tracks_dir=None):
                 raise ValueError(f"API {api} screenshots are missing")
             for image in images:
                 files[f"screenshots/API-{api}/{image.name}"] = image.read_bytes()
+                metadata = image.with_suffix(".tsv")
+                if not metadata.exists():
+                    raise ValueError(f"Missing capture metadata for API {api}: {image.name}")
+                row = metadata.read_text().strip().split("\t")
+                if len(row) != 5 or row[0] != str(api) or not row[1]:
+                    raise ValueError(f"Invalid capture metadata for API {api}: {image.name}")
+                files[f"screenshots/API-{api}/{metadata.name}"] = metadata.read_bytes()
     files["REVIEW_STATUS.txt"] = (
         f"Tested repository revision: {revision}\n"
         f"Emulator evidence included: {'yes' if evidence else 'no'}\n"
@@ -108,6 +118,11 @@ def write_archive(destination, evidence, tracks_dir=None):
     }
     for name, paths in tracks.items():
         write_zip(tracks_dir / f"{name}.zip", {path: files[path] for path in common | paths})
+    for locale, paths in resource_paths.items():
+        locale_paths = common | paths | {"docs/review/linguistic-track.md"}
+        locale_archive = {path: files[path] for path in locale_paths}
+        locale_archive["LOCALE.txt"] = f"Interface locale: {locale}\nAcceptance: pending\n".encode()
+        write_zip(tracks_dir / f"language-{locale}.zip", locale_archive)
 
 
 def write_zip(destination, files):

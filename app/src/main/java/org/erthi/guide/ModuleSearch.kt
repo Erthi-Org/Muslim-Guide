@@ -59,6 +59,9 @@ internal enum class SearchFilter(val label: Int) {
 }
 
 internal data class VerseMatch(val module: LearningModule, val verse: QuranVerse)
+internal fun GuideContentRepository.moduleVerses(modules: Collection<LearningModule>): List<VerseMatch> =
+    modules.flatMap { module -> versesInModule(module.id).map { VerseMatch(module, it) } }
+
 internal data class ActivityMatch(val module: LearningModule, val index: Int, val activity: LearningActivity)
 internal data class GuideSearchResults(
     val modules: List<LearningModule>,
@@ -84,11 +87,9 @@ internal class GuideSearchIndex(
             )
         }
     }
-    val verses = titles.keys.flatMap { module ->
-        content.versesInModule(module.id).map { VerseMatch(module, it) }
-    }
     private data class IndexedVerse(val hit: VerseMatch, val reference: IndexedText, val text: IndexedText)
 
+    val verses = content.moduleVerses(titles.keys)
     private val verseIndex = verses.map {
         IndexedVerse(it, IndexedText(it.verse.reference), IndexedText(indexVerseText(it.verse.text)))
     }
