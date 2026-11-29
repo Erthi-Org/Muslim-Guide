@@ -1,0 +1,72 @@
+package org.erthi.guide
+
+import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+
+class GuideModel(app: Application) : AndroidViewModel(app) {
+    internal val content = GuideContentRepository(app.assets)
+    private val store = LearningProgressStore(app.getSharedPreferences("guide-learning-v1", 0))
+    internal var progress by mutableStateOf(store.load(content.paths))
+        private set
+    val favorites: Set<String> get() = progress.favorites
+    val goals: Set<String> get() = progress.goals
+    val finished: Set<String> get() = progress.finishedGoals
+    val completedActivities: Set<String> get() = progress.completedActivities
+    internal val readSteps: Set<String> get() = progress.completedReadings
+    internal var saveError by mutableStateOf(false)
+        private set
+
+    internal fun replaceProgress(updated: LearningProgress): Boolean {
+        if (updated == progress) return true
+        saveError = !store.save(updated, content.paths.keys)
+        if (!saveError) progress = updated
+        return !saveError
+    }
+
+    internal fun dismissSaveError() { saveError = false }
+
+    internal fun lessonPosition(moduleId: String): String? = progress.positions[moduleId]
+
+    internal fun saveLessonPosition(moduleId: String, step: LessonStep) {
+        replaceProgress(progress.copy(positions = progress.positions + (moduleId to step.id)))
+    }
+
+    internal fun toggleReading(step: LessonStep.Reading) {
+        replaceProgress(progress.copy(completedReadings = readSteps.toggled(step.id)))
+    }
+
+    internal fun toggleBookmark(reference: String) {
+        replaceProgress(progress.copy(bookmarks = progress.bookmarks.toggled(reference)))
+    }
+
+    internal fun markAssessmentPassed(step: LessonStep.Assessment) {
+        replaceProgress(progress.copy(passedAssessments = progress.passedAssessments + step.id))
+    }
+
+    internal fun isCompleted(step: LessonStep): Boolean = when (step) {
+        is LessonStep.Activity -> step.id in completedActivities
+        is LessonStep.Reading -> step.id in readSteps
+        is LessonStep.Assessment -> step.id in progress.passedAssessments
+    }
+
+    fun toggleActivity(id: String) {
+        replaceProgress(progress.copy(completedActivities = completedActivities.toggled(id)))
+    }
+
+    fun toggleFinished(id: String) {
+        if (id in goals) replaceProgress(progress.copy(finishedGoals = finished.toggled(id)))
+    }
+
+    fun favorite(id: String) {
+        if (id in content.paths) replaceProgress(progress.copy(favorites = favorites.toggled(id)))
+    }
+
+    fun goal(id: String) {
+        if (id in content.paths) replaceProgress(progress.copy(goals = goals + id))
+    }
+}
+
+private fun Set<String>.toggled(id: String): Set<String> = if (id in this) this - id else this + id
