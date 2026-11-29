@@ -52,3 +52,5 @@
 - Inspection exposed mid-word wrapping in the five-tab bar at 200%. Enlarged fonts now use a full-width button and a scrollable destination menu. The 200% scenario exercises this entry point.
 
 - Status and navigation bar icon contrast now follow the app's chosen theme, with Android theme assertions. AGP configuration disables creation of production release variants while the review gate is active.
+
+- [Android run 46210277672](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46210277672) passed on PR head `d6d0d4c72ddadb9f0dd40f884537a22efb2f355b`. Both emulator artifacts and the revision-matched content review archive are available. Independent inspection of its Debug APK confirmed the package ID, app-local AndroidX permission, signature, 80-component SBOM and registered content digests.

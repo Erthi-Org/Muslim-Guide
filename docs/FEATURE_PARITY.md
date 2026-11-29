@@ -1,11 +1,12 @@
 # Requirements and engineering evidence
 
-Engineering verification is **26/89 (29.2%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
+Engineering verification is **27/89 (30.3%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
 
 - Baseline is PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6`, with successful build, API 26 and API 35 jobs. Every baseline claim refers to that tested revision. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520)
 - Integration branch is `work/release-readiness`, based on the PR #7 head plus reusable tooling from PR #6. The APK check commit is `5e254d2cffd67ac9541ba67a2480dab687b60b06`. Its local source checks and 12 APK checker regression tests passed. See [integration PR](https://github.com/Erthi-Org/Muslim-Guide/pull/8) and [development log](DEVELOPMENT_LOG.md).
 - Integration revision `9e90e6e2638109838a2c9faf8794628961e74f8b` passed the Debug build, lint, unit tests, APK packaging checks and both emulator jobs. [Integration evidence](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46208769230)
 - PR head `3e4839950da17a7202839b0efe8b4ba6df803771` passed the Debug build, both emulator jobs and the 200% font case. The captures name the checked-out merge revision `bf0df17ea745cbb0b664fef4ec4da25593e68dd3`. [Integration CI and artifacts](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46209725162)
+- PR head `d6d0d4c72ddadb9f0dd40f884537a22efb2f355b` passed the build, API 26/35 and review packet jobs. [CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46210277672) · [Review packet](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46210277672/artifacts/15289057539)
 - Human review is pending for all religious curriculum and accessibility acceptance, regardless of engineering status. Open technical work and its missing verification are listed in the matrix.
 
 ## Original 11 modules
@@ -136,7 +137,7 @@ Engineering verification is **26/89 (29.2%)**. The denominator is the fixed orig
 | MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Partial | app/build.gradle.kts; Android workflow | Debug runtime CycloneDX generated; independent dependency verification pending | Integration PR #8 |
 | MG-077 | P21 | Generate Debug APK SHA-256 and verify debug signature | Verified | Android workflow | Build job passed | Baseline / see below |
 | MG-078 | P21 | Verify redistribution rights for artwork, fonts, translations and media | Blocked | NOTICE; CONTENT_REVIEW | Rights acceptance pending | Human or owner |
-| MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Implemented | CONTENT_REVIEW; prepare_content_review.py | Exact source package and CI screenshot revision matching; human review pending | Integration PR #8 |
+| MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Verified | CONTENT_REVIEW; prepare_content_review.py | Review archive produced from source digests and matching API 26/35 captures | d6d0d4c / run 46210277672 |
 | MG-080 | P22 | Obtain scholarly and editorial decisions across all educational material | Blocked | CONTENT_REVIEW | Human review pending | Human or owner |
 | MG-081 | P23 | Maintain developer, build, contributing, privacy and source documentation | Partial | README; CONTRIBUTING; PRIVACY; TEST_PLAN | Build process and source links present | Integration audit |
 | MG-082 | P23 | Complete Arabic/English user, family, teacher, TalkBack and data guides | Missing | Documentation | Pending features and human workflow validation | — |
