@@ -189,7 +189,7 @@ fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideM
         modules.flatMap { module ->
             val readings = model.content.paths.getValue(module.id).filterIsInstance<LessonStep.Reading>()
             model.content.verses(readings.flatMap { it.references }).map { verse ->
-                VerseMatch(module, verse, indexSearchText(verse.text))
+                VerseMatch(module, verse, indexVerseText(verse.text))
             }
         }
     }

@@ -12,7 +12,9 @@ class ModuleSearchTest {
 
     @Test fun findsLocalizedVerseReferencesAndArabicText() {
         assertTrue(matchesModuleQuery("14:40", "١٤:٤٠"))
-        assertTrue(matchesModuleQuery("ٱلسَّمَـٰوَٰتِ", "ٱلسموات"))
+        val verse = indexVerseText("ٱلسَّمَـٰوَٰتِ")
+        assertTrue(matchesIndexedQuery(verse, indexSearchText("السماوات")))
+        assertTrue(matchesIndexedQuery(verse, indexSearchText("السموت")))
         assertFalse(matchesModuleQuery("14:40", "ً"))
     }
 
