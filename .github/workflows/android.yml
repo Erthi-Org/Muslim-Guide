@@ -152,22 +152,23 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            adb shell wm size 800x1280
-            adb shell wm density 200
+            # A phone viewport keeps the orientation requests in GuideNavigationTest effective on Android 16.
+            adb shell wm size 480x800
+            adb shell wm density 160
             adb shell mkdir -p /data/local/tmp/erthi-screenshots
-            gradle :app:connectedDebugAndroidTest --dependency-verification strict --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=org.erthi.guide.DocumentFlowTest,org.erthi.guide.GuideNavigationTest,org.erthi.guide.VisualEvidenceTest#navigationTargetsInCompactAndLandscapeViewports
             mkdir -p android-16-evidence
-            cp -a app/build/outputs/androidTest-results/connected android-16-evidence/
+            if [ -d app/build/outputs/androidTest-results/connected ]; then mv app/build/outputs/androidTest-results/connected android-35-connected; fi
             git rev-parse HEAD > android-16-evidence/TESTED_COMMIT
             adb shell getprop ro.build.version.sdk | tr -d '\r' > android-16-evidence/ANDROID_API
             grep -Fx '36' android-16-evidence/ANDROID_API
+            gradle :app:connectedDebugAndroidTest --dependency-verification strict --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=org.erthi.guide.DocumentFlowTest,org.erthi.guide.GuideNavigationTest,org.erthi.guide.VisualEvidenceTest#navigationTargetsInCompactAndLandscapeViewports; result=$?; if [ -d app/build/outputs/androidTest-results/connected ]; then cp -a app/build/outputs/androidTest-results/connected android-16-evidence/; fi; exit "$result"
       - name: Android 16 smoke report
-        if: ${{ matrix.api == 35 }}
+        if: ${{ always() && matrix.api == 35 }}
         uses: actions/upload-artifact@v4
         with:
           name: android-16-smoke
           path: android-16-evidence/
-          if-no-files-found: error
+          if-no-files-found: ignore
   content-review-packet:
     runs-on: ubuntu-latest
     timeout-minutes: 8
