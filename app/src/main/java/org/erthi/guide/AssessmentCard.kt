@@ -32,6 +32,7 @@ internal fun AssessmentCard(
     englishFallback: Boolean,
     passed: Boolean,
     attempt: AssessmentAttempt,
+    standaloneActions: Boolean = true,
     onAttemptChanged: (AssessmentAttempt) -> Unit
 ) {
     val ordering = question.type == AssessmentType.Ordering
@@ -92,10 +93,12 @@ internal fun AssessmentCard(
                 }
             }
         }
-        Button(modifier = Modifier.testTag("assessment-submit"),
-            enabled = result == null && question.canGrade(answers),
-            onClick = { onAttemptChanged(activeAttempt.copy(submitted = true)) }) {
-            Text(stringResource(R.string.assessment_check))
+        if (standaloneActions) {
+            Button(modifier = Modifier.testTag("assessment-submit"),
+                enabled = result == null && question.canGrade(answers),
+                onClick = { onAttemptChanged(activeAttempt.copy(submitted = true)) }) {
+                Text(stringResource(R.string.assessment_check))
+            }
         }
         val feedback = when (result) {
             true -> question.feedback?.correct ?: stringResource(R.string.assessment_correct)
@@ -118,7 +121,7 @@ internal fun AssessmentCard(
                 })
             }
         }
-        if (result != null || answers.any { it.isNotEmpty() }) {
+        if (standaloneActions && (result != null || answers.any { it.isNotEmpty() })) {
             TextButton(modifier = Modifier.testTag("assessment-retry"),
                 onClick = { onAttemptChanged(question.emptyAttempt()) }) { Text(stringResource(R.string.retry)) }
         }

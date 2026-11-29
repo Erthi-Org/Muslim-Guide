@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">Hapus paket %1$s dari perangkat ini?</string>
  <string name="pack_removed">Paket dihapus.</string>
  <string name="assessment_check">Periksa jawaban</string>
+ <string name="assessment_session_submit">Kirim jawaban</string>
+ <string name="assessment_session_score">Skor: %1$d dari %2$d</string>
  <string name="assessment_undo_last">Batalkan pilihan terakhir</string>
  <string name="assessment_answer_review">Jawaban yang benar</string>
  <string name="assessment_correct">Jawaban benar.</string>

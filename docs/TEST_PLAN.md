@@ -65,3 +65,14 @@ Capture sidecars record Android API, active BCP 47 locale, app viewport width an
 The local-storage suite also injects ENOSPC after a partial real staged-file write. It checks exact pre-existing bytes, deletion of the staging file and a successful retry. No filesystem is filled by the test.
 
 The assessment keyboard case covers leaving the search field for the destination bar and uses D-pad Up and Center to change and select an answer. It checks that the correct-response review heading is absent before submission.
+
+
+## Multi-question session and document export
+
+The connected review test covers question ordering, navigation before submission, answer editing, whole-round grading, correct-response visibility after submission, retry and on-screen history. A separate ADB case waits for the active instrumentation process to save a partially answered session, force-stops that process while the review screen is still mounted, and then opens the persisted session in a new process. The test completes the round and checks a single completion milestone. Other cases reject stale concurrent updates, malformed or incompatible records and changes to catalog order.
+
+The provider fixture adds an unsupported backup schema case and exports through a real ContentResolver descriptor in the provider package. The test verifies the exported backup and rejects a subsequent write open after the OS write grant is removed.
+
+The search diagnostic records ten paired first-query samples with and without index construction for each of Arabic and English. The comparison measures index and lookup time in an instrumented process and retains the existing 500-query verification. Rendering and user-perceived timing need their own device measurements.
+
+Capture metadata now also includes the app theme, pixel dimensions read from the PNG, and the capture scenario. The artifact's tested revision applies to each row. Synthetic captures remain confined to instrumentation artifacts.

@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">%1$s paketi bu cihazdan kaldırılsın mı?</string>
  <string name="pack_removed">Paket kaldırıldı.</string>
  <string name="assessment_check">Yanıtı kontrol et</string>
+ <string name="assessment_session_submit">Yanıtları gönder</string>
+ <string name="assessment_session_score">Sonuç: %2$d soruda %1$d doğru</string>
  <string name="assessment_undo_last">Son seçimi geri al</string>
  <string name="assessment_answer_review">Doğru yanıt</string>
  <string name="assessment_correct">Doğru yanıt.</string>

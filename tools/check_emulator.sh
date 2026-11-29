@@ -8,14 +8,25 @@ mkdir -p screenshots
 git rev-parse HEAD > screenshots/TESTED_COMMIT
 printf '%s\n' "$api" > screenshots/ANDROID_API
 collect_screenshots() {
-  local marker capture_api locale width height scale
   adb pull "$remote_screenshots/." screenshots || return
-  for marker in screenshots/*.screen-meta.*; do
-    [[ -f "$marker" ]] || continue
-    IFS=_ read -r capture_api locale width height scale <<< "${marker##*.screen-meta.}"
-    printf '%s\t%s\t%s\t%s\t%s\n' "$capture_api" "$locale" "$width" "$height" "$scale" > "${marker%.screen-meta.*}.tsv"
-    rm -- "$marker"
-  done
+  python3 - <<'PY'
+from pathlib import Path
+from struct import unpack
+
+directory = Path("screenshots")
+for marker in sorted(directory.glob("*.screen-meta.*")):
+    scenario, raw = marker.name.split(".screen-meta.", 1)
+    fields = raw.split("_")
+    if len(fields) != 6:
+        raise ValueError(f"Invalid capture marker: {marker.name}")
+    with (directory / f"{scenario}.png").open("rb") as png:
+        header = png.read(24)
+    if not header.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"):
+        raise ValueError(f"Invalid capture PNG: {scenario}")
+    width, height = unpack(">II", header[16:24])
+    (directory / f"{scenario}.tsv").write_text("\t".join(fields + [str(width), str(height), scenario]) + "\n")
+    marker.unlink()
+PY
 }
 trap collect_screenshots EXIT
 

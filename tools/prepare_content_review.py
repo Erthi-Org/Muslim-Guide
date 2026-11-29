@@ -52,9 +52,8 @@ def write_archive(destination, evidence, tracks_dir=None):
         if hashlib.sha256(content).hexdigest() != entry["sha256"]:
             raise ValueError(f"Registered content changed: {entry['path']}")
         files[entry["path"]] = content
-    files["docs/review/lesson-metadata.json"] = (
-        json.dumps(lesson_metadata(ROOT), ensure_ascii=False, indent=2) + "\n"
-    ).encode()
+    metadata = lesson_metadata(ROOT)
+    files["docs/review/lesson-metadata.json"] = encode_json(metadata)
     resources = {}
     resource_paths = {}
     for locale in ("ar", "en", "fr", "tr", "ur", "id", "de", "es"):
@@ -83,7 +82,7 @@ def write_archive(destination, evidence, tracks_dir=None):
                 if not metadata.exists():
                     raise ValueError(f"Missing capture metadata for API {api}: {image.name}")
                 row = metadata.read_text().strip().split("\t")
-                if len(row) != 5 or row[0] != str(api) or not row[1]:
+                if len(row) != 9 or row[0] != str(api) or row[-1] != image.stem:
                     raise ValueError(f"Invalid capture metadata for API {api}: {image.name}")
                 files[f"screenshots/API-{api}/{metadata.name}"] = metadata.read_bytes()
     files["REVIEW_STATUS.txt"] = (
@@ -123,6 +122,21 @@ def write_archive(destination, evidence, tracks_dir=None):
         locale_archive = {path: files[path] for path in locale_paths}
         locale_archive["LOCALE.txt"] = f"Interface locale: {locale}\nAcceptance: pending\n".encode()
         write_zip(tracks_dir / f"language-{locale}.zip", locale_archive)
+    curriculum = json.loads(files["docs/review/curriculum.json"])
+    for unit in curriculum["units"]:
+        module = unit["id"]
+        steps = [record for record in metadata["lessons"] if record["moduleId"] == module]
+        source_paths = {record["source"]["path"] for record in steps}
+        unit_paths = common | source_paths | {"docs/CONTENT_REGISTRY.json", "docs/CONTENT_POLICY.md", "NOTICE.md"}
+        unit_paths.update(name for name in files if name.startswith("screenshots/") and
+                          Path(name).stem == f"unit-{module}-tablet")
+        unit_archive = {path: files[path] for path in unit_paths}
+        unit_archive["docs/review/unit.json"] = encode_json({"unit": unit, "lessons": steps})
+        write_zip(tracks_dir / f"unit-{module}.zip", unit_archive)
+
+
+def encode_json(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 
 def write_zip(destination, files):

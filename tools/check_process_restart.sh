@@ -59,4 +59,6 @@ run_phase() {
   printf '%s\n' "$result"
   grep -Eq 'OK \(1 test\)' <<< "$result"
   echo "The keyboard assessment resumed its previous selection after force-stop"
+
+  bash tools/check_review_session_restart.sh
 } 2>&1 | tee "$report"

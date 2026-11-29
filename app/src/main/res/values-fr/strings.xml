@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">Supprimer le pack %1$s de cet appareil ?</string>
  <string name="pack_removed">Pack supprimé.</string>
  <string name="assessment_check">Vérifier la réponse</string>
+ <string name="assessment_session_submit">Envoyer les réponses</string>
+ <string name="assessment_session_score">Résultat : %1$d sur %2$d</string>
  <string name="assessment_undo_last">Annuler le dernier choix</string>
  <string name="assessment_answer_review">Réponse correcte</string>
  <string name="assessment_correct">Bonne réponse.</string>

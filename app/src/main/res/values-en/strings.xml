@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">Remove pack %1$s from this device?</string>
  <string name="pack_removed">Pack removed.</string>
  <string name="assessment_check">Check answer</string>
+ <string name="assessment_session_submit">Submit answers</string>
+ <string name="assessment_session_score">Score: %1$d of %2$d</string>
  <string name="assessment_undo_last">Undo last choice</string>
  <string name="assessment_answer_review">Correct response</string>
  <string name="assessment_correct">Correct answer.</string>

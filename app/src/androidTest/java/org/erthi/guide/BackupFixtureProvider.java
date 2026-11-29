@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -18,7 +19,8 @@ public final class BackupFixtureProvider extends ContentProvider {
 
     static boolean supports(Uri uri) {
         if (!AUTHORITY.equals(uri.getAuthority()) || uri.getPathSegments().size() != 1) return false;
-        return Arrays.asList("Valid", "Truncated", "Malformed", "Oversized", "Duplicate", "Interrupted")
+        return Arrays.asList("Valid", "Truncated", "Malformed", "Oversized", "Duplicate", "Interrupted",
+            "Incompatible", "Export")
             .contains(uri.getLastPathSegment());
     }
 
@@ -26,7 +28,15 @@ public final class BackupFixtureProvider extends ContentProvider {
 
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        if (!"r".equals(mode) || !supports(uri)) throw new FileNotFoundException();
+        if (!supports(uri)) throw new FileNotFoundException();
+        if ("Export".equals(uri.getLastPathSegment())) {
+            File output = new File(getContext().getCacheDir(), "fixture-export.json");
+            if ("r".equals(mode)) return ParcelFileDescriptor.open(output, ParcelFileDescriptor.MODE_READ_ONLY);
+            if ("wt".equals(mode)) return ParcelFileDescriptor.open(output, ParcelFileDescriptor.MODE_WRITE_ONLY
+                | ParcelFileDescriptor.MODE_CREATE | ParcelFileDescriptor.MODE_TRUNCATE);
+            throw new FileNotFoundException();
+        }
+        if (!"r".equals(mode)) throw new FileNotFoundException();
         try {
             ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createReliablePipe();
             new Thread(() -> writeFixture(uri, pipe[1]), "fixture-backup-stream").start();
@@ -56,6 +66,9 @@ public final class BackupFixtureProvider extends ContentProvider {
                     break;
                 case "Duplicate":
                     stream.write(VALID.replace("[\"2:43\"]", "[\"2:43\",\"2:43\"]").getBytes(StandardCharsets.UTF_8));
+                    break;
+                case "Incompatible":
+                    stream.write(VALID.replace("\"schema\":1", "\"schema\":2").getBytes(StandardCharsets.UTF_8));
                     break;
                 case "Oversized":
                     byte[] chunk = new byte[4096];

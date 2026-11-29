@@ -110,7 +110,7 @@ class DocumentFlowTest {
             choose(BackupFixture.Valid)
             assertPreserved()
 
-            for (fixture in BackupFixture.entries.filterNot { it == BackupFixture.Valid }) {
+            for (fixture in BackupFixture.entries - setOf(BackupFixture.Valid, BackupFixture.Export)) {
                 changeReadGrant(fixture)
                 choose(fixture)
                 assertPreserved()
@@ -129,6 +129,21 @@ class DocumentFlowTest {
             assertEquals(setOf("2:43"), store.load(guide.content.paths).bookmarks)
             captureGuideScreen("provider-restore-synthetic", rule.activity.resources.configuration)
             changeReadGrant(BackupFixture.Valid, revoke = true)
+
+            val export = BackupFixture.Export
+            changeReadGrant(export)
+            try {
+                rule.runOnIdle { documents.selectedUri = export.uri }
+                click(R.string.backup_export)
+                await(R.string.backup_exported)
+                rule.runOnIdle { assertEquals(Intent.ACTION_CREATE_DOCUMENT, documents.action) }
+                val exported = readLearningBackup(requireNotNull(resolver.openInputStream(export.uri)), guide.content.paths)
+                assertEquals(store.load(guide.content.paths), exported)
+                captureGuideScreen("provider-export-synthetic", rule.activity.resources.configuration)
+            } finally {
+                changeReadGrant(export, revoke = true)
+            }
+            assertThrows(SecurityException::class.java) { resolver.openOutputStream(export.uri)?.close() }
         } finally {
             file.delete()
         }

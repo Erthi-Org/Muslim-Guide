@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">¿Quitar el paquete %1$s de este dispositivo?</string>
  <string name="pack_removed">Paquete eliminado.</string>
  <string name="assessment_check">Comprobar respuesta</string>
+ <string name="assessment_session_submit">Enviar respuestas</string>
+ <string name="assessment_session_score">Resultado: %1$d de %2$d</string>
  <string name="assessment_undo_last">Deshacer la última selección</string>
  <string name="assessment_answer_review">Respuesta correcta</string>
  <string name="assessment_correct">Respuesta correcta.</string>

@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">کیا اس آلے سے پیک %1$s ہٹائیں؟</string>
  <string name="pack_removed">پیک ہٹا دیا گیا۔</string>
  <string name="assessment_check">جواب چیک کریں</string>
+ <string name="assessment_session_submit">جوابات جمع کریں</string>
+ <string name="assessment_session_score">نتیجہ: %2$d میں سے %1$d</string>
  <string name="assessment_undo_last">آخری انتخاب واپس لیں</string>
  <string name="assessment_answer_review">درست جواب</string>
  <string name="assessment_correct">درست جواب۔</string>

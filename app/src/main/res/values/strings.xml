@@ -113,6 +113,8 @@
  <string name="pack_remove_confirm">إزالة الحزمة %1$s من هذا الجهاز؟</string>
  <string name="pack_removed">تمت إزالة الحزمة.</string>
  <string name="assessment_check">تحقّق من الإجابة</string>
+ <string name="assessment_session_submit">إرسال الإجابات</string>
+ <string name="assessment_session_score">النتيجة: %1$d من %2$d</string>
  <string name="assessment_undo_last">تراجع عن الاختيار الأخير</string>
  <string name="assessment_answer_review">الإجابة الصحيحة</string>
  <string name="assessment_correct">إجابة صحيحة.</string>

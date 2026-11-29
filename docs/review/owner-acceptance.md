@@ -23,3 +23,10 @@ Use the tested revision and SHA-256 manifest from this archive. Record the decis
 نتائج التنفيذ والتحقق الهندسي في المصفوفة. قبول المنهج والمحتوى الشرعي واللغة والحقوق وملاءمة الأطفال والإتاحة والأجهزة قيد المراجعة. إعداد الإصدار المرشح والإنتاج والتوزيع مرهون ببواباته.
 
 Code and engineering evidence are in the requirements matrix. Curriculum, scholarly, linguistic, rights, child suitability, accessibility and device acceptance are pending. Candidate packaging, production and distribution are gated.
+
+
+## بنك الأسئلة وجلسات المراجعة | Question bank and review sessions
+
+تتضمن الحزمة أرشيفًا مستقلًا لكل وحدة مع الخطوات الثابتة وأهداف المراجعة وبصمات المصادر. أثبتت الجلسة الداخلية باستخدام البيانات الاصطناعية حفظ المسودة والمراجعة بعد انقطاع العملية. قبول بنك الأسئلة يتطلب قرارات منفصلة على نص كل سؤال وإجابته وتغذيته الراجعة وحقوقه وإصداره.
+
+Each unit archive contains its stable steps, proposed objectives and source digests. The synthetic internal session exercises drafts and review after process loss. Approval of the bank requires independent decisions for each question, answer, feedback, rights and content version.

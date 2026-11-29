@@ -1,5 +1,17 @@
 # Development log
 
+## Multi-question review and independent acceptance
+
+The engineering starting point is `3f2da93994b6f0d7e9494c2fefd3a17d15800cd8` on `work/release-readiness`, draft PR #8 against `work/android-foundation`. The fixed scope starts at 62 Verified, 14 Partial and 13 Blocked. The prior run reported 46 connected tests on each emulator API, nine JVM tests and 22 source checks.
+
+The internal review surface reuses the four existing question types. It saves a draft and question position through one private versioned atomic file, retains up to eight reviewed rounds, and preserves one completion milestone per session. The instrumentation package supplies the fixture and entry point. The distributed catalog remains empty. Production progress and backup schemas stay unchanged. For MG-030, approved questions, feedback and public integration still await editorial and human acceptance.
+
+The provider case extends MG-067 with invalid schema rejection and real cross-process CreateDocument export. It reads the resulting document back, compares its contents to the committed snapshot and exercises write-grant revocation. The system picker and privacy acceptance on representative shared devices remain open.
+
+The first-query report separates the cost of constructing a fresh index and checking the returned verse from the same query against a prebuilt index. It retains both Arabic and English cohorts, repeat timings and the controlled startup report. Per-unit archives carry the reviewed unit proposal, stable step order, source bytes and checksums. Synthetic test captures stay outside the content-review tracks.
+
+Use the PR's current head and CI run for the exact tested revision and artifact. Resume with language persistence and selected-state accessibility evidence across real devices, followed by approved curriculum and question-bank acceptance. The existing prerequisite, media, child suitability, shared-device and signing decisions remain in the gate register.
+
 ## Document provider, accessibility and device handoff
 
 This pass starts from `52a4dc355d3c494f02362b72895250bffd30cb48` on `work/release-readiness`, draft PR #8. The fixed scope starts at 62 Verified, 14 Partial and 13 Blocked. Use the published PR head and its CI run for the tested commit, APK, screenshots and current results.

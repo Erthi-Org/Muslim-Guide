@@ -27,12 +27,38 @@ class SearchPerformanceTest {
             val localized = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 setLocale(Locale.forLanguageTag(language))
             })
+            val titles = modules.associateWith { localized.getString(it.title) }
+            val activities = modules.associate { it.id to content.activities(it.id, language) }
+            fun buildIndex() = GuideSearchIndex(titles, activities, content)
+
+            fun verifyFirst(index: GuideSearchIndex) {
+                check(index.find("٢:٤٣", SearchFilter.Verses).verses.single().verse.reference == "2:43")
+            }
+            // The dashboard already has titles and activities when it creates its lazy index.
+            // Alternate ordering to reduce systematic warm-up effects on the two cohorts.
+            fun deferredFirst(trial: Int) {
+                val deferred = lazy(::buildIndex)
+                val started = SystemClock.elapsedRealtimeNanos()
+                verifyFirst(deferred.value)
+                sample("first_query_including_index", trial, SystemClock.elapsedRealtimeNanos() - started, "ns")
+            }
+            fun prebuiltFirst(trial: Int) {
+                val prebuilt = buildIndex()
+                val started = SystemClock.elapsedRealtimeNanos()
+                verifyFirst(prebuilt)
+                sample("first_query_prebuilt_index", trial, SystemClock.elapsedRealtimeNanos() - started, "ns")
+            }
+            for (trial in 1..10) {
+                if (trial % 2 == 1) {
+                    deferredFirst(trial)
+                    prebuiltFirst(trial)
+                } else {
+                    prebuiltFirst(trial)
+                    deferredFirst(trial)
+                }
+            }
             val indexStarted = SystemClock.elapsedRealtimeNanos()
-            val index = GuideSearchIndex(
-                modules.associateWith { localized.getString(it.title) },
-                modules.associate { it.id to content.activities(it.id, language) },
-                content
-            )
+            val index = buildIndex()
             sample("index_build", 1, SystemClock.elapsedRealtimeNanos() - indexStarted, "ns")
             assertEquals(16, index.verses.size)
             val queries = listOf(

@@ -18,11 +18,12 @@ public final class BackupFixtureGrantActivity extends Activity {
                 if (reply != null) reply.send(RESULT_CANCELED, null);
                 return;
             }
-            int readGrant = Intent.FLAG_GRANT_READ_URI_PERMISSION;
+            int grant = Intent.FLAG_GRANT_READ_URI_PERMISSION;
+            if ("Export".equals(uri.getLastPathSegment())) grant |= Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
             if (request.getBooleanExtra("revoke", false)) {
-                revokeUriPermission(uri, readGrant);
+                revokeUriPermission(uri, grant);
             } else {
-                grantUriPermission("org.erthi.guide", uri, readGrant);
+                grantUriPermission("org.erthi.guide", uri, grant);
             }
             if (reply != null) reply.send(RESULT_OK, null);
         } finally {
