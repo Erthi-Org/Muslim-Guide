@@ -11,3 +11,5 @@
 - [ ] Secure release signing and reproducible distribution process; no private signing material in GitHub.
 
 Debug is only for technical testing and is signed with a disposable Debug certificate. Production Gradle packaging is blocked. Debug APK availability does not mean the above gates passed. No real religious lessons are fabricated to fill empty screens.
+
+See [the engineering matrix](FEATURE_PARITY.md) and [content review intake](CONTENT_REVIEW.md) for dated evidence and owners of the remaining checks.
