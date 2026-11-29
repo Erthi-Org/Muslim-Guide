@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -550,6 +551,43 @@ private val tabs = listOf(
 
 @Composable
 private fun GuideNavigation(section: String, onSettings: () -> Unit, navigate: (String) -> Unit) {
+    if (LocalDensity.current.fontScale >= 1.5f) {
+        var menuOpen by rememberSaveable { mutableStateOf(false) }
+        OutlinedButton(onClick = { menuOpen = true },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Icon(Icons.Default.Menu, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.guide_navigation))
+        }
+        if (menuOpen) {
+            AlertDialog(
+                onDismissRequest = { menuOpen = false },
+                title = { Text(stringResource(R.string.guide_navigation)) },
+                text = {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        for (tab in tabs) {
+                            TextButton(
+                                onClick = {
+                                    menuOpen = false
+                                    if (tab.id == "settings") onSettings() else navigate(tab.id)
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .semantics { selected = tab.id == section }
+                            ) {
+                                Icon(tab.icon, contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text(stringResource(tab.label))
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { menuOpen = false }) { Text(stringResource(R.string.back)) }
+                }
+            )
+        }
+        return
+    }
     val shape = RoundedCornerShape(28.dp)
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp).clip(shape)

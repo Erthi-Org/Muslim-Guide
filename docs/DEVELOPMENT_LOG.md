@@ -45,3 +45,8 @@
 
 - The unit overview explains reading and practice objectives. Local privacy, help and about pages cover learning data, accessible controls and Erthi contact.
 - Android CI now assembles the exact source and license assets alongside API 26 and 35 emulator images, verifies screenshot revision markers, and uploads the packet for reviewers. The package records open scholarly, language, rights and physical-device approval.
+
+## Evidence and large text
+
+- The [full integration run](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46209725162) passed build and connected API 26 and 35 tests, including pack and assessment fixtures. API 35 also passed the separate 200% test. Screenshots record the tested merge revision `bf0df17ea745cbb0b664fef4ec4da25593e68dd3` from PR head `3e4839950da17a7202839b0efe8b4ba6df803771`.
+- Inspection exposed mid-word wrapping in the five-tab bar at 200%. Enlarged fonts now use a full-width button and a scrollable destination menu. The 200% scenario exercises this entry point.

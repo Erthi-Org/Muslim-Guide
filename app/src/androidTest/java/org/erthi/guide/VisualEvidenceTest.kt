@@ -17,6 +17,13 @@ class VisualEvidenceTest {
         rule.waitForIdle()
     }
 
+    private fun chooseDestination(destination: Int) {
+        rule.onNodeWithText(rule.activity.getString(R.string.guide_navigation)).performClick()
+        val target = hasText(rule.activity.getString(destination)) and hasClickAction()
+        rule.onNode(target).performScrollTo().performClick()
+        rule.waitForIdle()
+    }
+
     private fun capture(name: String) {
         val capture = InstrumentationRegistry.getInstrumentation().uiAutomation
             .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/$name.png")
@@ -29,14 +36,13 @@ class VisualEvidenceTest {
             Triple("en", "English", R.string.light),
             Triple("ar", "العربية", R.string.dark)
         )) {
-            rule.onNodeWithText(rule.activity.getString(R.string.more)).performClick()
+            chooseDestination(R.string.more)
             chooseSetting(language)
             rule.waitUntil(30000) { rule.activity.resources.configuration.locales[0].language == code }
             chooseSetting(rule.activity.getString(theme))
             chooseSetting(rule.activity.getString(R.string.back))
 
-            val library = rule.activity.getString(R.string.library)
-            rule.onNodeWithText(library).performClick()
+            chooseDestination(R.string.library)
             val sources = rule.activity.getString(R.string.sources)
             val sourceButton = hasText(sources) and hasClickAction()
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(sourceButton)
