@@ -29,7 +29,7 @@ jobs:
           python3 tools/verify_foundation.py
           python3 -m unittest discover -s tools
       - name: Tests, lint, dependency inventory and Debug APK
-        run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:dependencyInventory --no-daemon --stacktrace
+        run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:dependencyInventory :buildToolingInventory --no-daemon --stacktrace
       - name: Verify resolved Debug runtime artifact pins
         run: python3 tools/verify_runtime_inventory.py app/build/debug-runtime.cdx.json
       - name: Check APK permissions, signature and checksum
@@ -47,6 +47,7 @@ jobs:
             app/build/outputs/apk/debug/app-debug.apk
             app/build/outputs/apk/debug/SHA256SUMS
             app/build/dependency-inventory.tsv
+            build/build-tooling-inventory.tsv
             app/build/debug-runtime.cdx.json
             app/build/permissions.txt
           if-no-files-found: error

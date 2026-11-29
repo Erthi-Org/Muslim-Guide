@@ -1,6 +1,6 @@
 # Requirements and engineering evidence
 
-Engineering verification is **49/89 (55.1%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
+Engineering verification is **50/89 (56.2%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
 
 - Baseline is PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6`, with successful build, API 26 and API 35 jobs. Every baseline claim refers to that tested revision. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520)
 - Integration branch is `work/release-readiness`, based on the PR #7 head plus reusable tooling from PR #6. The APK check commit is `5e254d2cffd67ac9541ba67a2480dab687b60b06`. Its local source checks and 12 APK checker regression tests passed. See [integration PR](https://github.com/Erthi-Org/Muslim-Guide/pull/8) and [development log](DEVELOPMENT_LOG.md).
@@ -79,7 +79,7 @@ Engineering verification is **49/89 (55.1%)**. The denominator is the fixed orig
 | MG-032 | P9 | Use accessible, short activities and local child-friendly learning | Partial | HomeScreen; privacy | Existing local activity UI; curriculum draft includes age proposals and short reviews | Baseline / see below |
 | MG-033 | P9 | Adopt age levels and optional local family profiles when approved | Missing | Content schema; settings | Pending family scope and tests | — |
 | MG-034 | P9 | Validate child suitability and shared-device behavior with people | Blocked | PRIVACY; ACCESSIBILITY | Human child/family review pending | Human or owner |
-| MG-035 | P10 | Decide separately on new-Muslim pathway | Blocked | PROJECT_CHARTER | Scope and content intake pending | Human or owner |
+| MG-035 | P10 | Decide separately on new-Muslim pathway | Blocked | PROJECT_CHARTER | Optional pathway design and review intake documented; scope decision pending | Human or owner |
 | MG-036 | P11 | Search module titles and activity titles/bodies offline | Verified | ModuleSearch; HomeScreen | ModuleSearchTest; GuideNavigationTest | Baseline / see below |
 | MG-037 | P11 | Search lesson content and references with normalization confined to index | Verified | ModuleSearch; HomeScreen | Arabic verse forms and localized references verified | 9e90e6e / run 46208769230 |
 | MG-038 | P11 | Provide search filters and categories | Verified | HomeScreen | Verse filter Compose semantics exercised on both APIs | 9e90e6e / run 46208769230 |
@@ -113,8 +113,8 @@ Engineering verification is **49/89 (55.1%)**. The denominator is the fixed orig
 | MG-056 | P15 | Exercise RTL/LTR, portrait/landscape, keyboard and media alternatives | Partial | Resources; Android suites | RTL and orientation cases; keyboard/media pending | Baseline / see below |
 | MG-057 | P15 | Conduct TalkBack acceptance on real devices with blind and low-vision users | Blocked | ACCESSIBILITY | Human sessions pending | Human or owner |
 | MG-058 | P16 | Maintain eight nonempty matching resource sets with compatible format arguments | Verified | values resources; verify_foundation.py | Static locale audit | Baseline / see below |
-| MG-059 | P16 | Verify plurals, dates, language switching and truncation | Partial | Resources; FoundationUiTest | Arabic/English/Urdu/German switching | Baseline / see below |
-| MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Partial | HomeScreen; content assets | UI and content coverage differ | Baseline / see below |
+| MG-059 | P16 | Verify plurals, dates, language switching and truncation | Partial | Resources; FoundationUiTest | Connected switching across eight locales passed. Date/plural coverage and broader truncation checks remain open | 99fc632 / run 46235101181 |
+| MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Partial | HomeScreen; content assets | Activity and assessment fallbacks are labelled. Quran reading shows its actual Arabic language. Broader fallback coverage is pending | Integration PR #8 |
 | MG-061 | P16 | Obtain human native-speaker review | Blocked | ACCESSIBILITY; RELEASE_CHECKLIST | Eight locale reviews pending | Human or owner |
 | MG-062 | P17 | Provide dashboard, library, detail, search, favorites, goals, progress and settings | Verified | HomeScreen; MainActivity | Connected UI suites | Baseline / see below |
 | MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Verified | AssessmentCard; GuideInformationScreen; HomeScreen | GuideNavigationTest checks the offline routes and Erthi address; AssessmentCardTest exercises all formats with synthetic data. Passed on API 26 and 35 | 99fc632 / run 46235101181 |
@@ -125,21 +125,21 @@ Engineering verification is **49/89 (55.1%)**. The denominator is the fixed orig
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-065 | P18 | Use no sensitive permissions, accounts, analytics or cloud backup | Verified | Manifest; PRIVACY; FoundationUiTest | APK and Android permission checks | Baseline / see below |
-| MG-066 | P18 | Audit exported components, private data, logging and dependency security | Partial | Manifest; SECURITY; DEPENDENCIES | Manifest inspected; full dependency audit pending | Integration audit |
-| MG-067 | P18 | Validate import, deletion and shared-device privacy controls | Partial | Local persistence and import | Confirmed deletion, bounded import, interrupted-write rollback and backup exclusions verified; broader shared-device acceptance pending | 58e2961 / run 46230251173 |
+| MG-066 | P18 | Audit exported components, private data, logging and dependency security | Partial | Manifest; SECURITY; DEPENDENCIES | Installed-manifest audit covers exported components; Debug test host is private. OSV runtime lookup recorded; full tooling dependency and device acceptance pending | Integration audit |
+| MG-067 | P18 | Validate import, deletion and shared-device privacy controls | Partial | Local persistence and import | Confirmed deletion, bounded import, interrupted-write rollback and backup exclusions verified. Added oversized snapshot rejection before commit; shared-device acceptance pending | 58e2961 / run 46230251173 |
 | MG-068 | P19 | Keep minimum API 26 and targeted API 35 coverage | Verified | Gradle; Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-069 | P19 | Measure startup, modules, search, resource use and APK size reproducibly | Verified | measure_emulator_startup.sh; Android workflow | Recorded cold starts, module/index loads, repeatable lookup samples, PSS and exact APK bytes on both emulators | 58e2961 / run 46230251173 |
 | MG-070 | P19 | Measure long sessions, low-end devices, ANR and memory on real devices | Blocked | Performance evidence | Physical devices pending | Human or owner |
 | MG-071 | P20 | Run JVM, lint, instrumentation and process restart checks on baseline | Verified | Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-072 | P20 | Cover semantics, Quran integrity, activity persistence, search and locale regression | Verified | Android and Python suites | Compose semantics, Quran asset and packaged hashes, state persistence, search, locales and restart exercised together | 58e2961 / run 46230251173 |
 | MG-073 | P20 | Add engine, import, packs, upgrades, storage failure and performance tests | Verified | Test suites; TEST_PLAN | Engine, document, pack, in-place upgrade, write failure, restart and performance suites passed on both APIs | 58e2961 / run 46230251173 |
-| MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Partial | Android suites | Compact 320×640, 200%, Arabic/English RTL/LTR and connected rotation previously passed. API 35 tablet-sized coverage added; fresh CI and physical devices pending | 58e2961 / run 46230251173 |
+| MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Verified | Android suites | API 35 compact Arabic/English at 200% and 800×1280 tablet-sized entry to all 11 units passed. Connected rotation passed on both APIs | 5383fc3 / run 46235682529 |
 
 ## Rights, review and release
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Partial | NOTICE; CONTENT_REGISTRY; app/build.gradle.kts | Component POM declarations and Debug inventory archived; individual redistribution notices pending | Baseline / see below |
+| MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Partial | NOTICE; CONTENT_REGISTRY; app/build.gradle.kts | Runtime pins and OSV lookup recorded; build tooling classpath inventory added. Publisher verification for tooling and component notices remain open | Baseline / see below |
 | MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Verified | app/build.gradle.kts; Android workflow | Official-publisher digests match 79 distinct runtime artifacts and resolved CycloneDX | 58e2961 / run 46230251173 build |
 | MG-077 | P21 | Generate Debug APK SHA-256 and verify debug signature | Verified | Android workflow | Build job passed | Baseline / see below |
 | MG-078 | P21 | Verify redistribution rights for artwork, fonts, translations and media | Blocked | NOTICE; CONTENT_REVIEW | Rights acceptance pending | Human or owner |

@@ -156,8 +156,10 @@ internal class LearningProgressStore(
 
     private fun writeSnapshot(progress: LearningProgress, paths: Map<String, List<LessonStep>>) {
         val document = progress.toBackup()
+        val bytes = document.encodeToByteArray()
+        if (bytes.size > MAX_BACKUP_BYTES) throw IOException("Learning snapshot exceeds the supported size")
         if (LearningProgress.fromBackup(document, paths) != progress) throw IOException("Invalid learning snapshot")
-        file.writeSnapshot(document.encodeToByteArray())
+        file.writeSnapshot(bytes)
         if (readSnapshot(paths) != progress) throw IOException("Learning snapshot was not committed")
     }
 

@@ -35,7 +35,8 @@ def write_archive(destination, evidence, tracks_dir=None):
                      "docs/review/README.md", "docs/review/curriculum.json",
                      "docs/review/item-decision.md", "docs/review/item.schema.json",
                      "docs/review/linguistic-track.md", "docs/review/rights-track.md",
-                     "docs/review/acceptance-track.md", "docs/RELEASE_GATES.md",
+                     "docs/review/acceptance-track.md", "docs/review/scope-proposals.md",
+                     "docs/RELEASE_GATES.md",
                      "docs/ACCESSIBILITY.md", "PRIVACY.md",
                      "app/src/main/res/drawable-nodpi/guide_reference.jpg",
                      "app/src/main/res/drawable/ic_erthi.xml")
@@ -69,13 +70,13 @@ def write_archive(destination, evidence, tracks_dir=None):
         f"Tested repository revision: {revision}\n"
         f"Emulator evidence included: {'yes' if evidence else 'no'}\n"
         "Scholarly, linguistic, rights and physical-device acceptance: pending\n"
-        "Use docs/CONTENT_REVIEW.md and docs/CONTENT_REGISTRY.json to start review.\n"
+        "Use the included review worksheet and decision form to start review.\n"
     ).encode()
     write_zip(destination, files)
     if tracks_dir is None:
         return
 
-    common = {"REVIEW_STATUS.txt", "docs/review/item-decision.md", "docs/RELEASE_GATES.md"}
+    common = {"REVIEW_STATUS.txt", "docs/review/item-decision.md"}
     tracks = {
         "linguistic-review": {
             "docs/review/linguistic-track.md", "docs/review/interface-strings.tsv",

@@ -25,3 +25,6 @@ CI records five emulator cold-start samples per API using `am start -W` TotalTim
 ## Search and resource measurements
 
 The emulator report captures the API and ABI, index-build and content-load times, five deterministic batches of 500 warm lookups per locale, and instrumented-process PSS. Its workload verifies every returned result and covers Arabic-Indic references, exact references, activity and module titles, and misses. The runner also records the app process's `dumpsys meminfo` after startup, the Debug APK byte count, five cold starts, and the tested revision. These samples characterize emulator behavior. Physical-device thermal, memory-pressure, long-session and ANR acceptance use the [human acceptance packet](HUMAN_ACCEPTANCE.md).
+
+
+The storage suite also checks a syntactically valid learning snapshot over the 32 KiB limit. Saving it must preserve the last committed progress rather than write a file the loader will reject.

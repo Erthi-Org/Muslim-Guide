@@ -14,3 +14,10 @@ The 79 distinct artifact identities in [DEBUG_RUNTIME_PINS.tsv](DEBUG_RUNTIME_PI
 Each pin was calculated from artifact bytes independently fetched from Google Maven or Maven Central and matched to the verified PR #8 Debug report. The listed POM or inherited parent POM declares Apache-2.0. CI checks the freshly resolved artifact list and every SHA-256 against the pins. The pin set covers Debug runtime artifacts. Gradle plugins, compiler/test tooling, redistribution notices and release-specific dependencies require separate review.
 
 An archive member scan found embedded Apache license files in five AndroidX Navigation AARs. Component redistribution and notice review still requires the applicable source notices and review of how they are included in final packaging.
+
+
+## Build tooling and advisory review
+
+`:buildToolingInventory` records the Java and Gradle versions and hashes the resolved Gradle plugin classpath artifacts, including AGP and Kotlin tooling. CI emits the TSV alongside the Debug runtime inventory. Publisher verification for the build tooling graph, Android SDK and release inventory remains open.
+
+A [public OSV batch query](https://google.github.io/osv.dev/post-v1-querybatch/) on 2026-11-29 returned no advisory IDs for the 79 distinct Maven package versions in the Debug runtime pin set. This is a point-in-time lookup of those coordinates. The GitHub App token could not read private Dependabot alerts. The lookup leaves the build tools, Android platform, and unlisted supply-chain risks outside its scope.

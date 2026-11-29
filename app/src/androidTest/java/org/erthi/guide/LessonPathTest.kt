@@ -79,6 +79,9 @@ class LessonPathTest {
             }
         scrollTo(exactText)
         rule.onNodeWithText(exactText).assertExists()
+        val languageLabel = rule.activity.getString(R.string.quran_language)
+        scrollTo(languageLabel)
+        rule.onNodeWithText(languageLabel).assertIsDisplayed()
         scrollTo("Tanzil Project · https://tanzil.net")
         rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
         scrollTo(next)

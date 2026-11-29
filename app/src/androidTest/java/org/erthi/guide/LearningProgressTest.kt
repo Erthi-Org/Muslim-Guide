@@ -82,6 +82,26 @@ class LearningProgressTest {
         storage.delete()
     }
 
+    @Test fun oversizedValidSnapshotLeavesLastCommittedProgress() {
+        val snapshot = AtomicFile(File(app.cacheDir, "oversized-progress-test.json")).apply { delete() }
+        val store = LearningProgressStore(app, snapshot, "oversized-progress-legacy")
+        val assessments = (1..40).map { index ->
+            LessonStep.Assessment("prayer:quiz:fixture-$index-${"a".repeat(1024)}", emptySet())
+        }
+        val testPaths = paths + ("prayer" to (paths.getValue("prayer") + assessments))
+        val original = LearningProgress(favorites = setOf("prayer"))
+        val replacement = original.copy(passedAssessments = assessments.map { it.id }.toSet())
+        assertTrue(replacement.toBackup().encodeToByteArray().size > MAX_BACKUP_BYTES)
+        assertEquals(replacement, LearningProgress.fromBackup(replacement.toBackup(), testPaths))
+        try {
+            assertTrue(store.save(original, testPaths))
+            assertFalse(store.save(replacement, testPaths))
+            assertEquals(original, store.load(testPaths))
+        } finally {
+            snapshot.delete()
+        }
+    }
+
     @Test fun confirmedEmptyReplacementClearsUnreadablePrivateSnapshot() {
         val snapshot = AtomicFile(File(app.cacheDir, "unreadable-progress-test.json")).apply { delete() }
         snapshot.writeSnapshot("{".encodeToByteArray())

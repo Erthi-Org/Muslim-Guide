@@ -24,6 +24,8 @@ python3 tools/verify_foundation.py
 
 Debug APK: `app/build/outputs/apk/debug/app-debug.apk`. It uses a disposable Debug signature, not a production release key. GitHub Actions uploads a test-only APK with SHA-256 only after the build job succeeds. Emulator tests run separately on API 26 and 35. Always check the exact commit/run and test reports before attributing results. Production packaging is blocked pending review.
 
+[دليل المطوّرين | Developer guide](docs/DEVELOPER_GUIDE.md)
+
 ## Next priorities
 Review the existing text, lesson ordering and prompts module by module. The quiz and pack engines have test fixtures, and their production catalogs await approved content. Follow the [content review intake](docs/CONTENT_REVIEW.md), [pack format](docs/CONTENT_PACKS.md) and [technical acceptance matrix](docs/FEATURE_PARITY.md).
 

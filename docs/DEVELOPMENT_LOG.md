@@ -98,3 +98,16 @@
 
 - All four jobs passed in [run 46235101181](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235101181) for PR head `99fc632e4c538e728b7950b51bc7d29b507cf4f9`, checked out as merge revision `b6d594c87aa1f7869a6f8c7fbb93a1bb84c0e20a`. This supplies evidence for MG-001, MG-006, MG-011 and MG-063. Engineering verification is 49/89.
 - In the [API 26 result](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235101181/artifacts/15300400074), median 500-lookup batches with result checking took 100.9 ms in Arabic and 59.3 ms in English. Instrumented PSS ranged from 25,670 to 25,857 KiB. The APK measured 17,499,248 bytes. Cold start on the emulator was 978–1169 ms across five samples.
+
+## Storage and supply-chain checks
+
+- Preflight the UTF-8 size of a valid learning snapshot before writing. An oversized replacement now leaves the previous snapshot readable. The connected regression uses synthetic paths and an isolated cache file. The storage schema is unchanged.
+- Added Gradle build-plugin classpath inventory with SHA-256, and documented the scoped public OSV lookup for the 79 pinned Debug runtime versions. Individual notices and independent verification of build-tool artifacts remain open.
+- Added the Arabic and English developer guide with the actual SDK/Gradle requirements, verification commands and review workflow.
+- Inspected the merged Debug APK manifest. The Compose instrumentation helper's empty activity was exported by its dependency manifest. The app now makes this test host private and checks component visibility after install. The AndroidX Profile Installer receiver is permitted with its platform DUMP permission.
+- Added an explicit Quran content-language label in the eight interface locales and retained the source verse bytes.
+
+## Tablet and reviewer archive verification
+
+- All four jobs passed in [run 46235682529](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529) at PR head `5383fc38105f22eb3b7ef974951e4ed8a9b511c1`, merge revision `c0247175b62db99c16f1555a031dbf9c4e6b93fb`. The [API 35 artifact](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529/artifacts/15300330677) records Arabic/English compact 200% and tablet-sized screenshots of the eleven unit entry points. MG-074 is verified for engineering emulator coverage. Independent physical-device acceptance remains in MG-057 and MG-070.
+- The [review artifact](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529/artifacts/15299857821) contains the unified archive and independent language, rights, and accessibility/child archives. The [Debug APK](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529/artifacts/15300165797) passed the unregistered-asset gate.

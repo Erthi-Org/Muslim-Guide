@@ -1,5 +1,7 @@
 package org.erthi.guide
 
+import android.content.pm.PackageManager
+
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -56,4 +58,20 @@ class FoundationUiTest {
         val info=rule.activity.packageManager.getPackageInfo(rule.activity.packageName,android.content.pm.PackageManager.GET_PERMISSIONS)
         assertTrue(info.requestedPermissions.orEmpty().all { it == rule.activity.packageName+".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" })
     }
+
+    @Test fun mergedManifestExposesOnlyLauncherAndProtectedProfileReceiver() {
+        val manager = rule.activity.packageManager
+        val flags = PackageManager.GET_ACTIVITIES or PackageManager.GET_SERVICES or
+            PackageManager.GET_RECEIVERS or PackageManager.GET_PROVIDERS
+        val app = manager.getPackageInfo(rule.activity.packageName, flags)
+        assertEquals(listOf(MainActivity::class.java.name),
+            app.activities.orEmpty().filter { it.exported }.map { it.name })
+        assertTrue(app.services.orEmpty().none { it.exported })
+        assertTrue(app.providers.orEmpty().none { it.exported })
+        assertTrue(app.receivers.orEmpty().filter { it.exported }.all {
+            it.name == "androidx.profileinstaller.ProfileInstallReceiver" &&
+                it.permission == "android.permission.DUMP"
+        })
+    }
+
 }

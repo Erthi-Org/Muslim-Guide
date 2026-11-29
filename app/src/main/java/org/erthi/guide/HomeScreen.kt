@@ -251,7 +251,9 @@ fun HomeScreen(
                         }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth()) {
                                 Text(stringResource(R.string.lesson_step, index + 1, path.size))
-                                Text(label)
+                                val labelStyle = MaterialTheme.typography.bodyLarge
+                                Text(label, style = if (step is LessonStep.Reading)
+                                    labelStyle.copy(textDirection = TextDirection.Ltr) else labelStyle)
                                 Text(status, style = MaterialTheme.typography.bodyMedium)
                             }
                         }
@@ -660,6 +662,7 @@ private fun QuranReading(moduleId: String, verses: List<QuranVerse>, model: Guid
     Text(stringResource(if (moduleId == "supplications") R.string.quran_supplications else R.string.quran_reading),
         color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge,
         modifier = Modifier.semantics { heading() })
+    Text(stringResource(R.string.quran_language), style = MaterialTheme.typography.labelMedium)
     verses.forEach { verse ->
         Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(16.dp)) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
