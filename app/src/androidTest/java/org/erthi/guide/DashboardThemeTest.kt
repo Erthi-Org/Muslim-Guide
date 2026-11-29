@@ -1,10 +1,12 @@
 package org.erthi.guide
 
 import androidx.compose.ui.graphics.luminance
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 
@@ -29,7 +31,15 @@ class DashboardThemeTest {
     @Test fun homeActuallyChangesBetweenLightAndDark() {
         chooseTheme(R.string.light)
         assertTrue(backgroundLuminance() > .7f)
+        rule.activityRule.scenario.onActivity { activity ->
+            val bars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+            assertTrue(bars.isAppearanceLightStatusBars)
+        }
         chooseTheme(R.string.dark)
         assertTrue(backgroundLuminance() < .3f)
+        rule.activityRule.scenario.onActivity { activity ->
+            val bars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+            assertFalse(bars.isAppearanceLightStatusBars)
+        }
     }
 }

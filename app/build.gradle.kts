@@ -35,7 +35,13 @@ dependencies {
  androidTestImplementation("androidx.test:runner:1.6.2")
  debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
-// Public production packaging requires a separately reviewed release policy.
+// Register only test variants until the separately reviewed production policy is approved.
+androidComponents {
+    beforeVariants(selector().withBuildType("release")) { variant ->
+        variant.enable = false
+    }
+}
+
 val requireReleaseReview = tasks.register("requireReleaseReview") { doLast { error("Production release requires content, rights, privacy and device review. Build Debug for testing.") } }
 tasks.configureEach { if (name in setOf("assembleRelease", "bundleRelease", "packageRelease")) dependsOn(requireReleaseReview) }
 

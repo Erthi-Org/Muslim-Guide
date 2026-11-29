@@ -50,3 +50,5 @@
 
 - The [full integration run](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46209725162) passed build and connected API 26 and 35 tests, including pack and assessment fixtures. API 35 also passed the separate 200% test. Screenshots record the tested merge revision `bf0df17ea745cbb0b664fef4ec4da25593e68dd3` from PR head `3e4839950da17a7202839b0efe8b4ba6df803771`.
 - Inspection exposed mid-word wrapping in the five-tab bar at 200%. Enlarged fonts now use a full-width button and a scrollable destination menu. The 200% scenario exercises this entry point.
+
+- Status and navigation bar icon contrast now follow the app's chosen theme, with Android theme assertions. AGP configuration disables creation of production release variants while the review gate is active.

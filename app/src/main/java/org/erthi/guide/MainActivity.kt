@@ -2,9 +2,11 @@ package org.erthi.guide
 
 import android.app.Application
 import android.os.Bundle
+import android.view.Window
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.core.view.WindowCompat
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.selection.toggleable
@@ -20,6 +22,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -43,12 +46,19 @@ class AppearanceModel(app: Application) : AndroidViewModel(app) {
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { ErthiApp() }
+        setContent { ErthiApp(window) }
     }
 }
 
-@Composable fun ErthiApp(appearance: AppearanceModel = viewModel(), guide: GuideModel = viewModel()) {
+@Composable
+private fun ErthiApp(window: Window, appearance: AppearanceModel = viewModel(), guide: GuideModel = viewModel()) {
     val dark = when (appearance.appearance) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
+    val view = LocalView.current
+    SideEffect {
+        val systemBars = WindowCompat.getInsetsController(window, view)
+        systemBars.isAppearanceLightStatusBars = !dark
+        systemBars.isAppearanceLightNavigationBars = !dark
+    }
     val colors = if (dark) darkColorScheme(
         primary = Color(0xFFE8CE88), onPrimary = Color(0xFF241B04), background = Color(0xFF0B1526),
         surface = Color(0xFF111E33), onSurface = Color(0xFFF6F3EA), onBackground = Color(0xFFF6F3EA),
