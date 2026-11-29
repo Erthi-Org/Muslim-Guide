@@ -114,6 +114,9 @@ class VisualEvidenceTest {
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(button)
             rule.onNode(button).assertIsDisplayed().performClick()
             rule.onNodeWithText(title).assertIsDisplayed()
+            rule.onNodeWithText(rule.activity.getString(R.string.lesson_objectives)).assertExists()
+            rule.onNodeWithText(rule.activity.getString(R.string.lesson_objectives_read)).assertExists()
+            rule.onNodeWithText(rule.activity.getString(R.string.lesson_objectives_practice)).assertExists()
             capture("unit-${module.id}-tablet")
             chooseSetting(rule.activity.getString(R.string.back))
         }

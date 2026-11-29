@@ -6,4 +6,7 @@
  <plurals name="unit_verses">
   <item quantity="other">%1$d ayat</item>
  </plurals>
+ <plurals name="goal_progress">
+  <item quantity="other">%1$d dari %2$d tujuan selesai</item>
+ </plurals>
 </resources>

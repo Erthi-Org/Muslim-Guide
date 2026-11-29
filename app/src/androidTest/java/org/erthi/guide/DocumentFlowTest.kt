@@ -107,6 +107,12 @@ class DocumentFlowTest {
             assertEquals(Intent.ACTION_OPEN_DOCUMENT, documents.action)
             rule.runOnIdle { assertEquals(original, guide.progress) }
 
+            documents.selected = File(directory, "unavailable.json")
+            click(R.string.backup_import)
+            await(R.string.backup_error)
+            rule.runOnIdle { assertEquals(original, guide.progress) }
+            assertEquals(original, store.load(guide.content.paths))
+
             documents.selected = File(directory, "restore.json").apply { writeText(restored.toBackup()) }
             click(R.string.backup_import)
             await(R.string.backup_replace_confirm)

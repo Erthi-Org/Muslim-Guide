@@ -14,3 +14,7 @@ Use the [accessibility and child acceptance cases](review/acceptance-track.md) t
 The synthetic audio fixture retains visible text when playback is unavailable. The keyboard case focuses and activates playback, checks the pause action, stop, speed and repeat state. This is an engineering test host. Public media scope and human confirmation stay in the release gates.
 
 يُبقي اختبار الصوت الاصطناعي البديل النصي ظاهرًا عند تعذر التشغيل، ويختبر التركيز والتشغيل بلوحة المفاتيح ثم الإيقاف والسرعة والتكرار. يظل اعتماد تشغيل الوسائط وتجربة الإتاحة البشرية ضمن بوابات الإصدار.
+
+The keyboard assessment case sends Tab and Enter through the actual lesson screens. It checks the prerequisite message, disabled submission, feedback live region, a heading for the correct response, retry and resumed work. The connected test uses a private synthetic catalog. Record the spoken focus order, Switch Access scanning order and gesture results separately on a physical device.
+
+يستخدم اختبار التقييم مفاتيح Tab وEnter عبر شاشات الدروس الفعلية للتحقق من رسالة المتطلبات السابقة، وتعطيل الإرسال، وإعلان التغذية الراجعة، وعنوان الإجابة الصحيحة، وإعادة المحاولة والاستئناف. يستخدم الاختبار سجلًا اصطناعيًا خاصًا. سجّل ترتيب التركيز المسموع ونتائج Switch Access والإيماءات بصورة مستقلة على أجهزة فعلية.

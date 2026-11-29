@@ -1,5 +1,21 @@
 # Development log
 
+## Final acceptance pass
+
+Starting point is `fa055ba97ae0c5eda9bdeb0e4de85f91ff77184a` on `work/release-readiness`, draft PR #8. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46262218571) had four successful jobs and 41 connected cases on each Android API. The fixed matrix started this pass with 62 Verified, 14 Partial and 13 Blocked. See the current PR head and its CI run for published build identity and exact package digest.
+
+| Rows | Engineering work | Remaining acceptance |
+| --- | --- | --- |
+| MG-053, MG-054, MG-055 | Assessment focus, hardware-key traversal and announcements, compact and tablet layouts, target sizes and contrast | Human focus, TalkBack, Switch Access and low-vision design on physical devices |
+| MG-025, MG-030 | Synthetic four-format journey with edits, result, retry and persistent attempts | Licensed media, reviewed questions and feedback, and full reviewed question-bank sessions |
+| MG-008, MG-009, MG-026 | Validate bilingual objective metadata and all 35 stable steps, path completion, resume and prerequisite consistency | Editorial acceptance of proposed unit introductions and goals and the content still awaiting sources |
+| MG-032, MG-033 | Check existing short local activities and isolated profile storage | Child suitability, shared-device review and owner decision on family scope |
+| MG-045, MG-047 | Preserve the current licensed dashboard and internal playback controls | Rights clearance for actual lesson images/audio and device playback approval |
+| MG-067 | Exercise unavailable documents, bounded storage and existing atomic rollback | Real document-provider permission-loss and shared-device acceptance |
+| MG-082 | Bilingual workflow and troubleshooting updates | Human walkthrough of the guides against the same build |
+
+The Debug artifact includes a report derived from the actual APK with package ID, build version, size, certificate SHA-256, signature schemes, tested commit and CI run. The review bundle carries a gate decision form and checksums. The APK content register and translation/reviewer statuses retain their original approval requirements.
+
 ## Partial-requirement closure audit
 
 Remote starting point is `cb6d9cc5d020e72f426785806fbc7ddba75a1abd` with [4/4 CI jobs](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46243539994), 36 connected cases per API, and 51 Verified, 25 Partial and 13 Blocked. Four rows start Ready for Verification and five Near Completion. Work proceeds through Quran display and language evidence, the lesson/editorial contracts, then dependency and device evidence. Scope and human acceptance remain with the original gates.

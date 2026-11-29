@@ -105,7 +105,7 @@ class GuideNavigationTest {
         rule.onNodeWithText(rule.activity.getString(R.string.progress)).performClick()
         scrollTo(finished)
         rule.onNodeWithText(finished).assertIsOn()
-        rule.onNodeWithText(rule.activity.getString(R.string.goal_progress, 1, 1)).assertExists()
+        rule.onNodeWithText(rule.activity.resources.getQuantityString(R.plurals.goal_progress, 1, 1, 1)).assertExists()
     }
 
     @Test fun searchFindsActivityByBodyAndOpensItDirectly() {

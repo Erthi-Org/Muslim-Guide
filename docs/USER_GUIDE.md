@@ -36,3 +36,13 @@ For bilingual reporting and the planned physical-device scenarios, use the [acce
 The distributed catalog contains no approved assessment questions or media. Automated suites use synthetic answer attempts, family snapshots and generated audio to test the engines. The family selector and media controls are outside the current user workflow.
 
 سجل التقييمات والوسائط المعتمدة في هذه النسخة فارغ. تستخدم الاختبارات محاولات تقييم وملفات عائلية وصوتًا اصطناعيًا للتحقق من المحركات. اختيار الملف العائلي والتحكم بالوسائط خارج مسارات الاستخدام الحالية.
+
+## استكشاف المشكلات | Troubleshooting
+
+**تعذّر استعادة البيانات.** اختر ملف JSON صدّره التطبيق من «بيانات التعلّم». إذا رفض التطبيق الملف أو أُلغي الاختيار، تبقى البيانات السابقة. إذا فقد منتقي المستندات الوصول إلى الملف، أعد فتحه واختر نسخة متاحة لك. احتفظ بنسخة مصدّرة قبل استبدال البيانات على الجهاز.
+
+**تعذّر الوصول إلى خطوة.** عند استخدام لوحة مفاتيح، تنقّل باستخدام Tab وShift+Tab واضغط Enter لتفعيل العنصر. عند تكبير الخط، افتح قائمة الوجهات بزرّ التنقّل. سجّل لغة الواجهة والمظهر وحجم الخط مع الخطوة التي تعذّر الوصول إليها.
+
+**Restore failed.** Choose a JSON backup exported from Learning data. If the picker is cancelled or the backup is rejected, the previous data stays in place. If the picker loses access to the file, reopen it and select an accessible copy. Keep an exported copy before replacing data on the device.
+
+**A control is hard to reach.** With a keyboard, use Tab or Shift+Tab to move and Enter to activate. With enlarged fonts, open the destination list from the navigation button. Include the interface language, theme, font size and exact step when reporting the issue.

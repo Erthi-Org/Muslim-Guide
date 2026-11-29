@@ -14,35 +14,12 @@ internal sealed interface LessonStep {
     data class Assessment(override val id: String, val prerequisites: Set<String>) : LessonStep
 }
 
-internal class GuideContentRepository(assets: AssetManager) {
+internal class GuideContentRepository(
+    assets: AssetManager,
+    private val lessons: LessonCatalog = AssetLessonCatalog(assets)
+) {
+    val paths: Map<String, List<LessonStep>> get() = lessons.paths
     private val activityData = assets.readJson("learning-activities.json")
-    private val catalog = assets.readJson("lesson-paths.json").also { require(it.getInt("schema") == 1) }
-    private val assessmentData = assets.readJson("lesson-assessments.json").let { catalog ->
-        require(catalog.getInt("schema") == 1)
-        val entries = catalog.getJSONArray("entries")
-        List(entries.length(), entries::getJSONObject).associateBy { it.getString("id") }
-    }
-    val paths = catalog.getJSONObject("modules").let { modules ->
-        modules.keys().asSequence().associateWith { moduleId ->
-            val steps = modules.getJSONArray(moduleId)
-            List(steps.length()) { index ->
-                val step = steps.getJSONObject(index)
-                val id = step.getString("id")
-                when (val type = step.getString("type")) {
-                    "activity" -> LessonStep.Activity(id)
-                    "reading" -> {
-                        val references = step.getJSONArray("references")
-                        LessonStep.Reading(id, List(references.length(), references::getString))
-                    }
-                    "assessment" -> {
-                        val prerequisites = step.getJSONArray("prerequisites")
-                        LessonStep.Assessment(id, List(prerequisites.length(), prerequisites::getString).toSet())
-                    }
-                    else -> error("Unknown lesson step type: $type")
-                }
-            }
-        }
-    }
     private val verses = assets.open("quran/dua-uthmani-1.1.txt").bufferedReader().useLines { lines ->
         lines.filter { it.firstOrNull()?.isDigit() == true }.associate { line ->
             val (surah, ayah, text) = line.split('|', limit = 3)
@@ -67,9 +44,52 @@ internal class GuideContentRepository(assets: AssetManager) {
         paths.getValue(moduleId).filterIsInstance<LessonStep.Reading>().flatMap { it.references }
     )
 
-    fun assessment(id: String, language: String): AssessmentQuestion {
+    fun assessment(id: String, language: String): AssessmentQuestion = lessons.assessment(id, language)
+
+    fun assessmentLanguage(id: String, language: String): String = lessons.assessmentLanguage(id, language)
+}
+
+internal interface LessonCatalog {
+    val paths: Map<String, List<LessonStep>>
+    fun assessment(id: String, language: String): AssessmentQuestion
+    fun assessmentLanguage(id: String, language: String): String
+}
+
+internal class AssetLessonCatalog(assets: AssetManager) : LessonCatalog {
+    private val catalog = assets.readJson("lesson-paths.json").also { require(it.getInt("schema") == 1) }
+    private val assessmentData = assets.readJson("lesson-assessments.json").let { catalog ->
+        require(catalog.getInt("schema") == 1)
+        val entries = catalog.getJSONArray("entries")
+        List(entries.length(), entries::getJSONObject).associateBy { it.getString("id") }
+    }
+    override val paths = catalog.getJSONObject("modules").let { modules ->
+        modules.keys().asSequence().associateWith { moduleId ->
+            val steps = modules.getJSONArray(moduleId)
+            List(steps.length()) { index ->
+                val step = steps.getJSONObject(index)
+                val id = step.getString("id")
+                when (val type = step.getString("type")) {
+                    "activity" -> LessonStep.Activity(id)
+                    "reading" -> {
+                        val references = step.getJSONArray("references")
+                        LessonStep.Reading(id, List(references.length(), references::getString))
+                    }
+                    "assessment" -> {
+                        val prerequisites = step.getJSONArray("prerequisites")
+                        LessonStep.Assessment(id, List(prerequisites.length(), prerequisites::getString).toSet())
+                    }
+                    else -> error("Unknown lesson step type: $type")
+                }
+            }
+        }
+    }
+
+    override fun assessment(id: String, language: String): AssessmentQuestion {
         val entry = assessmentData.getValue(id)
-        require(entry.getString("scholarlyReview") == "approved" && entry.getString("languageReview") == "approved")
+        require(listOf("scholarlyReview", "languageReview", "rightsReview").all {
+            entry.getString(it) == "approved"
+        })
+        require(listOf("source", "license", "reviewReference").all { entry.getString(it).isNotBlank() })
         val copy = entry.getJSONObject("content").let { it.optJSONObject(language) ?: it.getJSONObject("en") }
         val labels = copy.getJSONObject("options")
         val answers = entry.getJSONArray("correctAnswers")
@@ -88,7 +108,7 @@ internal class GuideContentRepository(assets: AssetManager) {
         )
     }
 
-    fun assessmentLanguage(id: String, language: String): String =
+    override fun assessmentLanguage(id: String, language: String): String =
         if (assessmentData.getValue(id).getJSONObject("content").has(language)) language else "en"
 }
 

@@ -3,6 +3,7 @@ set -euo pipefail
 
 package=org.erthi.guide
 report=app/build/emulator-startup.tsv
+warm_report=app/build/emulator-warm-startup.tsv
 printf 'api\tsample\ttotal_ms\n' > "$report"
 api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 for sample in 1 2 3 4 5; do
@@ -13,3 +14,16 @@ for sample in 1 2 3 4 5; do
   printf '%s\t%s\t%s\n' "$api" "$sample" "$elapsed" >> "$report"
 done
 cat "$report"
+
+printf 'api\tsample\ttotal_ms\tlaunch_state\n' > "$warm_report"
+process=$(adb shell pidof "$package" | tr -d '\r')
+[[ -n "$process" ]]
+for sample in 1 2 3 4 5 6 7 8 9 10; do
+  result=$(adb shell am start -W --activity-new-task --activity-clear-task -n "$package/.MainActivity" | tr -d '\r')
+  [[ "$(adb shell pidof "$package" | tr -d '\r')" == "$process" ]]
+  elapsed=$(awk '$1 == "TotalTime:" {print $2}' <<< "$result")
+  [[ "$elapsed" =~ ^[1-9][0-9]*$ ]]
+  state=$(awk '$1 == "LaunchState:" {print $2}' <<< "$result")
+  printf '%s\t%s\t%s\t%s\n' "$api" "$sample" "$elapsed" "${state:-unreported}" >> "$warm_report"
+done
+cat "$warm_report"

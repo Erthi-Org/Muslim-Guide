@@ -36,9 +36,16 @@ jobs:
           python3 tools/verify_build_tooling_inventory.py app/build/build-tooling-inventory.tsv
       - name: Check APK permissions, signature and checksum
         run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions app/build/outputs/apk/debug/app-debug.apk > app/build/permissions.txt
-          python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk app/build/permissions.txt
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          build_tools="$ANDROID_HOME/build-tools/35.0.0"
+          {
+            printf 'Tested commit: %s\nCI run: %s\n' "$(git rev-parse HEAD)" "$GITHUB_RUN_ID"
+            "$build_tools/aapt2" dump badging "$apk" | sed -n '/^package: /p'
+            printf 'APK bytes: %s\n' "$(wc -c < "$apk")"
+            "$build_tools/apksigner" verify --verbose --print-certs "$apk"
+          } | tee app/build/debug-apk-metadata.txt
+          "$build_tools/aapt2" dump permissions "$apk" > app/build/permissions.txt
+          python3 tools/check_apk.py "$apk" app/build/permissions.txt
           cd app/build/outputs/apk/debug
           sha256sum app-debug.apk | tee SHA256SUMS
       - name: Upload test-only APK and evidence
@@ -52,6 +59,7 @@ jobs:
             app/build/build-tooling-inventory.tsv
             app/build/debug-runtime.cdx.json
             app/build/permissions.txt
+            app/build/debug-apk-metadata.txt
             docs/THIRD_PARTY_NOTICES.md
             gradle/verification-metadata.xml
           if-no-files-found: error
@@ -113,6 +121,7 @@ jobs:
             app/build/upgrade-report.txt
             app/build/font-scale-report.txt
             app/build/emulator-startup.tsv
+            app/build/emulator-warm-startup.tsv
             app/build/emulator-startup-comparison.tsv
             app/build/emulator-search.tsv
             app/build/emulator-app-memory.txt

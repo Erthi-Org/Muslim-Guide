@@ -6,6 +6,7 @@ import android.view.Window
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -39,8 +40,15 @@ class AppearanceModel(app: Application) : AndroidViewModel(app) {
         private set
     var contrast by mutableStateOf(prefs.getBoolean("contrast", false))
         private set
-    fun appearance(value: String) { appearance = value; prefs.edit().putString("mode", value).apply() }
-    fun contrast(value: Boolean) { contrast = value; prefs.edit().putBoolean("contrast", value).apply() }
+    fun appearance(value: String) {
+        appearance = value
+        prefs.edit { putString("mode", value) }
+    }
+
+    fun contrast(value: Boolean) {
+        contrast = value
+        prefs.edit { putBoolean("contrast", value) }
+    }
 }
 
 class MainActivity : AppCompatActivity() {

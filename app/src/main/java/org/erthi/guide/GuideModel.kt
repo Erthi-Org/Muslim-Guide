@@ -6,10 +6,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 
-class GuideModel internal constructor(app: Application, private val store: LearningProgressStore) : AndroidViewModel(app) {
+class GuideModel internal constructor(
+    app: Application,
+    private val store: LearningProgressStore,
+    internal val content: GuideContentRepository = GuideContentRepository(app.assets)
+) : AndroidViewModel(app) {
     constructor(app: Application) : this(app, LearningProgressStore(app))
 
-    internal val content = GuideContentRepository(app.assets)
     internal var saveError by mutableStateOf(false)
         private set
     private var loadedSuccessfully = true

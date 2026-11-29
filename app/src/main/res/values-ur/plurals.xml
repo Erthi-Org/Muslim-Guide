@@ -8,4 +8,8 @@
   <item quantity="one">%1$d آیت</item>
   <item quantity="other">%1$d آیات</item>
  </plurals>
+ <plurals name="goal_progress">
+  <item quantity="one">%2$d میں سے %1$d ہدف مکمل</item>
+  <item quantity="other">%2$d میں سے %1$d اہداف مکمل</item>
+ </plurals>
 </resources>

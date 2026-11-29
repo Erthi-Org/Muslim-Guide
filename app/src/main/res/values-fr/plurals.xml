@@ -10,4 +10,9 @@
   <item quantity="many">%1$d versets</item>
   <item quantity="other">%1$d versets</item>
  </plurals>
+ <plurals name="goal_progress">
+  <item quantity="one">%1$d sur %2$d objectif atteint</item>
+  <item quantity="many">%1$d objectifs sur %2$d atteints</item>
+  <item quantity="other">%1$d objectifs sur %2$d atteints</item>
+ </plurals>
 </resources>

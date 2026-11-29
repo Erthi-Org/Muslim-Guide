@@ -67,7 +67,6 @@
  <string name="guide_tagline">Worship and remembrance for the Muslim family</string>
  <string name="clear_search">Clear search</string>
  <string name="no_search_results">No matching sections</string>
- <string name="goal_progress">%1$d of %2$d goals completed</string>
  <string name="goal_finished">I completed this goal</string>
  <string name="more">More</string>
  <string name="quran_supplications">Supplications from the Quran</string>
@@ -114,6 +113,8 @@
  <string name="pack_remove_confirm">Remove pack %1$s from this device?</string>
  <string name="pack_removed">Pack removed.</string>
  <string name="assessment_check">Check answer</string>
+ <string name="assessment_undo_last">Undo last choice</string>
+ <string name="assessment_answer_review">Correct response</string>
  <string name="assessment_correct">Correct answer.</string>
  <string name="assessment_incorrect">Review your answer and try again.</string>
  <string name="assessment_passed">You have passed this quiz.</string>

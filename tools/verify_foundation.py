@@ -2,6 +2,7 @@
 """Fail closed on source, content, locale and privacy regressions; no device claims."""
 from pathlib import Path
 from datetime import date
+from graphlib import TopologicalSorter
 from lesson_metadata import lesson_metadata
 import hashlib,json,re,xml.etree.ElementTree as ET
 r=Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ for folder in ['values','values-en','values-fr','values-tr','values-ur','values-
  for k,v in t.items():
   assert v.strip(),(folder,k)
   assert sorted(re.findall(r'%\d+\$[ds]',v))==sorted(re.findall(r'%\d+\$[ds]',strings[k])),(folder,k)
-plural_names = {'unit_activities', 'unit_verses'}
+plural_names = {'unit_activities', 'unit_verses', 'goal_progress'}
 for folder in ['values','values-en','values-fr','values-tr','values-ur','values-in','values-de','values-es']:
  plurals = ET.parse(r/'app/src/main/res'/folder/'plurals.xml').getroot().findall('plurals')
  assert len(plurals) == len(plural_names) and {x.attrib['name'] for x in plurals} == plural_names
@@ -28,7 +29,12 @@ for folder in ['values','values-en','values-fr','values-tr','values-ur','values-
    assert {'one', 'many', 'other'} <= categories, (folder, plural.attrib['name'])
   for item in plural:
    value = item.text or ''
-   assert value.strip() and all(token == '%1$d' for token in re.findall(r'%[^\s]+', value))
+   tokens = sorted(re.findall(r'%\d+\$[ds]', value))
+   assert value.strip(), (folder, plural.attrib['name'])
+   if plural.attrib['name'] == 'goal_progress':
+    assert tokens == ['%1$d', '%2$d'], (folder, tokens)
+   else:
+    assert tokens in ([], ['%1$d']), (folder, tokens)
 manifest=ET.parse(r/'app/src/main/AndroidManifest.xml').getroot()
 assert not manifest.findall('uses-permission'),'No network, recording, location or broad storage permissions allowed in foundation'
 a=manifest.find('application');ns='{http://schemas.android.com/apk/res/android}'
@@ -103,7 +109,7 @@ for entry in assessment_catalog['entries']:
  assert kind in {'Choice', 'TrueFalse', 'Matching', 'Ordering'}
  assert entry['id'] not in assessment_ids
  assessment_ids.add(entry['id'])
- assert entry['scholarlyReview'] == entry['languageReview'] == 'approved'
+ assert entry['scholarlyReview'] == entry['languageReview'] == entry['rightsReview'] == 'approved'
  assert all(isinstance(entry[field], str) and entry[field].strip()
             for field in ('source', 'license', 'reviewReference'))
  assert {'ar', 'en'} <= entry['content'].keys()
@@ -162,10 +168,15 @@ assert curriculum['schema'] == 1
 assert [unit['id'] for unit in curriculum['units']] == module_id_list
 assert all((r / path).is_file() for path in curriculum['sources'].values())
 review_tracks = {'scholarly', 'linguistic', 'rights', 'accessibility', 'childSuitability'}
+prerequisite_graph = {}
 for unit in curriculum['units']:
     module_id = unit['id']
     assert unit['existingLessonSteps'] == [step['id'] for step in catalog['modules'][module_id]]
-    assert set(unit['suggestedPrerequisites']) <= module_ids - {module_id}
+    prerequisites = unit['suggestedPrerequisites']
+    assert len(set(prerequisites)) == len(prerequisites), module_id
+    assert set(prerequisites) <= module_ids - {module_id}, module_id
+    prerequisite_graph[module_id] = prerequisites
+    assert unit['ageProposal'].strip() and unit['levelProposal'].strip(), module_id
     for field in ('title', 'introduction', 'objective', 'reviewActivity'):
         assert unit[field].keys() == {'ar', 'en'} and all(text.strip() for text in unit[field].values())
     assert unit['review'].keys() == review_tracks
@@ -173,6 +184,7 @@ for unit in curriculum['units']:
     assert unit['topicIntake'] and all(
         item['titleAr'].strip() and item['state'] == 'source-and-rights-needed' for item in unit['topicIntake']
     )
+assert set(TopologicalSorter(prerequisite_graph).static_order()) == module_ids
 print('Draft curriculum: ordered coverage of all 11 modules and existing lesson steps')
 metadata = lesson_metadata(r)['lessons']
 assert [record['id'] for record in metadata] == [

@@ -67,7 +67,6 @@
  <string name="guide_tagline">Ibadah dan zikir untuk keluarga Muslim</string>
  <string name="clear_search">Hapus pencarian</string>
  <string name="no_search_results">Tidak ada bagian yang cocok</string>
- <string name="goal_progress">%1$d dari %2$d tujuan selesai</string>
  <string name="goal_finished">Saya telah menyelesaikan tujuan ini</string>
  <string name="more">Lainnya</string>
  <string name="quran_supplications">Doa dari Al-Qur’an</string>
@@ -114,6 +113,8 @@
  <string name="pack_remove_confirm">Hapus paket %1$s dari perangkat ini?</string>
  <string name="pack_removed">Paket dihapus.</string>
  <string name="assessment_check">Periksa jawaban</string>
+ <string name="assessment_undo_last">Batalkan pilihan terakhir</string>
+ <string name="assessment_answer_review">Jawaban yang benar</string>
  <string name="assessment_correct">Jawaban benar.</string>
  <string name="assessment_incorrect">Periksa jawabanmu dan coba lagi.</string>
  <string name="assessment_passed">Kamu sudah lulus kuis ini.</string>

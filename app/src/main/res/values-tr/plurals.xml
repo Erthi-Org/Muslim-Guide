@@ -8,4 +8,8 @@
   <item quantity="one">%1$d ayet</item>
   <item quantity="other">%1$d ayet</item>
  </plurals>
+ <plurals name="goal_progress">
+  <item quantity="one">%2$d hedeften %1$d tamamlandı</item>
+  <item quantity="other">%2$d hedeften %1$d tamamlandı</item>
+ </plurals>
 </resources>

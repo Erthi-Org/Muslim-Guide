@@ -67,7 +67,6 @@
  <string name="guide_tagline">Adoración y recuerdo para la familia musulmana</string>
  <string name="clear_search">Borrar búsqueda</string>
  <string name="no_search_results">No hay secciones coincidentes</string>
- <string name="goal_progress">%1$d de %2$d objetivos completados</string>
  <string name="goal_finished">He completado este objetivo</string>
  <string name="more">Más</string>
  <string name="quran_supplications">Súplicas del Corán</string>
@@ -114,6 +113,8 @@
  <string name="pack_remove_confirm">¿Quitar el paquete %1$s de este dispositivo?</string>
  <string name="pack_removed">Paquete eliminado.</string>
  <string name="assessment_check">Comprobar respuesta</string>
+ <string name="assessment_undo_last">Deshacer la última selección</string>
+ <string name="assessment_answer_review">Respuesta correcta</string>
  <string name="assessment_correct">Respuesta correcta.</string>
  <string name="assessment_incorrect">Revisa tu respuesta e inténtalo de nuevo.</string>
  <string name="assessment_passed">Has superado este cuestionario.</string>

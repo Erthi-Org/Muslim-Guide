@@ -14,6 +14,8 @@ Match every result to the run's tested tree. A PR run can use GitHub's synthetic
 
 CI records five emulator cold-start samples per API using `am start -W` TotalTime. Compare runner distributions conservatively. The artifact also includes the debug APK checksum and runtime SBOM. The separate search and memory reports use emulator samples. Memory pressure, ANR review and physical-device measurements remain open.
 
+The warm-start report recreates the launch activity using Android's clear-task and new-task flags. It records ten TotalTime measurements with the app process kept alive, verifies the same PID after each launch, and retains Android's launch-state label when provided.
+
 ## Recovery and upgrade
 
 - API 26 and 35 exercise all four quiz formats with synthetic inputs. The catalog remains empty pending human approval.
@@ -38,3 +40,16 @@ The connected Quran display case finds all 16 registered excerpts through the se
 API 35 runs `tools/compare_emulator_startup.sh` after the stateful checks. It builds the recorded pre-slowdown revision with the same SDK, JDK and Gradle as the candidate. The two APKs share a disposable emulator and signer. The ABBA order uses four batches, one discarded launch per batch, and ten measured process-cold starts per version after a data reset per batch. The report preserves revisions and sample order. Compare its results separately from the independent hosted runs and physical-device acceptance.
 
 The restart harness seeds a separate synthetic assessment snapshot, force-stops the process, then verifies the exact partial answers and resume step before cleaning that fixture. Family fixtures additionally exercise a bounded export/restore for one generated ID while checking the other profile and the last valid snapshot.
+
+The keyboard assessment case moves through Home, Library and the lesson with Tab and Enter. It checks the prerequisite, four question formats, answer changes, submission, correct-response review, retry, and completion without adding a second pass. The restart runner also saves a choice with those keys, verifies process termination through ADB, then opens the lesson with the keyboard and submits the restored attempt. The independent path check records and reloads progress for all 35 packaged steps. The tablet pass checks the objectives on all 11 unit pages.
+
+## Android lint review
+
+The 40 warnings in the reference build fall into these groups. The goal summary now uses locale plurals, and appearance preferences use the existing AndroidX edit extension.
+
+| Category | Reference findings | Disposition |
+| --- | --- | --- |
+| Localization | One `PluralsCandidate` and one Indonesian `UnusedTranslation` | Goal counts use the total goal count's plural category. The resource qualifier `values-in` is Android's legacy Indonesian alias. The locale switch exercises `id` on API 26 and API 35. |
+| Compatibility | One `OldTargetApi` and one `UnusedAttribute` | API 35 is the current verified target. Android 13 and later consume `localeConfig`. AppCompat provides in-app language selection on API 26. |
+| Maintainability | Nine `GradleDependency`, 25 `UnusedResources`, and two `UseKtx` | Upgrades require verification against current resolved pins. Dormant translation keys are retained during editorial review. The two preference writes now use KTX with asynchronous apply. |
+| Security, accessibility, correctness and performance | No warnings with those categories in the reference lint report | Their regression suites and human acceptance continue independently. |

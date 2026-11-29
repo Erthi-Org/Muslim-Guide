@@ -17,3 +17,21 @@ The [requirements matrix](FEATURE_PARITY.md) records the engineering baseline an
 | MG-087 | The [test plan](TEST_PLAN.md) records Debug upgrade and recovery coverage. Production variants are gated in Gradle. | Owner reviews signed-build custody and the scholarly, language, rights, child, privacy, accessibility and physical-device evidence before enabling candidate packaging. |
 | MG-088 | CI produces Debug APK checksums and a runtime SBOM. | Authorized release maintainer builds a signed candidate APK/AAB and records matching signatures, digests, reports and release notes after MG-087. |
 | MG-089 | The [release checklist](RELEASE_CHECKLIST.md) records distribution as an owner gate. | Owner gives explicit authorization for the exact version and channels before any public distribution. |
+
+## Record a gate decision
+
+Copy this form to the private review system for each of the 13 rows. Use the tested revision in the packet’s `REVIEW_STATUS.txt` and the SHA-256 values in its `SHA256SUMS`. For device and build decisions, attach the device/API and exact APK and certificate SHA-256 from the associated CI run. For production decisions, record the candidate APK/AAB and signing certificate after the owner authorizes candidate production packaging.
+
+| Field | Reviewer entry |
+| --- | --- |
+| Gate ID and current status | |
+| Tested repository revision | |
+| Item, device or build under review | |
+| Relevant asset or artifact SHA-256 | |
+| Criterion and observed result | |
+| Date and reviewer role | |
+| Evidence reference | |
+| Decision | Pending / Accepted / Changes required / Rejected |
+| Actions still required and responsible role | |
+
+لإثبات قرار أي بوابة، انسخ النموذج إلى سجل المراجعة الخاص وسجّل معرّف البوابة وحالتها، ومعرّف النسخة المختبرة، وبصمة المادة أو الحزمة، ونتيجة الاختبار، ودور المراجع وتاريخ القرار والإجراءات المتبقية. تحفظ المراجعة أدلة الأجهزة والتوقيع مع النسخة التي اختُبرت فعليًا.

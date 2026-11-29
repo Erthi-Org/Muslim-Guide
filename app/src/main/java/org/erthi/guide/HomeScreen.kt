@@ -421,7 +421,7 @@ fun HomeScreen(
                         Text(stringResource(title), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.semantics { heading() })
                         if (section == "progress") {
-                            Text(stringResource(R.string.goal_progress, model.finished.size, model.goals.size))
+                            Text(pluralStringResource(R.plurals.goal_progress, model.goals.size, model.finished.size, model.goals.size))
                             Text(stringResource(R.string.activity_progress, activityCounts.values.sum(), activities.values.sumOf { it.size }))
                             OutlinedButton(onClick = onLearningData) { Text(stringResource(R.string.learning_data)) }
                         }

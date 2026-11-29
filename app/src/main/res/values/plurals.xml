@@ -16,4 +16,12 @@
   <item quantity="many">%1$d آيةً</item>
   <item quantity="other">%1$d آية</item>
  </plurals>
+ <plurals name="goal_progress">
+  <item quantity="zero">أُنجز %1$d من %2$d هدف</item>
+  <item quantity="one">أُنجز %1$d من %2$d هدف</item>
+  <item quantity="two">أُنجز %1$d من هدفين (%2$d)</item>
+  <item quantity="few">أُنجز %1$d من %2$d أهداف</item>
+  <item quantity="many">أُنجز %1$d من %2$d هدفًا</item>
+  <item quantity="other">أُنجز %1$d من %2$d هدف</item>
+ </plurals>
 </resources>

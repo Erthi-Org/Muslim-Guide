@@ -8,4 +8,8 @@
   <item quantity="one">%1$d verse</item>
   <item quantity="other">%1$d verses</item>
  </plurals>
+ <plurals name="goal_progress">
+  <item quantity="one">%1$d of %2$d goal completed</item>
+  <item quantity="other">%1$d of %2$d goals completed</item>
+ </plurals>
 </resources>

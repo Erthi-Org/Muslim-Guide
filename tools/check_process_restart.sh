@@ -46,4 +46,17 @@ run_phase() {
   test -z "$(adb shell pidof "$package" || true)"
   run_phase assessment-verify
   echo "Partial synthetic assessment answers and resume position survived process death"
+
+  keyboard_test="$package.KeyboardAssessmentTest"
+  result=$(adb shell am instrument -w -e class "$keyboard_test" -e keyboardAssessmentPhase seed "$runner")
+  printf '%s\n' "$result"
+  grep -Eq 'OK \(1 test\)' <<< "$result"
+  adb shell am start -W -n "$package/.MainActivity"
+  test -n "$(adb shell pidof "$package")"
+  adb shell am force-stop "$package"
+  test -z "$(adb shell pidof "$package" || true)"
+  result=$(adb shell am instrument -w -e class "$keyboard_test" -e keyboardAssessmentPhase verify "$runner")
+  printf '%s\n' "$result"
+  grep -Eq 'OK \(1 test\)' <<< "$result"
+  echo "The keyboard assessment resumed its previous selection after force-stop"
 } 2>&1 | tee "$report"

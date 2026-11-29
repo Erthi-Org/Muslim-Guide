@@ -59,6 +59,11 @@ internal fun AssessmentCard(
                     }
                 }
             }
+            if (result == null && answers.isNotEmpty()) {
+                TextButton(onClick = { onAttemptChanged(AssessmentAttempt(answers.dropLast(1))) }) {
+                    Text(stringResource(R.string.assessment_undo_last))
+                }
+            }
         } else {
             repeat(question.answerCount) { index ->
                 Column(Modifier.selectableGroup()) {
@@ -99,6 +104,20 @@ internal fun AssessmentCard(
         }
         if (feedback != null) Text(feedback,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        if (result == false) {
+            Text(stringResource(R.string.assessment_answer_review),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() })
+            question.correctAnswers.forEachIndexed { index, id ->
+                val answer = question.options.first { it.id == id }.text
+                val prompt = question.matchingPrompts.getOrNull(index)
+                Text(when {
+                    prompt != null -> "$prompt — $answer"
+                    ordering -> "${index + 1}. $answer"
+                    else -> answer
+                })
+            }
+        }
         if (result != null || answers.any { it.isNotEmpty() }) {
             TextButton(modifier = Modifier.testTag("assessment-retry"),
                 onClick = { onAttemptChanged(question.emptyAttempt()) }) { Text(stringResource(R.string.retry)) }

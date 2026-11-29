@@ -1,9 +1,14 @@
 package org.erthi.guide
 
+import android.app.Application
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.core.util.AtomicFile
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestRule
@@ -46,6 +51,39 @@ class LessonPathTest {
         rule.waitUntil(60000) {
             rule.onAllNodesWithContentDescription(rule.activity.getString(R.string.settings))
                 .fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    @Test fun everyPackagedUnitRetainsIndependentCompletionAndResumePosition() {
+        val app = rule.activity.application as Application
+        val snapshot = AtomicFile(File(app.cacheDir, "all-lesson-paths.json"))
+        snapshot.delete()
+        try {
+            val store = LearningProgressStore(app, snapshot, "all-lesson-paths-legacy")
+            val model = GuideModel(app, store)
+            assertEquals(11, model.content.paths.size)
+            assertEquals(35, model.content.paths.values.sumOf { it.size })
+            rule.runOnIdle {
+                for ((module, steps) in model.content.paths) {
+                    assertTrue(steps.none(model::isCompleted))
+                    for (step in steps) {
+                        model.saveLessonPosition(module, step)
+                        when (step) {
+                            is LessonStep.Activity -> model.toggleActivity(step.id)
+                            is LessonStep.Reading -> model.toggleReading(step)
+                            is LessonStep.Assessment -> error("The packaged catalog awaits assessment approval")
+                        }
+                    }
+                    assertTrue(steps.all(model::isCompleted))
+                }
+            }
+            val restored = GuideModel(app, store)
+            for ((module, steps) in restored.content.paths) {
+                assertEquals(steps.last().id, restored.lessonPosition(module))
+                assertTrue(steps.all(restored::isCompleted))
+            }
+        } finally {
+            snapshot.delete()
         }
     }
 
