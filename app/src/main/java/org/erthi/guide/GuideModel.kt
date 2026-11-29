@@ -12,10 +12,12 @@ class GuideModel internal constructor(app: Application, private val store: Learn
     internal val content = GuideContentRepository(app.assets)
     internal var saveError by mutableStateOf(false)
         private set
+    private var loadedSuccessfully = true
     internal var progress by mutableStateOf(
         try {
             store.load(content.paths)
         } catch (_: java.io.IOException) {
+            loadedSuccessfully = false
             saveError = true
             LearningProgress()
         }
@@ -28,9 +30,12 @@ class GuideModel internal constructor(app: Application, private val store: Learn
     internal val readSteps: Set<String> get() = progress.completedReadings
 
     internal fun replaceProgress(updated: LearningProgress): Boolean {
-        if (updated == progress) return true
+        if (updated == progress && loadedSuccessfully) return true
         saveError = !store.save(updated, content.paths)
-        if (!saveError) progress = updated
+        if (!saveError) {
+            progress = updated
+            loadedSuccessfully = true
+        }
         return !saveError
     }
 

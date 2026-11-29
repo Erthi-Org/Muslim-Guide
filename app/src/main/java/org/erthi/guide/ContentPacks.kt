@@ -51,23 +51,23 @@ internal class ContentPackVerifier(
         }
         require(files.size == 2)
         val manifest = files.getValue("manifest.json").asJson()
-        require(manifest.getInt("schema") == 1)
-        require(manifest.getString("id") == approval.id && manifest.getInt("version") == approval.version)
-        require(appVersionCode in manifest.getInt("minAppVersionCode")..manifest.getInt("maxAppVersionCode"))
-        require(manifest.getString("reviewStatus") == "approved")
+        require(manifest.integer("schema") == 1)
+        require(manifest.string("id") == approval.id && manifest.integer("version") == approval.version)
+        require(appVersionCode in manifest.integer("minAppVersionCode")..manifest.integer("maxAppVersionCode"))
+        require(manifest.string("reviewStatus") == "approved")
         val declaredFiles = manifest.getJSONObject("files")
         val resourceBytes = files.getValue("resources.json")
         require(declaredFiles.length() == 1 && declaredFiles.getString("resources.json") == resourceBytes.sha256())
-        val language = manifest.getString("language")
+        val language = manifest.string("language")
         require(languageTag.matches(language))
         val modules = manifest.getJSONArray("modules")
-        val included = List(modules.length(), modules::getString).toSet()
+        val included = List(modules.length()) { modules.get(it) as? String ?: error("Expected a module ID") }.toSet()
         require(included.isNotEmpty() && included.size == modules.length() && supportedModules.containsAll(included))
         val entries = resourceBytes.asJson().getJSONArray("resources")
         require(entries.length() in 1..50)
         val resources = List(entries.length()) { index ->
             val entry = entries.getJSONObject(index)
-            val module = entry.getString("module")
+            val module = entry.string("module")
             require(module in included)
             PackResource(module, entry.text("title", 240), entry.text("text", 12_000), entry.text("source", 1_000))
         }
@@ -112,11 +112,11 @@ internal class ContentPackStore(
         @Suppress("DEPRECATION")
         fun create(context: Context, modules: Set<String>): ContentPackStore {
             val registry = context.assets.open("approved-content-packs.json").use { it.readBounded(64 * 1024) }.asJson()
-            require(registry.getInt("schema") == 1)
+            require(registry.integer("schema") == 1)
             val entries = registry.getJSONArray("packs")
             val approvals = List(entries.length()) { index ->
                 val row = entries.getJSONObject(index)
-                PackApproval(row.getString("id"), row.getInt("version"), row.getString("sha256"))
+                PackApproval(row.string("id"), row.integer("version"), row.string("sha256"))
             }
             val appVersionCode = context.packageManager.getPackageInfo(context.packageName, 0).versionCode
             return ContentPackStore(File(context.filesDir, "content-packs"),
@@ -125,8 +125,14 @@ internal class ContentPackStore(
     }
 }
 
+private fun JSONObject.integer(key: String): Int =
+    get(key) as? Int ?: throw IllegalArgumentException("Expected an integer for $key")
+
+private fun JSONObject.string(key: String): String =
+    get(key) as? String ?: throw IllegalArgumentException("Expected a string for $key")
+
 private fun JSONObject.text(key: String, limit: Int): String =
-    getString(key).also { require(it.isNotBlank() && it.length <= limit) }
+    string(key).also { require(it.isNotBlank() && it.length <= limit) }
 
 private fun ByteArray.asJson(): JSONObject = JSONObject(decodeToString(throwOnInvalidSequence = true))
 

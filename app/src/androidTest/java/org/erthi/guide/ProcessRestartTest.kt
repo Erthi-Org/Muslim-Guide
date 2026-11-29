@@ -63,6 +63,9 @@ class ProcessRestartTest {
                 assertEquals("prayer:read:2:43", model.lessonPosition("prayer"))
                 assertEquals(setOf("prayer:read:2:43"), model.readSteps)
                 if (phase == "upgrade") {
+                    val appearance = AppearanceModel(app)
+                    assertEquals("dark", appearance.appearance)
+                    assertTrue(appearance.contrast)
                     assertTrue(model.replaceProgress(model.progress.copy(bookmarks = setOf("2:43"))))
                     assertTrue(app.getSharedPreferences("guide-learning-v1", 0).all.isEmpty())
                     assertEquals(model.progress, GuideModel(app).progress)

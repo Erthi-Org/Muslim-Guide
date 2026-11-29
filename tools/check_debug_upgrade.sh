@@ -27,13 +27,21 @@ adb uninstall "$app"
 adb install "$previous/app/build/outputs/apk/debug/app-debug.apk"
 adb install -t "$previous/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
 printf 'Prior Debug revision: %s\n' "$baseline"
+grep -q 'versionCode=1 ' <<< "$(adb shell dumpsys package "$app")"
+sha256sum "$previous/app/build/outputs/apk/debug/app-debug.apk"
 run_phase seed
 adb shell am force-stop "$app"
+adb shell "run-as $app sh -c 'cat > shared_prefs/appearance.xml'" <<'SETTINGS'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map><string name="mode">dark</string><boolean name="contrast" value="true" /></map>
+SETTINGS
 
 adb uninstall "$app.test"
 adb install -r "$root/app/build/outputs/apk/debug/app-debug.apk"
 adb install -t "$root/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
 printf 'Upgraded Debug revision: %s\n' "$(git rev-parse HEAD)"
+grep -q 'versionCode=2 ' <<< "$(adb shell dumpsys package "$app")"
+sha256sum "$root/app/build/outputs/apk/debug/app-debug.apk"
 run_phase upgrade
 adb shell am force-stop "$app"
 run_phase verify

@@ -64,3 +64,10 @@
 - Extracted the stable 11-module registry and reusable offline index. Added a sourced-content outline and a five-step supplications regression without changing curriculum asset bytes.
 - Added compact 320×640-equivalent emulator coverage for search, lesson and sources in RTL/LTR at 200% font, and raw search, stability, memory and APK measurements. The review packet carries a private-record acceptance worksheet.
 - Verified the 79 distinct Debug runtime artifacts against bytes from the official Maven publishers and recorded POM license declarations. The SBOM now removes the one identical duplicate AndroidX Core artifact and fails on conflicting identities.
+
+- The first continuation build passed. API 26 reported one ambiguous bookmark selector; the test now targets the clickable search result. The second continuation run exercises the revised test and records performance and dependency evidence.
+- Added a harmless duplicate-entry pack fixture, strict manifest integer checks, assessment boundary assertions and explicit traversal semantics. Debug upgrade evidence includes both APK digests and preservation of prior appearance settings.
+
+- [Continuation run 46230251173](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46230251173) passed all four jobs at PR head `58e296149d5df2e6a2fcd496d36fafc32d6e8425`. Both emulators passed the real in-place Debug upgrade from `a461ffb` and staged progress/pack write interruption. The artifact's checkout SHA is `e9b95a6ea7c0546a817f5ba83871b209de781f00`.
+- In the API 26 continuation sample, median warm lookup times with result checks were 110.0 ms for 500 Arabic lookups and 62.5 ms for 500 English lookups. Instrumented PSS was 25,325–25,530 KiB. The sampled Debug APK was 17,479,436 bytes. Raw rows, startup and uninstrumented app memory reports are in the [API 26 artifact](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46230251173/artifacts/15297443287).
+- The updated requirement table records the exact run for promotions. Provider behavior, physical-device performance and TalkBack, children's suitability, all human content and rights decisions, and release approval remain open.

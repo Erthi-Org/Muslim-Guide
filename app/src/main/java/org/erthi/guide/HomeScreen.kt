@@ -128,7 +128,7 @@ fun HomeScreen(
             else -> section = "home"
         }
     }
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("guide-root").safeDrawingPadding().imePadding()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("guide-root").semantics { isTraversalGroup = true }.safeDrawingPadding().imePadding()) {
         BoxWithConstraints(Modifier.weight(1f)) {
             val compact = maxWidth < 320.dp || LocalDensity.current.fontScale >= 1.35f
             val extraArt = if (compact || query.isNotBlank()) 0.dp
@@ -319,9 +319,11 @@ fun HomeScreen(
                     }
                 } else if (section == "sources") {
                     item(key = "sources") {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        val title = stringResource(R.string.sources)
+                        Column(Modifier.semantics { paneTitle = title },
+                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             TextButton(onClick = { section = "library" }) { Text(stringResource(R.string.back)) }
-                            PageTitle(stringResource(R.string.sources))
+                            PageTitle(title)
                             Text(stringResource(R.string.source_credit), modifier = Modifier.semantics { heading() })
                             Text("CC BY 3.0 · Tanzil Project")
                             Text(stringResource(R.string.quran_scholarly_pending))
@@ -409,7 +411,8 @@ fun HomeScreen(
             val focusManager = LocalFocusManager.current
             OutlinedTextField(
                 value = query, onValueChange = { query = it },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+                    .semantics { traversalIndex = -1f }, singleLine = true,
                 label = { Text(stringResource(R.string.search)) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),

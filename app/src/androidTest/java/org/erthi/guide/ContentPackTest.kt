@@ -51,11 +51,16 @@ class ContentPackTest {
         for (rejected in listOf(
             contentPackFixture(version = 1, resourceText = "x".repeat(192 * 1024)),
             contentPackFixture(version = 1, resourcePath = "nested/resources.json"),
+            contentPackFixture(version = 1, resourcePath = "./resources.json"),
+            contentPackFixture(version = 1, manifestVersion = "1"),
             contentPackFixture(version = 1, moduleIds = listOf("child", "child"))
         )) {
             assertTrue(runCatching { fixturePackVerifier(rejected).verify(rejected) }.isFailure)
         }
         assertTrue(runCatching { fixturePackVerifier(normal, normal) }.isFailure)
+        val duplicate = InstrumentationRegistry.getInstrumentation().context.assets.open("duplicate-pack-entry.zip")
+            .use { it.readBytes() }
+        assertTrue(runCatching { fixturePackVerifier(duplicate).verify(duplicate) }.isFailure)
     }
 
     @Test fun failedUpdateLeavesInstalledPackAndCanBeRetried() {
@@ -89,6 +94,7 @@ internal fun fixturePackVerifier(vararg archives: ByteArray): ContentPackVerifie
 internal fun contentPackFixture(
     version: Int,
     minApp: Int = 1,
+    manifestVersion: Any = version,
     extraEntry: Boolean = false,
     resourcePath: String = "resources.json",
     resourceText: String = "Sort the red and blue cards into two groups.",
@@ -104,7 +110,7 @@ internal fun contentPackFixture(
     val manifest = JSONObject()
         .put("schema", 1)
         .put("id", "course-fixture")
-        .put("version", version)
+        .put("version", manifestVersion)
         .put("minAppVersionCode", minApp)
         .put("maxAppVersionCode", maxOf(minApp, 1))
         .put("reviewStatus", "approved")

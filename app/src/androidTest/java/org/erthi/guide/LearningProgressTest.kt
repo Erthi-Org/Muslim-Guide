@@ -82,6 +82,18 @@ class LearningProgressTest {
         storage.delete()
     }
 
+    @Test fun confirmedEmptyReplacementClearsUnreadablePrivateSnapshot() {
+        val snapshot = AtomicFile(File(app.cacheDir, "unreadable-progress-test.json")).apply { delete() }
+        snapshot.writeSnapshot("{".encodeToByteArray())
+        val store = LearningProgressStore(app, snapshot, "unreadable-progress-legacy")
+        val model = GuideModel(app, store)
+        assertTrue(model.saveError)
+        model.dismissSaveError()
+        assertTrue(model.replaceProgress(LearningProgress()))
+        assertEquals(LearningProgress(), store.load(paths))
+        snapshot.delete()
+    }
+
     @Test fun importRejectsOversizedInvalidUtf8AndTruncatedDocuments() {
         for (bytes in listOf(
             ByteArray(MAX_BACKUP_BYTES + 1),

@@ -52,7 +52,9 @@ if (r/'docs/upstream/IMPORT_MANIFEST.json').exists():
 print('Eight locale sets, format arguments, privacy manifest, content registry and credential guards: PASS')
 
 activities = json.loads((r/'app/src/main/assets/learning-activities.json').read_text())
-module_ids = set(re.findall(r'LearningModule\("([^"]+)"', (r/'app/src/main/java/org/erthi/guide/GuideCurriculum.kt').read_text()))
+module_id_list = re.findall(r'LearningModule\("([^"]+)"', (r/'app/src/main/java/org/erthi/guide/GuideCurriculum.kt').read_text())
+module_ids = set(module_id_list)
+assert len(module_id_list) == len(module_ids) == 11
 assert set(activities) == module_ids
 assert all(len(rows) == 2 and all(len(row) == 4 and all(isinstance(x, str) and x.strip() for x in row) for row in rows) for rows in activities.values())
 print("Offline activities: two bilingual entries per module")

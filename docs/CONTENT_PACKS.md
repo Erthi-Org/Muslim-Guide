@@ -9,3 +9,5 @@ Schema 1 supports read-only supplemental resources for original modules. Archive
 The application trusts complete archive SHA-256 values in its bundled approval registry. Accept registry changes only after scholarly, linguistic and redistribution review of the exact bytes. The current approval list is empty. Tests use synthetic nonreligious material, which never enters the production content registry.
 
 Archive and decompressed entry sizes are bounded. Entries are read into memory by their permitted names and are never extracted. Validation precedes atomic storage. Packs contain text only. Updating requires a higher approved version.
+
+Debug tests check compressed and decoded size bounds, duplicate entries and approvals, non-root entry names, integer types, aborted writes and preservation of the installed version. The importer exercises the Android result contract with synthetic local file results. Device-level testing through external providers remains part of the acceptance worksheet.

@@ -34,4 +34,24 @@ class AssessmentQuestionTest {
             assertTrue(question.isCorrect(listOf("red", "blue")))
         }
     }
+
+    @Test fun maximumOrderingAndMatchingRejectInvalidDefinitions() {
+        val options = (1..10).map { AnswerOption("tile-$it", "Tile $it") }
+        val order = options.map { it.id }
+        val ordering = AssessmentQuestion("max", AssessmentType.Ordering, "Order the tiles.",
+            options, emptyList(), order, "Synthetic fixture")
+        assertTrue(ordering.isCorrect(order))
+        assertFalse(ordering.canGrade(order.dropLast(1)))
+        assertFalse(ordering.canGrade(order.dropLast(1) + "missing"))
+        assertFalse(ordering.canGrade(order + order.first()))
+        for (invalid in listOf<() -> AssessmentQuestion>(
+            { ordering.copy(options = options + AnswerOption("tile-11", "Tile 11")) },
+            { ordering.copy(options = options.dropLast(1) + options.first()) },
+            { ordering.copy(type = AssessmentType.Matching, matchingPrompts = listOf("Only one")) },
+            { ordering.copy(type = AssessmentType.TrueFalse, correctAnswers = listOf(order.first())) }
+        )) {
+            assertTrue(runCatching(invalid).exceptionOrNull() is IllegalArgumentException)
+        }
+    }
+
 }

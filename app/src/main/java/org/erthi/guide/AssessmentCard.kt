@@ -47,9 +47,13 @@ internal fun AssessmentCard(
             modifier = Modifier.semantics { heading() })
         if (englishFallback) Text(stringResource(R.string.english_content))
         if (ordering) {
-            answers.forEachIndexed { index, id ->
-                val option = question.options.first { it.id == id }
-                Text("${index + 1}. ${option.text}")
+            if (answers.isNotEmpty()) {
+                Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+                    answers.forEachIndexed { index, id ->
+                        val option = question.options.first { it.id == id }
+                        Text("${index + 1}. ${option.text}")
+                    }
+                }
             }
             for (option in question.options) {
                 if (option.id !in answers) {

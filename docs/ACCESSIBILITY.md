@@ -4,6 +4,6 @@ Use Compose headings, accessible control names, selected/toggle state and minimu
 
 Record device, API, locale, font, theme, commit, actual focus/announcement and result. Check that activity completion and goals are distinguishable, lesson steps announce progress, and Quran references, reading order and source attribution can be reached. Current emulator tests provide Compose semantics and rendering evidence. Physical and human acceptance is pending.
 
-The API 35 CI runner also sets the Android system font to 200% and checks lesson entry and source details in English/light and Arabic/dark. It restores the system setting after the test. Screenshots carry the tested Git revision and Android API in their artifact.
+The API 35 CI runner also sets the Android system font to 200% and checks lesson entry, sources and verse search at a compact 320×640 viewport in English/light and Arabic/dark. It restores the font and display settings after the test. Screenshots carry the tested Git revision and Android API in their artifact.
 
 At enlarged font settings, the main destination bar uses a full-width navigation button. Its scrollable menu gives each destination its own row. The earlier 200% capture showed the five simultaneous labels wrapping mid-word on a narrow screen.
