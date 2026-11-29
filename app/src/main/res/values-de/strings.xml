@@ -142,4 +142,9 @@
  <string name="unit_assessment">Test</string>
  <string name="quran_language">Arabischer Text</string>
  <string name="copy_verse">Vers kopieren</string>
+ <string name="audio_play">Audio abspielen</string>
+ <string name="audio_pause">Audio pausieren</string>
+ <string name="audio_stop">Audio stoppen</string>
+ <string name="audio_speed">Wiedergabegeschwindigkeit %1$s×</string>
+ <string name="audio_repeat">Audio wiederholen</string>
 </resources>

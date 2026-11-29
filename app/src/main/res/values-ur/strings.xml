@@ -142,4 +142,9 @@
  <string name="unit_assessment">جائزہ</string>
  <string name="quran_language">عربی متن</string>
  <string name="copy_verse">آیت نقل کریں</string>
+ <string name="audio_play">آڈیو چلائیں</string>
+ <string name="audio_pause">آڈیو عارضی طور پر روکیں</string>
+ <string name="audio_stop">آڈیو بند کریں</string>
+ <string name="audio_speed">چلانے کی رفتار %1$s×</string>
+ <string name="audio_repeat">آڈیو دہرائیں</string>
 </resources>

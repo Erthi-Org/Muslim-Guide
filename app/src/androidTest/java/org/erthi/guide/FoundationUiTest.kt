@@ -1,6 +1,10 @@
 package org.erthi.guide
 
 import android.content.pm.PackageManager
+import android.os.Process
+import android.system.Os
+import androidx.core.util.AtomicFile
+import java.io.File
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 
@@ -94,6 +98,25 @@ class FoundationUiTest {
         assertEquals(0,app.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP)
         val info=rule.activity.packageManager.getPackageInfo(rule.activity.packageName,android.content.pm.PackageManager.GET_PERMISSIONS)
         assertTrue(info.requestedPermissions.orEmpty().all { it == rule.activity.packageName+".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" })
+    }
+
+    @Test fun progressSnapshotIsOwnedByTheAppAndOutsideSharedStorage() {
+        val context = rule.activity.applicationContext
+        val probe = File.createTempFile("sandbox-audit", ".json", context.filesDir)
+        val snapshot = AtomicFile(probe).apply { delete() }
+        try {
+            val paths = GuideContentRepository(context.assets).paths
+            val store = LearningProgressStore(context, snapshot, "sandbox-audit-legacy")
+            val progress = LearningProgress(bookmarks = setOf("2:43"))
+            assertTrue(store.save(progress, paths))
+            assertEquals(progress, store.load(paths))
+            assertEquals(context.filesDir.canonicalFile, snapshot.baseFile.canonicalFile.parentFile)
+            val file = Os.stat(snapshot.baseFile.absolutePath)
+            assertEquals(Process.myUid(), file.st_uid)
+            assertEquals(0, file.st_mode and 0x7)
+        } finally {
+            snapshot.delete()
+        }
     }
 
     @Test fun mergedManifestExposesOnlyLauncherAndProtectedProfileReceiver() {

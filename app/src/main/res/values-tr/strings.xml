@@ -142,4 +142,9 @@
  <string name="unit_assessment">Değerlendirme</string>
  <string name="quran_language">Arapça metin</string>
  <string name="copy_verse">Ayeti kopyala</string>
+ <string name="audio_play">Sesi oynat</string>
+ <string name="audio_pause">Sesi duraklat</string>
+ <string name="audio_stop">Sesi durdur</string>
+ <string name="audio_speed">Oynatma hızı %1$s×</string>
+ <string name="audio_repeat">Sesi tekrarla</string>
 </resources>

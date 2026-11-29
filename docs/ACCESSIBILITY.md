@@ -9,3 +9,8 @@ The API 35 CI runner also sets the Android system font to 200% and checks lesson
 At enlarged font settings, the main destination bar uses a full-width navigation button. Its scrollable menu gives each destination its own row. The earlier 200% capture showed the five simultaneous labels wrapping mid-word on a narrow screen.
 
 Use the [accessibility and child acceptance cases](review/acceptance-track.md) to record the focus order, spoken labels and completion feedback for a tested version.
+
+
+The synthetic audio fixture retains visible text when playback is unavailable. The keyboard case focuses and activates playback, checks the pause action, stop, speed and repeat state. This is an engineering test host. Public media scope and human confirmation stay in the release gates.
+
+يُبقي اختبار الصوت الاصطناعي البديل النصي ظاهرًا عند تعذر التشغيل، ويختبر التركيز والتشغيل بلوحة المفاتيح ثم الإيقاف والسرعة والتكرار. يظل اعتماد تشغيل الوسائط وتجربة الإتاحة البشرية ضمن بوابات الإصدار.

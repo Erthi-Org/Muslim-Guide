@@ -142,4 +142,9 @@
  <string name="unit_assessment">التقييم</string>
  <string name="quran_language">النص بالعربية</string>
  <string name="copy_verse">نسخ الآية</string>
+ <string name="audio_play">تشغيل الصوت</string>
+ <string name="audio_pause">إيقاف الصوت مؤقتًا</string>
+ <string name="audio_stop">إيقاف الصوت</string>
+ <string name="audio_speed">سرعة التشغيل %1$s×</string>
+ <string name="audio_repeat">تكرار الصوت</string>
 </resources>

@@ -142,4 +142,9 @@
  <string name="unit_assessment">Penilaian</string>
  <string name="quran_language">Teks bahasa Arab</string>
  <string name="copy_verse">Salin ayat</string>
+ <string name="audio_play">Putar audio</string>
+ <string name="audio_pause">Jeda audio</string>
+ <string name="audio_stop">Hentikan audio</string>
+ <string name="audio_speed">Kecepatan pemutaran %1$s×</string>
+ <string name="audio_repeat">Ulangi audio</string>
 </resources>
