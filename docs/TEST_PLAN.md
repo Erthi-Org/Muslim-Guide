@@ -50,7 +50,7 @@ The 40 warnings in the reference build fall into these groups. The goal summary 
 | Category | Reference findings | Disposition |
 | --- | --- | --- |
 | Localization | One `PluralsCandidate` and one Indonesian `UnusedTranslation` | Goal counts use the total goal count's plural category. The resource qualifier `values-in` is Android's legacy Indonesian alias. The locale switch exercises `id` on API 26 and API 35. |
-| Compatibility | One `OldTargetApi` and one `UnusedAttribute` | API 35 is the current verified target. Android 13 and later consume `localeConfig`. AppCompat provides in-app language selection on API 26. |
+| Compatibility | One `OldTargetApi` and one `UnusedAttribute` | The alpha baseline targeted API 35. The 1.0 build targets API 36 for Play submission. Android 13 and later consume `localeConfig`. AppCompat provides in-app language selection on API 26. |
 | Maintainability | Nine `GradleDependency`, 25 `UnusedResources`, and two `UseKtx` | Upgrades require verification against current resolved pins. Dormant translation keys are retained during editorial review. The two preference writes now use KTX with asynchronous apply. |
 | Security, accessibility, correctness and performance | No warnings with those categories in the reference lint report | Their regression suites and human acceptance continue independently. |
 

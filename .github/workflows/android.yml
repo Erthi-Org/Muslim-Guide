@@ -22,6 +22,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.4'
+      - name: Ensure Android 16 compile SDK
+        run: test -f "$ANDROID_HOME/platforms/android-36/android.jar" || sdkmanager "platforms;android-36"
       - name: Select Maven Central endpoint for hosted CI
         run: install -D .github/gradle/maven-central.init.gradle "$GRADLE_USER_HOME/init.d/erthi-maven-central.gradle"
       - name: Source, licensing, locale, Quran and privacy gates
@@ -41,11 +43,16 @@ jobs:
         run: |
           apk=app/build/outputs/apk/debug/app-debug.apk
           build_tools="$ANDROID_HOME/build-tools/35.0.0"
+          badging=$("$build_tools/aapt2" dump badging "$apk")
+          printf '%s\n' "$badging" | grep -Fx "minSdkVersion:'26'"
+          printf '%s\n' "$badging" | grep -Fx "targetSdkVersion:'36'"
+          "$build_tools/zipalign" -c -P 16 4 "$apk"
           {
             printf 'Tested commit: %s\nCI run: %s\n' "$(git rev-parse HEAD)" "$GITHUB_RUN_ID"
             printf 'Tested tree: %s\nPR head: %s\nPR base: %s\nRunner: %s/%s\n' \
               "$(git rev-parse HEAD^{tree})" "${PR_HEAD_SHA:-none}" "${PR_BASE_SHA:-none}" "$RUNNER_OS" "$RUNNER_ARCH"
-            "$build_tools/aapt2" dump badging "$apk" | sed -n '/^package: /p'
+            printf '%s\n' "$badging" | sed -n '/^package: /p; /^minSdkVersion:/p; /^targetSdkVersion:/p'
+            printf '16 KiB APK ZIP alignment: passed\n'
             printf 'APK bytes: %s\n' "$(wc -c < "$apk")"
             "$build_tools/apksigner" verify --verbose --print-certs "$apk"
           } | tee app/build/debug-apk-metadata.txt
@@ -93,6 +100,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.4'
+      - name: Ensure Android 16 compile SDK
+        run: test -f "$ANDROID_HOME/platforms/android-36/android.jar" || sdkmanager "platforms;android-36"
       - name: Select Maven Central endpoint for hosted CI
         run: install -D .github/gradle/maven-central.init.gradle "$GRADLE_USER_HOME/init.d/erthi-maven-central.gradle"
       - name: Enable KVM

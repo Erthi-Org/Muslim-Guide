@@ -2,7 +2,7 @@
 
 ## العربية
 
-يتطلب البناء JDK 17 وGradle 8.14.4 ومنصة Android SDK 35 وأدوات البناء 35.0.0. اضبط `ANDROID_HOME` على مسار SDK. استخدم فرع طلب الدمج الحالي لإكمال العمل. يعتمد التطبيق على واجهات Compose، ومستودع محتوى للقراءة دون اتصال، وطبقة حالة تحفظ التقدّم في ملف خاص. راجع [المعمارية](ARCHITECTURE.md) قبل تغيير المسارات أو البيانات.
+يتطلب البناء JDK 17 وGradle 8.14.4 ومنصة Android SDK 36 وأدوات البناء 35.0.0. اضبط `ANDROID_HOME` على مسار SDK. استخدم فرع طلب الدمج الحالي لإكمال العمل. يعتمد التطبيق على واجهات Compose، ومستودع محتوى للقراءة دون اتصال، وطبقة حالة تحفظ التقدّم في ملف خاص. راجع [المعمارية](ARCHITECTURE.md) قبل تغيير المسارات أو البيانات.
 
 1. شغّل أوامر التحقق أدناه. اختبر الواجهات على Android API 26 و35. يسجّل تشغيل GitHub Actions إصدار Android وGit وصور الشاشات، ويختبر الترقية الفعلية من النسخة الاختبارية الأولى.
 2. حافظ على معرفات الوحدات والأنشطة وبصمة ملف القرآن. ضع مسودات المناهج في مجلد المراجعة. يسجّل [سجل المحتوى](CONTENT_REGISTRY.json) ملفات التطبيق ومصادرها.
@@ -11,7 +11,7 @@
 
 ## English
 
-Build with JDK 17, Gradle 8.14.4, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` to the SDK location. Continue changes on the existing integration branch. Read the [architecture](ARCHITECTURE.md) before changing the Compose entry points, offline content repository or private learning snapshot.
+Build with JDK 17, Gradle 8.14.4, Android SDK Platform 36 and Build Tools 35.0.0. Set `ANDROID_HOME` to the SDK location. Continue changes on the existing integration branch. Read the [architecture](ARCHITECTURE.md) before changing the Compose entry points, offline content repository or private learning snapshot.
 
 1. Run the checks below. Exercise connected tests on both API 26 and API 35. Android CI records the tested revision and emulator captures, and exercises an in-place Debug v1 to v2 upgrade.
 2. Preserve the stable unit and activity IDs and the registered Quran digest. Keep editorial drafts in the review directory. Inspect the [content registry](CONTENT_REGISTRY.json) when adding a bundled asset.

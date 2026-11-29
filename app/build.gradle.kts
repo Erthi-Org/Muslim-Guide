@@ -13,11 +13,11 @@ val quranSourceDate = providers.fileContents(rootProject.layout.projectDirectory
 }
 android {
  namespace = "org.erthi.guide"
- compileSdk = 35
+ compileSdk = 36
  defaultConfig {
   applicationId = "org.erthi.guide"
   minSdk = 26
-  targetSdk = 35
+  targetSdk = 36
   versionCode = 2
   versionName = "0.1.0-alpha.1"
   resValue("string", "quran_source_revision_date", quranSourceDate.get())
