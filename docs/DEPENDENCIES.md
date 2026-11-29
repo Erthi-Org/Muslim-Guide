@@ -1,5 +1,5 @@
 # Dependency policy
-Pinned build plugins: AGP 8.10.1, Kotlin/Compose compiler 2.2.21; Gradle 8.11.1; Java 17; Android API 35, minimum 26. UI BOM 2024.12.01. See app/build.gradle.kts for exact library versions.
+Pinned build plugins: AGP 8.10.1, Kotlin/Compose compiler 2.4.21; Gradle 8.14.4; Java 17; Android API 35, minimum 26. UI BOM 2024.12.01. See app/build.gradle.kts for exact library versions.
 
 `:app:dependencyInventory` resolves the actual runtime artifacts, writes coordinates and SHA-256, and rejects unreviewed dependency families. The current families use Apache-2.0 (AndroidX, Kotlin, JetBrains, Google Android/Guava annotations). Material icons are code-native Apache-2.0 vector assets tinted per module; no paid Canva elements were copied. Original Erthi launcher vector is part of this repository.
 
@@ -21,3 +21,10 @@ An archive member scan found embedded Apache license files in five AndroidX Navi
 `:buildToolingInventory` records the Java and Gradle versions and hashes the resolved Gradle plugin classpath artifacts, including AGP and Kotlin tooling. CI emits the TSV alongside the Debug runtime inventory. Publisher verification for the build tooling graph, Android SDK and release inventory remains open.
 
 A [public OSV batch query](https://google.github.io/osv.dev/post-v1-querybatch/) on 2026-11-29 returned no advisory IDs for the 79 distinct Maven package versions in the Debug runtime pin set. This is a point-in-time lookup of those coordinates. The GitHub App token could not read private Dependabot alerts. The lookup leaves the build tools, Android platform, and unlisted supply-chain risks outside its scope.
+
+
+### Kotlin tooling update
+
+A public OSV lookup of the previous build-plugin classpath returned 49 distinct advisory IDs across 13 of 144 Maven versions. The Kotlin Gradle plugin moved from 2.2.21 to 2.4.21 for [GHSA-r937-wjx7-w2jp](https://osv.dev/vulnerability/GHSA-r937-wjx7-w2jp). The Compose compiler uses the same Kotlin version and Gradle moved to 8.14.4. Java bytecode still targets 17. The only changed Debug runtime identity is the Kotlin standard library JAR, whose new SHA-256 was calculated from separately fetched Maven Central bytes and checked against the resolved build.
+
+Remaining build-tool matches require applicability review and a supported AGP/tooling update. Runtime, build tools and private Dependabot visibility are separate evidence sources.

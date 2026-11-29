@@ -2,13 +2,13 @@ import java.security.MessageDigest
 
 plugins {
  id("com.android.application") version "8.10.1" apply false
- id("org.jetbrains.kotlin.android") version "2.2.21" apply false
- id("org.jetbrains.kotlin.plugin.compose") version "2.2.21" apply false
+ id("org.jetbrains.kotlin.android") version "2.4.21" apply false
+ id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
 }
 
 tasks.register("buildToolingInventory") {
     description = "Record the resolved Android build-plugin classpath and tool versions."
-    val report = layout.buildDirectory.file("build-tooling-inventory.tsv")
+    val report = project(":app").layout.buildDirectory.file("build-tooling-inventory.tsv")
     outputs.file(report)
     outputs.upToDateWhen { false }
     doLast {

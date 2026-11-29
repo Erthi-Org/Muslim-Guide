@@ -15,7 +15,7 @@ This is 0.1.0-alpha.1, for technical testing. No scholarly certification, produc
 - [Privacy](PRIVACY.md), [sources](docs/CONTENT_REGISTRY.json), [notices](NOTICE.md), [dependency policy](docs/DEPENDENCIES.md), [remaining release gates](docs/RELEASE_CHECKLIST.md).
 
 ## Build and checks
-Use Java 17 and Android SDK 35:
+Use Java 17, Gradle 8.14.4 and Android SDK 35:
 
 ```sh
 gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest :app:dependencyInventory

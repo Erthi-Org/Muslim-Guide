@@ -111,3 +111,8 @@
 
 - All four jobs passed in [run 46235682529](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529) at PR head `5383fc38105f22eb3b7ef974951e4ed8a9b511c1`, merge revision `c0247175b62db99c16f1555a031dbf9c4e6b93fb`. The [API 35 artifact](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529/artifacts/15300330677) records Arabic/English compact 200% and tablet-sized screenshots of the eleven unit entry points. MG-074 is verified for engineering emulator coverage. Independent physical-device acceptance remains in MG-057 and MG-070.
 - The [review artifact](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529/artifacts/15299857821) contains the unified archive and independent language, rights, and accessibility/child archives. The [Debug APK](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235682529/artifacts/15300165797) passed the unregistered-asset gate.
+
+## Kotlin build-tool update
+
+- All four jobs passed in [run 46236220553](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46236220553) at PR head `32e918ea39e0652754cc62a3a4496e39fd974c62`. The built APK and its 79 pinned runtime artifacts were independently checked, and the API 26/35 suites covered the private Compose host and oversized snapshot rejection.
+- The public build-classpath advisory review identified Kotlin Gradle plugin GHSA-r937-wjx7-w2jp. Updated Kotlin and the Compose compiler to 2.4.21, migrated JVM target configuration to the typed DSL and raised Gradle to 8.14.4. Independently checked the publisher bytes and Apache-2.0 POM for the changed Kotlin standard library pin. The original set remains recorded in Git history.
