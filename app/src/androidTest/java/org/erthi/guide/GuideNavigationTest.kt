@@ -2,9 +2,14 @@ package org.erthi.guide
 
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -144,6 +149,42 @@ class GuideNavigationTest {
         rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
     }
 
+    @Test fun allRegisteredVersesRenderExactTextWithIndependentReferenceDirection() {
+        val verses = rule.activity.assets.open("quran/dua-uthmani-1.1.txt").bufferedReader().useLines { lines ->
+            lines.filter { it.firstOrNull()?.isDigit() == true }.map { line ->
+                val (surah, ayah, text) = line.split('|', limit = 3)
+                "$surah:$ayah" to text
+            }.toList()
+        }
+        assertEquals(16, verses.size)
+
+        fun assertParagraphDirection(text: String, direction: ResolvedTextDirection) {
+            val layout = mutableListOf<TextLayoutResult>()
+            val textNode = rule.onNodeWithText(text)
+            textNode.assertIsDisplayed().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { read ->
+                assertTrue(read(layout))
+            }
+            assertEquals(direction, layout.single().getParagraphDirection(0))
+        }
+
+        for ((reference, text) in verses) {
+            val search = rule.onNode(hasSetTextAction())
+            search.performTextReplacement(reference)
+            search.performImeAction()
+            val result = hasText(reference) and hasClickAction() and !hasSetTextAction()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(result)
+            rule.onNode(result).performClick()
+
+            scrollTo(text)
+            assertParagraphDirection(text, ResolvedTextDirection.Rtl)
+            scrollTo(reference)
+            assertParagraphDirection(reference, ResolvedTextDirection.Ltr)
+            val back = rule.activity.getString(R.string.back)
+            scrollTo(back)
+            rule.onNodeWithText(back).performClick()
+        }
+    }
+
     @Test fun settingsOpensOfflinePrivacyHelpAndErthiContact() {
         rule.onNodeWithText(rule.activity.getString(R.string.more)).performClick()
         val privacy = rule.activity.getString(R.string.guide_privacy)
@@ -152,6 +193,7 @@ class GuideNavigationTest {
         val privacyCopy = rule.activity.getString(R.string.guide_privacy_device)
         scrollTo(privacyCopy)
         rule.onNodeWithText(privacyCopy).assertIsDisplayed()
+        captureGuideScreen("privacy")
 
         val back = rule.activity.getString(R.string.back)
         scrollTo(back)
@@ -162,6 +204,7 @@ class GuideNavigationTest {
         val searchInstructions = rule.activity.getString(R.string.guide_help_search)
         scrollTo(searchInstructions)
         rule.onNodeWithText(searchInstructions).assertIsDisplayed()
+        captureGuideScreen("help")
 
         scrollTo(back)
         rule.onNodeWithText(back).performClick()
@@ -173,6 +216,7 @@ class GuideNavigationTest {
         rule.onNodeWithText(contact).assertIsDisplayed()
         scrollTo("admin@erthi.org")
         rule.onNodeWithText("admin@erthi.org").assertIsDisplayed()
+        captureGuideScreen("about-contact")
     }
 
     @Test fun libraryShowsOfflineSourceLicensesAndPendingReview() {

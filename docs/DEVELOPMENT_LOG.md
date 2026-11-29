@@ -116,3 +116,10 @@
 
 - All four jobs passed in [run 46236220553](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46236220553) at PR head `32e918ea39e0652754cc62a3a4496e39fd974c62`. The built APK and its 79 pinned runtime artifacts were independently checked, and the API 26/35 suites covered the private Compose host and oversized snapshot rejection.
 - The public build-classpath advisory review identified Kotlin Gradle plugin GHSA-r937-wjx7-w2jp. Updated Kotlin and the Compose compiler to 2.4.21, migrated JVM target configuration to the typed DSL and raised Gradle to 8.14.4. Independently checked the publisher bytes and Apache-2.0 POM for the changed Kotlin standard library pin. The original set remains recorded in Git history.
+
+## Quran display and reviewer references
+
+- Re-fetched the registered Tanzil source and compared the bundled records by surah and verse. All 16 text fields matched byte for byte, and the bundled file has its original registered digest.
+- Added a connected test that opens every registered verse through offline search, checks the exact text and checks the separate RTL verse and LTR reference directions in Compose. Added real privacy, help and About captures to the existing connected navigation cases.
+- The unified reviewer archive includes the project charter, architecture, contributor, build, security and test references used by the release gate register. Build-classpath advisory triage remains open after the Kotlin update. A local AGP 8.13.2 inventory probe did not reduce the remaining OSV matches.
+- Validated the bilingual developer documentation against the JDK 17, Gradle 8.14.4 and Android SDK 35 build and checked the relative links. MG-081 is verified. Human walkthroughs of the user and accessibility guides remain in MG-082.

@@ -28,3 +28,6 @@ The emulator report captures the API and ABI, index-build and content-load times
 
 
 The storage suite also checks a syntactically valid learning snapshot over the 32 KiB limit. Saving it must preserve the last committed progress rather than write a file the loader will reject.
+
+
+The connected Quran display case finds all 16 registered excerpts through the search entry point. It checks the exact text in the rendered Compose node and checks paragraph directions independently for the verse and its numeric reference.

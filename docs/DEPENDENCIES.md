@@ -28,3 +28,6 @@ A [public OSV batch query](https://google.github.io/osv.dev/post-v1-querybatch/)
 A public OSV lookup of the previous build-plugin classpath returned 49 distinct advisory IDs across 13 of 144 Maven versions. The Kotlin Gradle plugin moved from 2.2.21 to 2.4.21 for [GHSA-r937-wjx7-w2jp](https://osv.dev/vulnerability/GHSA-r937-wjx7-w2jp). The Compose compiler uses the same Kotlin version and Gradle moved to 8.14.4. Java bytecode still targets 17. The only changed Debug runtime identity is the Kotlin standard library JAR, whose new SHA-256 was calculated from separately fetched Maven Central bytes and checked against the resolved build.
 
 Remaining build-tool matches require applicability review and a supported AGP/tooling update. Runtime, build tools and private Dependabot visibility are separate evidence sources.
+
+
+A follow-up public OSV query after the Kotlin update returned 48 IDs across 12 of 142 build-plugin coordinates. The Kotlin advisory no longer appeared. All 79 current runtime coordinates returned no advisory IDs. A local AGP 8.13.2 inventory probe had the same 48 build-plugin matches and kept the runtime digest set intact. That probe resolved dependencies only. AGP 8.10.1 remains pinned while the outstanding toolchain advisories are triaged.
