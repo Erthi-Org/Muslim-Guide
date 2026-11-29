@@ -19,7 +19,8 @@ printf 'api\tsample\ttotal_ms\tlaunch_state\n' > "$warm_report"
 process=$(adb shell pidof "$package" | tr -d '\r')
 [[ -n "$process" ]]
 for sample in 1 2 3 4 5 6 7 8 9 10; do
-  result=$(adb shell am start -W --activity-new-task --activity-clear-task -n "$package/.MainActivity" | tr -d '\r')
+  # FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK, including Android 8's shell.
+  result=$(adb shell am start -W -f 0x10008000 -n "$package/.MainActivity" | tr -d '\r')
   [[ "$(adb shell pidof "$package" | tr -d '\r')" == "$process" ]]
   elapsed=$(awk '$1 == "TotalTime:" {print $2}' <<< "$result")
   [[ "$elapsed" =~ ^[1-9][0-9]*$ ]]
