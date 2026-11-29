@@ -42,7 +42,7 @@ def write_archive(destination, evidence, tracks_dir=None):
                      "docs/review/linguistic-track.md", "docs/review/rights-track.md",
                      "docs/review/acceptance-track.md", "docs/review/scope-proposals.md",
                      "docs/review/owner-acceptance.md", "docs/review/device-performance.md",
-                     "docs/RELEASE_GATES.md",
+                     "docs/RELEASE_GATES.md", "docs/V1_RELEASE_SCOPE.md",
                      "docs/ACCESSIBILITY.md", "docs/WORK_PROFILE.md", "PRIVACY.md",
                      "app/src/main/res/drawable-nodpi/guide_reference.jpg",
                      "app/src/main/res/drawable/ic_erthi.xml")
@@ -78,13 +78,13 @@ def write_archive(destination, evidence, tracks_dir=None):
                 raise ValueError(f"API {api} screenshots are missing")
             for image in images:
                 files[f"screenshots/API-{api}/{image.name}"] = image.read_bytes()
-                metadata = image.with_suffix(".tsv")
-                if not metadata.exists():
+                capture_metadata = image.with_suffix(".tsv")
+                if not capture_metadata.exists():
                     raise ValueError(f"Missing capture metadata for API {api}: {image.name}")
-                row = metadata.read_text().strip().split("\t")
+                row = capture_metadata.read_text().strip().split("\t")
                 if len(row) != 9 or row[0] != str(api) or row[-1] != image.stem:
                     raise ValueError(f"Invalid capture metadata for API {api}: {image.name}")
-                files[f"screenshots/API-{api}/{metadata.name}"] = metadata.read_bytes()
+                files[f"screenshots/API-{api}/{capture_metadata.name}"] = capture_metadata.read_bytes()
     files["REVIEW_STATUS.txt"] = (
         f"Tested repository revision: {revision}\n"
         f"Emulator evidence included: {'yes' if evidence else 'no'}\n"

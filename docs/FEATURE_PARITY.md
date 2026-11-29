@@ -1,5 +1,7 @@
 # Requirements and engineering evidence
 
+The [frozen 1.0 release scope](V1_RELEASE_SCOPE.md) lists release-specific acceptance separately from this 89-requirement matrix. Deferred features retain their original rows and statuses.
+
 Engineering verification is **62/89 (69.7%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
 
 - Baseline is PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6`, with successful build, API 26 and API 35 jobs. Every baseline claim refers to that tested revision. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520)

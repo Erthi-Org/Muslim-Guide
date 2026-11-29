@@ -1,5 +1,11 @@
 # Development log
 
+## 1.0 stabilization and scope freeze
+
+The owner froze functional expansion and requested the first-release acceptance package. The [1.0 scope](V1_RELEASE_SCOPE.md) inventories the current workflows, pending content, deferred features, required device evidence, candidate signing and Play checklist. The assessment fixtures stay inside instrumentation, and the existing production packaging gate stays active. The 89-row matrix retains its original scope and acceptance decisions.
+
+An independent API 26 smoke check verified that a fresh process displayed Arabic after an ADB force-stop. The preceding local suite passed all 49 connected tests. Shipped source files and the manifest remain unchanged in this stabilization pass. The content-review assembly now keeps screenshot metadata separate from lesson metadata when generating per-unit archives with emulator evidence. The archive test covers both together.
+
 ## Multi-question review and independent acceptance
 
 The engineering starting point is `3f2da93994b6f0d7e9494c2fefd3a17d15800cd8` on `work/release-readiness`, draft PR #8 against `work/android-foundation`. The fixed scope starts at 62 Verified, 14 Partial and 13 Blocked. The prior run reported 46 connected tests on each emulator API, nine JVM tests and 22 source checks.

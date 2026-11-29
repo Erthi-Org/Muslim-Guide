@@ -1,5 +1,7 @@
 # Alpha acceptance and remaining release work
 
+Use the [frozen 1.0 scope and artifact checklist](V1_RELEASE_SCOPE.md) for the first public candidate. The long-term gate register also tracks deferred features.
+
 - [ ] Full human scholarly inspection of every shipped religious text/display and teaching method.
 - [ ] Verify exact ownership/private assignment requirements without publishing personal documents.
 - [ ] Finish component-by-component notices and dependency verification against independent trusted digests.

@@ -71,12 +71,16 @@ class ContentReviewTest(unittest.TestCase):
                     f"{api}\ten\t320\t600\t1.0\tfixture-light\t320\t640\tassessment-synthetic\n")
 
             destination = evidence / "content-review.zip"
-            write_archive(destination, evidence)
+            tracks = evidence / "tracks"
+            write_archive(destination, evidence, tracks)
             with ZipFile(destination) as archive:
+                self.assertEqual(archive.read("docs/V1_RELEASE_SCOPE.md"),
+                                 (ROOT / "docs/V1_RELEASE_SCOPE.md").read_bytes())
                 images = {name for name in archive.namelist() if name.endswith(".png")}
                 self.assertEqual(images, {"screenshots/API-26/source.png", "screenshots/API-35/source.png"})
                 metadata = {name for name in archive.namelist() if name.startswith("screenshots/") and name.endswith(".tsv")}
                 self.assertEqual(metadata, {"screenshots/API-26/source.tsv", "screenshots/API-35/source.tsv"})
+            self.assertEqual(len(list(tracks.glob("unit-*.zip"))), 11)
             (evidence / "instrumentation-API-35" / "screenshots" / "TESTED_COMMIT").write_text("other revision")
             with self.assertRaisesRegex(ValueError, "API 35 screenshots do not match"):
                 write_archive(destination, evidence)
