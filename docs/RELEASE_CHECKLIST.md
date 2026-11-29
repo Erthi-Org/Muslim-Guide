@@ -15,3 +15,5 @@ Debug is only for technical testing and is signed with a disposable Debug certif
 See [the engineering matrix](FEATURE_PARITY.md) and [content review intake](CONTENT_REVIEW.md) for dated evidence and owners of the remaining checks.
 
 The Android CI evidence distinguishes in-place Debug upgrade and local fixture-based document testing from provider and physical-device acceptance. The human review packet includes the [acceptance worksheet](HUMAN_ACCEPTANCE.md) and the declared-license and checksum inventory for Debug runtime.
+
+The [external gate register](RELEASE_GATES.md) lists decisions, reviewers, tested materials and acceptance criteria for the 13 blocked requirements.

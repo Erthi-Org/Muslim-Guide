@@ -93,6 +93,13 @@ class TestApkChecks(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("SHA-256 mismatch for assets/quran/", result.stderr)
 
+    def test_unregistered_review_asset_fails(self):
+        with zipfile.ZipFile(self.apk_ok, "a") as archive:
+            archive.writestr("assets/editorial-draft.json", "{}")
+        result = self._run(self.apk_ok, self.perms_ok)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unregistered APK assets", result.stderr)
+
     def test_allowed_library_passes(self):
         apk = self._tmp_dir / "allowed_lib.apk"
         apk.write_bytes(_make_apk("lib/arm64-v8a/libandroidx.graphics.path.so"))

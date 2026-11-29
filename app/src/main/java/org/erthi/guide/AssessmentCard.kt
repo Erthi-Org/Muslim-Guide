@@ -97,11 +97,11 @@ internal fun AssessmentCard(
             Text(stringResource(R.string.assessment_check))
         }
         val feedback = when (result) {
-            true -> R.string.assessment_correct
-            false -> R.string.assessment_incorrect
-            null -> if (passed) R.string.assessment_passed else null
+            true -> question.feedback?.correct ?: stringResource(R.string.assessment_correct)
+            false -> question.feedback?.incorrect ?: stringResource(R.string.assessment_incorrect)
+            null -> if (passed) stringResource(R.string.assessment_passed) else null
         }
-        if (feedback != null) Text(stringResource(feedback),
+        if (feedback != null) Text(feedback,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         if (result != null || answers.any { it.isNotEmpty() }) {
             TextButton(modifier = Modifier.testTag("assessment-retry"), onClick = {

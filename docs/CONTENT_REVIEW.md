@@ -25,3 +25,6 @@ Read the module list in [the engineering matrix](FEATURE_PARITY.md). Use the ste
 The quiz and supplementary pack catalogs remain empty for this review package. Review any future questions, responses, translations and pack resources against their own version and approved record before adding them.
 
 Use the [human acceptance worksheet](HUMAN_ACCEPTANCE.md) for review prompts, decision fields and privacy handling. The Debug runtime check records publisher URLs and POM license declarations. Asset redistribution, actual component notices and human acceptance remain open. Engineering-only synthetic captures remain in the instrumentation artifact.
+
+
+The archive also contains the [11-unit curriculum map](review/curriculum.json) and [item schema](review/item.schema.json). The map identifies source and rights gaps before new lessons enter review. The companion linguistic, rights and device/child archives carry their own worksheets and SHA-256 manifests for independent handoff.

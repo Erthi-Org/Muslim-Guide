@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Erthi editorial item",
+  "description": "A review record for an exact version outside Android packaging.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "moduleId",
+    "lessonId",
+    "title",
+    "description",
+    "objectives",
+    "ageGroup",
+    "difficulty",
+    "language",
+    "type",
+    "source",
+    "contentVersion",
+    "sha256",
+    "updated",
+    "status",
+    "review"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9:-]*$"
+    },
+    "moduleId": {
+      "enum": [
+        "child",
+        "prayer",
+        "hisn",
+        "prophets",
+        "manners",
+        "creed",
+        "seerah",
+        "supplications",
+        "zakat",
+        "fasting",
+        "hajj"
+      ]
+    },
+    "lessonId": {
+      "$ref": "#/$defs/text"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "description": {
+      "$ref": "#/$defs/text"
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "ageGroup": {
+      "$ref": "#/$defs/text"
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "language": {
+      "$ref": "#/$defs/language"
+    },
+    "type": {
+      "enum": [
+        "lesson",
+        "quran-excerpt",
+        "hadith",
+        "activity",
+        "assessment",
+        "image",
+        "audio"
+      ]
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "source-verified",
+        "pending-scholarly-review",
+        "pending-linguistic-review",
+        "pending-rights-review",
+        "approved",
+        "rejected",
+        "archived"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scholarly",
+        "linguistic",
+        "rights",
+        "accessibility",
+        "childSuitability"
+      ],
+      "properties": {
+        "scholarly": {
+          "$ref": "#/$defs/decision"
+        },
+        "linguistic": {
+          "$ref": "#/$defs/decision"
+        },
+        "rights": {
+          "$ref": "#/$defs/decision"
+        },
+        "accessibility": {
+          "$ref": "#/$defs/decision"
+        },
+        "childSuitability": {
+          "$ref": "#/$defs/decision"
+        }
+      }
+    },
+    "hadith": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "narrator",
+        "collection",
+        "book",
+        "chapter",
+        "hadithNumber",
+        "sourceEdition",
+        "recordedGrade",
+        "gradingAuthority",
+        "gradingSource"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "narrator": {
+          "$ref": "#/$defs/text"
+        },
+        "collection": {
+          "$ref": "#/$defs/text"
+        },
+        "book": {
+          "$ref": "#/$defs/text"
+        },
+        "chapter": {
+          "$ref": "#/$defs/text"
+        },
+        "hadithNumber": {
+          "$ref": "#/$defs/text"
+        },
+        "sourceEdition": {
+          "$ref": "#/$defs/text"
+        },
+        "recordedGrade": {
+          "$ref": "#/$defs/text"
+        },
+        "gradingAuthority": {
+          "$ref": "#/$defs/text"
+        },
+        "gradingSource": {
+          "$ref": "#/$defs/source"
+        },
+        "translation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "language",
+            "text",
+            "source"
+          ],
+          "properties": {
+            "language": {
+              "$ref": "#/$defs/language"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "edition",
+        "author",
+        "publisher",
+        "license",
+        "url"
+      ],
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/text"
+        },
+        "edition": {
+          "$ref": "#/$defs/text"
+        },
+        "author": {
+          "$ref": "#/$defs/text"
+        },
+        "publisher": {
+          "$ref": "#/$defs/text"
+        },
+        "license": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "approved-with-changes",
+            "rejected",
+            "requires-further-review"
+          ]
+        },
+        "evidenceReference": {
+          "$ref": "#/$defs/text"
+        },
+        "reviewedSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidenceReference",
+              "reviewedSha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "approved-with-changes"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidenceReference",
+              "reviewedSha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidenceReference",
+              "reviewedSha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "requires-further-review"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidenceReference",
+              "reviewedSha256"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hadith"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "hadith"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "hadith"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "scholarly": {
+                "properties": {
+                  "status": {
+                    "const": "approved"
+                  }
+                }
+              },
+              "linguistic": {
+                "properties": {
+                  "status": {
+                    "const": "approved"
+                  }
+                }
+              },
+              "rights": {
+                "properties": {
+                  "status": {
+                    "const": "approved"
+                  }
+                }
+              },
+              "accessibility": {
+                "properties": {
+                  "status": {
+                    "const": "approved"
+                  }
+                }
+              },
+              "childSuitability": {
+                "properties": {
+                  "status": {
+                    "const": "approved"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

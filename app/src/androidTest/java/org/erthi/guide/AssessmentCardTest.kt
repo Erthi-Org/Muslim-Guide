@@ -35,17 +35,21 @@ class AssessmentCardTest {
         val question = AssessmentQuestion(
             "color", AssessmentType.Choice, "Select red.",
             listOf(AnswerOption("red", "Red tile"), AnswerOption("blue", "Blue tile")),
-            emptyList(), listOf("red"), "Synthetic fixture"
+            emptyList(), listOf("red"), "Synthetic fixture",
+            AssessmentFeedback("Red matches the prompt.", "Try the red tile.")
         )
         show(question)
         submit().assertIsNotEnabled()
         option("Blue tile").performClick().assertIsSelected()
         submit().performClick().assertIsNotEnabled()
+        rule.onNodeWithText("Try the red tile.").performScrollTo().assertIsDisplayed()
         rule.runOnIdle { assertEquals(0, passes) }
         retry()
+        rule.onNodeWithText("Try the red tile.").assertDoesNotExist()
         submit().assertIsNotEnabled()
         option("Red tile").performClick().assertIsSelected()
         submit().performClick()
+        rule.onNodeWithText("Red matches the prompt.").performScrollTo().assertIsDisplayed()
         rule.runOnIdle { assertEquals(1, passes) }
     }
 

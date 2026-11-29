@@ -1,6 +1,6 @@
 # Requirements and engineering evidence
 
-Engineering verification is **45/89 (50.6%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
+Engineering verification is **49/89 (55.1%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
 
 - Baseline is PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6`, with successful build, API 26 and API 35 jobs. Every baseline claim refers to that tested revision. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520)
 - Integration branch is `work/release-readiness`, based on the PR #7 head plus reusable tooling from PR #6. The APK check commit is `5e254d2cffd67ac9541ba67a2480dab687b60b06`. Its local source checks and 12 APK checker regression tests passed. See [integration PR](https://github.com/Erthi-Org/Muslim-Guide/pull/8) and [development log](DEVELOPMENT_LOG.md).
@@ -12,6 +12,8 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 - Human review is pending for all religious curriculum and accessibility acceptance, regardless of engineering status. Open technical work and its missing verification are listed in the matrix.
 
 - Resumption audit at `dff570b967273fe24f972aee022d4488364b8f4f` confirmed the open draft PR, fixed IDs MG-001–MG-089 and the baseline counts of 45 Verified, 3 Implemented, 22 Partial, 6 Missing and 13 Blocked. The reference run passed build, both emulator APIs and reviewer packaging. [Reference CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46230786124)
+
+- PR head `99fc632e4c538e728b7950b51bc7d29b507cf4f9` passed the build, API 26 and 35 connected/upgrade checks and reviewer packaging. The emulator checkout was `b6d594c87aa1f7869a6f8c7fbb93a1bb84c0e20a`. [CI and artifacts](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235101181)
 
 ## Original 11 modules
 
@@ -33,12 +35,12 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-001 | P0 | Audit repository, branches, manifests, source, dependencies and tests | Implemented | DEVELOPMENT_LOG; ARCHITECTURE | Resumption audit records branch, manifest, content, dependency and test evidence | Resumption audit |
+| MG-001 | P0 | Audit repository, branches, manifests, source, dependencies and tests | Verified | DEVELOPMENT_LOG; ARCHITECTURE | Resumption audit records branch, manifest, content, dependency and test evidence | 99fc632 / run 46235101181 and resumption audit |
 | MG-002 | P0 | Freeze requirement scope and publish development evidence | Verified | FEATURE_PARITY; DEVELOPMENT_LOG | Fixed identifiers, status enum, and displayed total are enforced by the source CI check | 58e2961 / run 46230251173 build |
 | MG-003 | P1 | Integrate foundation, PR #7 and reusable later APK tooling | Verified | Git tree; PR #8 | Integrated base and initial lesson work exercised by the complete Android run | a461ffb / run 46210714712 |
 | MG-004 | P1 | Keep cloud AI workflows outside application integration | Verified | Git tree | Git tree inspection found only the Android workflow in the application branch | a461ffb / git tree audit |
 | MG-005 | P2 | Kotlin, Material 3, Compose, ViewModels and offline startup | Verified | MainActivity; HomeScreen | Build and connected suites | Baseline / see below |
-| MG-006 | P2 | Separate UI, content repository, domain and local persistence | Implemented | GuideModel; GuideContentRepository; LearningProgressStore | Architecture audit traces UI entry, asset loading, grading and snapshot persistence; Android test suites exercise each boundary | Integration PR #8 |
+| MG-006 | P2 | Separate UI, content repository, domain and local persistence | Verified | GuideModel; GuideContentRepository; LearningProgressStore | Architecture audit traces UI entry, asset loading, grading and snapshot persistence; Android test suites exercise each boundary | 99fc632 / run 46235101181 |
 | MG-007 | P2 | Versioned, validated content schema independent of UI | Verified | GuideContentRepository; lesson-paths.json | Schema 1, stable IDs and coverage passed in CI | 9e90e6e / run 46208769230 |
 
 ## Original curriculum
@@ -48,17 +50,17 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-008 | P3 | Preserve 11 modules with unit introductions and objectives | Partial | HomeScreen; resources | Original module titles and sourced-content counts; tailored educational descriptions pending | Integration PR #8 |
 | MG-009 | P3 | Cover the units with sequential, sourced lessons | Partial | HomeScreen; content registry | LessonPathTest exercises prayer and supplications; the 11-unit review map links the stable paths and records source-intake gaps | Baseline / see below |
 | MG-010 | P3 | Provide 22 initial bilingual activity prompts | Verified | learning-activities.json | Source checks and activity navigation | Baseline / see below |
-| MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Implemented | HomeScreen; LessonPathTest | Reviews reopen existing steps without moving the resume cursor. Completion reuses existing saved state. Connected CI pending | Integration PR #8 |
+| MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Verified | HomeScreen; LessonPathTest | Reviews reopen existing steps without moving the resume cursor. Completion reuses existing saved state. Connected review and completion tests passed on both APIs | 99fc632 / run 46235101181 |
 | MG-012 | P4 | Track stable lesson ID, module, title, description, level and age | Partial | HomeScreen; learning assets | Pending schema coverage | Baseline / see below |
-| MG-013 | P4 | Track lesson objectives, sources, language, version, license and updates | Partial | CONTENT_REGISTRY; learning assets | Registry validation for excerpt | Baseline / see below |
-| MG-014 | P4 | Record scholarly and linguistic states and transitions | Partial | CONTENT_POLICY; CONTENT_REGISTRY | Registry checks support limited states | Integration audit |
+| MG-013 | P4 | Track lesson objectives, sources, language, version, license and updates | Partial | CONTENT_REGISTRY; learning assets | Registry validation for the excerpt; editorial schema captures sources, language, objectives and version for new items | Baseline / see below |
+| MG-014 | P4 | Record scholarly and linguistic states and transitions | Partial | CONTENT_POLICY; CONTENT_REGISTRY | The review-only schema records lifecycle states and independent human decisions. Release packaging continues to be gated | Integration audit |
 | MG-015 | P4 | Gate production packaging pending content approval | Verified | app/build.gradle.kts | Release variants disabled in AGP; the verified branch produced Debug test artifacts only | a461ffb / run 46210714712 |
 | MG-016 | P5 | Verify all 16 Quran references and underlying text against Tanzil | Verified | Quran asset; CONTENT_REVIEW | Exact upstream matches | Local source verification |
 | MG-017 | P5 | Preserve registered Quran asset hash in source and packaged test APK check | Verified | CONTENT_REGISTRY; check_apk.py | Source verifier and 12 checker tests | 5e254d2 / local or PR |
 | MG-018 | P5 | Check exact visual Quran display, direction, attribution and references | Partial | HomeScreen; CONTENT_REVIEW | Prayer test checks exact text against the packaged asset, source and reference. Compact RTL/LTR captures and human display review remain separate | Baseline / see below |
 | MG-019 | P5 | Obtain human Quran display and context review | Blocked | CONTENT_REVIEW | Physical/rendering and scholarly acceptance pending | Human or owner |
 | MG-020 | P6 | Establish approved scope for hadith, remembrance and supplication material | Blocked | CONTENT_POLICY; CONTENT_REVIEW | Rights and scholarly intake pending | Human or owner |
-| MG-021 | P6 | Support sourced Hadith attribution, grading, numbering and translation metadata when approved | Missing | Content schema | Pending scope and schema | — |
+| MG-021 | P6 | Support sourced Hadith attribution, grading, numbering and translation metadata when approved | Partial | review/item.schema.json; item-decision | Editorial schema captures attribution, numbering, grading source, translation and rights; runtime inclusion depends on approved scope | MG-020 |
 
 ## Education and discovery
 
@@ -72,7 +74,7 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Verified | GuideModel; LearningProgress | Separate persisted activity, reading and goal state, plus assessed pass semantics | 3e48399 / run 46209725162 |
 | MG-028 | P8 | Implement multiple choice and true/false | Verified | AssessmentQuestion; AssessmentCard | Synthetic choice/true-false grading plus Compose retry case | 3e48399 / run 46209725162 |
 | MG-029 | P8 | Implement matching and ordering | Verified | AssessmentQuestion; AssessmentCard | Matching and ordering Compose tests covered correct, reversed, incomplete and repeated choices | 58e2961 / run 46230251173 |
-| MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Partial | AssessmentCard; CONTENT_POLICY | Feedback and retry implemented; reviewed items and review sessions pending | Integration PR #8 |
+| MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Partial | AssessmentCard; CONTENT_POLICY | Per-question feedback and retry have a synthetic case. Unit review reopens assessment steps. Reviewed quiz content and question-bank sessions remain pending | Integration PR #8 |
 | MG-031 | P8 | Track personal goals and activity completion independently | Verified | GuideModel; HomeScreen | Navigation and restart suites | Baseline / see below |
 | MG-032 | P9 | Use accessible, short activities and local child-friendly learning | Partial | HomeScreen; privacy | Existing local activity UI; curriculum draft includes age proposals and short reviews | Baseline / see below |
 | MG-033 | P9 | Adopt age levels and optional local family profiles when approved | Missing | Content schema; settings | Pending family scope and tests | — |
@@ -115,7 +117,7 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Partial | HomeScreen; content assets | UI and content coverage differ | Baseline / see below |
 | MG-061 | P16 | Obtain human native-speaker review | Blocked | ACCESSIBILITY; RELEASE_CHECKLIST | Eight locale reviews pending | Human or owner |
 | MG-062 | P17 | Provide dashboard, library, detail, search, favorites, goals, progress and settings | Verified | HomeScreen; MainActivity | Connected UI suites | Baseline / see below |
-| MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Implemented | AssessmentCard; GuideInformationScreen; HomeScreen | GuideNavigationTest checks the offline routes and Erthi address; AssessmentCardTest exercises all formats with synthetic data. Awaiting connected CI for this batch | Integration PR #8 |
+| MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Verified | AssessmentCard; GuideInformationScreen; HomeScreen | GuideNavigationTest checks the offline routes and Erthi address; AssessmentCardTest exercises all formats with synthetic data. Passed on API 26 and 35 | 99fc632 / run 46235101181 |
 | MG-064 | P17 | Support theme, high contrast, responsive/tablet layouts and state messages | Partial | MainActivity; HomeScreen | Theme, contrast and search-empty coverage | Baseline / see below |
 
 ## Security, stability and verification
@@ -131,7 +133,7 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-071 | P20 | Run JVM, lint, instrumentation and process restart checks on baseline | Verified | Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-072 | P20 | Cover semantics, Quran integrity, activity persistence, search and locale regression | Verified | Android and Python suites | Compose semantics, Quran asset and packaged hashes, state persistence, search, locales and restart exercised together | 58e2961 / run 46230251173 |
 | MG-073 | P20 | Add engine, import, packs, upgrades, storage failure and performance tests | Verified | Test suites; TEST_PLAN | Engine, document, pack, in-place upgrade, write failure, restart and performance suites passed on both APIs | 58e2961 / run 46230251173 |
-| MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Partial | Android suites | Compact 320×640, 200%, Arabic/English RTL/LTR and connected rotation; tablet coverage pending | 58e2961 / run 46230251173 |
+| MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Partial | Android suites | Compact 320×640, 200%, Arabic/English RTL/LTR and connected rotation previously passed. API 35 tablet-sized coverage added; fresh CI and physical devices pending | 58e2961 / run 46230251173 |
 
 ## Rights, review and release
 

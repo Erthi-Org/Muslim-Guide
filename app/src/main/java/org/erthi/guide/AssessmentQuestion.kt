@@ -4,6 +4,12 @@ internal enum class AssessmentType { Choice, TrueFalse, Matching, Ordering }
 
 internal data class AnswerOption(val id: String, val text: String)
 
+internal data class AssessmentFeedback(val correct: String, val incorrect: String) {
+    init {
+        require(correct.isNotBlank() && incorrect.isNotBlank())
+    }
+}
+
 internal data class AssessmentQuestion(
     val id: String,
     val type: AssessmentType,
@@ -11,7 +17,8 @@ internal data class AssessmentQuestion(
     val options: List<AnswerOption>,
     val matchingPrompts: List<String>,
     val correctAnswers: List<String>,
-    val source: String
+    val source: String,
+    val feedback: AssessmentFeedback? = null
 ) {
     private val optionIds = options.map { it.id }.toSet()
     val answerCount = when (type) {

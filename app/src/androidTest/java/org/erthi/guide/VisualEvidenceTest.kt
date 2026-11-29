@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The Android CI runner invokes this separately with the system font scale set to 2.0. */
+/** Android CI runs these cases with explicit compact and tablet display settings. */
 class VisualEvidenceTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
@@ -85,4 +85,22 @@ class VisualEvidenceTest {
             capture("search-${code}-200")
         }
     }
+
+    @Test fun tabletLibraryOpensAllElevenUnits() {
+        assertTrue(rule.activity.resources.configuration.smallestScreenWidthDp >= 600)
+        val library = rule.activity.getString(R.string.library)
+        rule.onNode(hasText(library) and hasClickAction()).performClick()
+        capture("library-tablet")
+
+        for (module in modules) {
+            val title = rule.activity.getString(module.title)
+            val button = hasText(title) and hasClickAction()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(button)
+            rule.onNode(button).assertIsDisplayed().performClick()
+            rule.onNodeWithText(title).assertIsDisplayed()
+            capture("unit-${module.id}-tablet")
+            chooseSetting(rule.activity.getString(R.string.back))
+        }
+    }
+
 }

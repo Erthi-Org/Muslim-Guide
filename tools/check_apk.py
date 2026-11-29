@@ -27,13 +27,18 @@ def check_apk(apk, permission_report):
                      if name.startswith("lib/") and name.endswith(".so")}
         if unexpected := libraries - {"libandroidx.graphics.path.so"}:
             raise ValueError(f"Unexpected native libraries: {sorted(unexpected)}")
-        for entry in registry["entries"]:
-            if not entry["path"].startswith(ASSET_PREFIX):
-                continue
-            name = "assets/" + entry["path"].removeprefix(ASSET_PREFIX)
-            if archive.namelist().count(name) != 1:
+        expected_assets = {
+            "assets/" + entry["path"].removeprefix(ASSET_PREFIX): entry["sha256"]
+            for entry in registry["entries"] if entry["path"].startswith(ASSET_PREFIX)
+        }
+        apk_names = archive.namelist()
+        packaged_assets = {name for name in apk_names if name.startswith("assets/") and not name.endswith("/")}
+        if unregistered := packaged_assets - expected_assets.keys():
+            raise ValueError(f"Unregistered APK assets: {sorted(unregistered)}")
+        for name, digest in expected_assets.items():
+            if apk_names.count(name) != 1:
                 raise ValueError(f"Expected exactly one APK entry for {name}")
-            if hashlib.sha256(archive.read(name)).hexdigest() != entry["sha256"]:
+            if hashlib.sha256(archive.read(name)).hexdigest() != digest:
                 raise ValueError(f"SHA-256 mismatch for {name}")
 
 

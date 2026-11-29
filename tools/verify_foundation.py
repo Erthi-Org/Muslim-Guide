@@ -32,6 +32,14 @@ for f in r.rglob('*'):
  if f.suffix in {'.kt','.xml','.yml','.json','.md','.properties'}:
   assert '-----BEGIN PRIVATE KEY-----' not in f.read_text(),f
 registry=json.loads((r/'docs/CONTENT_REGISTRY.json').read_text())
+registered = [entry['path'] for entry in registry['entries']]
+assert len(set(registered)) == len(registered), 'Duplicate content registrations'
+assets_prefix = 'app/src/main/assets/'
+source_assets = {
+    path.relative_to(r).as_posix()
+    for path in (r / assets_prefix).rglob('*') if path.is_file()
+}
+assert source_assets == {path for path in registered if path.startswith(assets_prefix)}, 'Unregistered Android assets'
 for e in registry['entries']:
  assert all(e.get(k) for k in ['source','license','version','sha256','review_status'])
  assert hashlib.sha256((r/e['path']).read_bytes()).hexdigest() == e['sha256']
@@ -87,6 +95,10 @@ for entry in assessment_catalog['entries']:
  canonical_options = None
  for translation in entry['content'].values():
   assert translation['prompt'].strip()
+  if 'feedback' in translation:
+   feedback = translation['feedback']
+   assert feedback.keys() == {'correct', 'incorrect'}
+   assert all(isinstance(text, str) and text.strip() for text in feedback.values())
   options = translation['options']
   assert 2 <= len(options) <= 10 and all(key.strip() and value.strip() for key, value in options.items())
   if canonical_options is None:

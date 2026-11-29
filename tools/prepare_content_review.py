@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 """Assemble the exact checked-out sources and emulator images for human review."""
 import argparse
+import csv
 import hashlib
+import io
 import json
 import subprocess
 import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def write_archive(destination, evidence):
+def translation_table(resources):
+    table = io.StringIO(newline="")
+    writer = csv.writer(table, delimiter="\t", lineterminator="\n")
+    writer.writerow(("key", *resources, "review note"))
+    for key in resources["ar"]:
+        writer.writerow((key, *(strings[key] for strings in resources.values()), ""))
+    return table.getvalue().encode()
+
+
+def write_archive(destination, evidence, tracks_dir=None):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     registry = json.loads((ROOT / "docs/CONTENT_REGISTRY.json").read_text())
     files = {
@@ -21,16 +33,28 @@ def write_archive(destination, evidence):
                      "docs/DEPENDENCIES.md", "docs/DEBUG_RUNTIME_PINS.tsv",
                      "docs/DEVELOPMENT_LOG.md", "docs/USER_GUIDE.md",
                      "docs/review/README.md", "docs/review/curriculum.json",
-                     "docs/review/item-decision.md")
+                     "docs/review/item-decision.md", "docs/review/item.schema.json",
+                     "docs/review/linguistic-track.md", "docs/review/rights-track.md",
+                     "docs/review/acceptance-track.md", "docs/RELEASE_GATES.md",
+                     "docs/ACCESSIBILITY.md", "PRIVACY.md",
+                     "app/src/main/res/drawable-nodpi/guide_reference.jpg",
+                     "app/src/main/res/drawable/ic_erthi.xml")
     }
     for entry in registry["entries"]:
         content = (ROOT / entry["path"]).read_bytes()
         if hashlib.sha256(content).hexdigest() != entry["sha256"]:
             raise ValueError(f"Registered content changed: {entry['path']}")
         files[entry["path"]] = content
-    for locale in ("values", "values-en", "values-fr", "values-tr", "values-ur", "values-in", "values-de", "values-es"):
-        path = f"app/src/main/res/{locale}/strings.xml"
+    resources = {}
+    for locale in ("ar", "en", "fr", "tr", "ur", "id", "de", "es"):
+        qualifier = {"ar": "values", "id": "values-in"}.get(locale, f"values-{locale}")
+        path = f"app/src/main/res/{qualifier}/strings.xml"
         files[path] = (ROOT / path).read_bytes()
+        resources[locale] = {
+            element.attrib["name"]: "".join(element.itertext())
+            for element in ET.fromstring(files[path]).findall("string")
+        }
+    files["docs/review/interface-strings.tsv"] = translation_table(resources)
     if evidence is not None:
         for api in (26, 35):
             captures = evidence / f"instrumentation-API-{api}" / "screenshots"
@@ -47,13 +71,42 @@ def write_archive(destination, evidence):
         "Scholarly, linguistic, rights and physical-device acceptance: pending\n"
         "Use docs/CONTENT_REVIEW.md and docs/CONTENT_REGISTRY.json to start review.\n"
     ).encode()
-    files["SHA256SUMS"] = "".join(
+    write_zip(destination, files)
+    if tracks_dir is None:
+        return
+
+    common = {"REVIEW_STATUS.txt", "docs/review/item-decision.md", "docs/RELEASE_GATES.md"}
+    tracks = {
+        "linguistic-review": {
+            "docs/review/linguistic-track.md", "docs/review/interface-strings.tsv",
+            "app/src/main/assets/learning-activities.json",
+            *(path for path in files if path.endswith("/strings.xml")),
+        },
+        "rights-review": {
+            "docs/review/rights-track.md", "docs/CONTENT_REGISTRY.json", "NOTICE.md", "LICENSE",
+            "docs/DEPENDENCIES.md", "docs/DEBUG_RUNTIME_PINS.tsv",
+            *(entry["path"] for entry in registry["entries"]),
+            *(path for path in files if path.startswith("app/src/main/res/drawable")),
+        },
+        "accessibility-and-child-review": {
+            "docs/review/acceptance-track.md", "docs/ACCESSIBILITY.md", "PRIVACY.md",
+            "docs/HUMAN_ACCEPTANCE.md", "docs/USER_GUIDE.md", "docs/review/curriculum.json",
+            *(path for path in files if path.startswith("screenshots/")),
+        },
+    }
+    for name, paths in tracks.items():
+        write_zip(tracks_dir / f"{name}.zip", {path: files[path] for path in common | paths})
+
+
+def write_zip(destination, files):
+    checksums = "".join(
         f"{hashlib.sha256(content).hexdigest()}  {name}\n"
         for name, content in sorted(files.items())
     ).encode()
     destination.parent.mkdir(parents=True, exist_ok=True)
+    archive_files = {**files, "SHA256SUMS": checksums}
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-        for name, content in sorted(files.items()):
+        for name, content in sorted(archive_files.items()):
             entry = zipfile.ZipInfo(name)
             archive.writestr(entry, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
@@ -62,8 +115,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, help="downloaded emulator artifacts")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--tracks-dir", type=Path, help="directory for independent review archives")
     args = parser.parse_args()
-    write_archive(args.output, args.evidence)
+    write_archive(args.output, args.evidence, args.tracks_dir)
 
 
 if __name__ == "__main__":

@@ -16,10 +16,16 @@ restore_settings() {
   fi
 }
 trap restore_settings EXIT
-adb shell wm size 320x640
-adb shell wm density 160
-adb shell settings put system font_scale 2.0
-adb shell am force-stop "$package"
-result=$(adb shell am instrument -w -e class "$package.VisualEvidenceTest" "$runner")
-printf '%s\n' "$result"
-grep -Eq 'OK \(1 test\)' <<< "$result"
+run_visual_case() {
+  local size="$1" scale="$2" method="$3" result
+  adb shell wm size "$size"
+  adb shell wm density 160
+  adb shell settings put system font_scale "$scale"
+  adb shell am force-stop "$package"
+  result=$(adb shell am instrument -w -e class "$package.VisualEvidenceTest#$method" "$runner")
+  printf '%s\n' "$result"
+  grep -Eq 'OK \(1 test\)' <<< "$result"
+}
+
+run_visual_case 320x640 2.0 prayerAndSourcesRemainReachableAtDoubleFontScale
+run_visual_case 800x1280 1.0 tabletLibraryOpensAllElevenUnits

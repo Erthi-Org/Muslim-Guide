@@ -85,3 +85,16 @@
 - Added connected checks for review, completion, the original verse text and all eight app locale selectors. The compact 200% run captures the review in Arabic and English. The repository contains a bilingual user guide and a review-only map for all 11 modules with stable path references, proposed objectives and source/rights intake.
 - The review archive includes the new drafts and an internal SHA-256 manifest. Production variant settings and bundled learning, Quran, question and pack assets were preserved.
 - The resumption build hit Maven Central HTTP 429 responses while resolving existing build dependencies. GitHub-hosted CI selects Maven Central's alternate repo1 hostname. Local builds retain the standard endpoint and existing runtime pins. [Resumption run](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46234709666)
+
+## Review tracks and device evidence
+
+- Added an editorial item schema with general source/review fields and optional hadith intake tied to edition, narrator, chapter, numbering, recorded grade, grading source, translation and rights. The schema lives outside Android assets. A local schema check accepted a synthetic draft and rejected incomplete approval and hadith records.
+- Added independent linguistic, rights and accessibility/child review archives alongside the unified packet. The linguistic track includes an eight-locale resource table. All archives receive per-file checksums. Local tests verified checksums and matching screenshot revisions and confirmed that synthetic captures stay out of human review.
+- Added tablet-sized API 35 coverage for entry into all eleven units and captures tied to the tested revision. Added per-question reviewed feedback to the assessment renderer and an engineering-only synthetic test. The assessment catalog remains empty.
+- Recorded the external reviewer, evidence and acceptance criteria for each blocked requirement in the release gate register.
+- The source and Debug APK validators now require a registered record for each bundled asset, while retaining per-file digest checks. A test-only unregistered file is rejected. The draft review folder stays outside Android assets.
+
+## Unit review verification
+
+- All four jobs passed in [run 46235101181](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235101181) for PR head `99fc632e4c538e728b7950b51bc7d29b507cf4f9`, checked out as merge revision `b6d594c87aa1f7869a6f8c7fbb93a1bb84c0e20a`. This supplies evidence for MG-001, MG-006, MG-011 and MG-063. Engineering verification is 49/89.
+- In the [API 26 result](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46235101181/artifacts/15300400074), median 500-lookup batches with result checking took 100.9 ms in Arabic and 59.3 ms in English. Instrumented PSS ranged from 25,670 to 25,857 KiB. The APK measured 17,499,248 bytes. Cold start on the emulator was 978–1169 ms across five samples.

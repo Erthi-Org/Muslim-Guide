@@ -81,7 +81,10 @@ internal class GuideContentRepository(assets: AssetManager) {
             options = labels.keys().asSequence().map { AnswerOption(it, labels.getString(it)) }.sortedBy { it.id }.toList(),
             matchingPrompts = matching?.let { List(it.length(), it::getString) }.orEmpty(),
             correctAnswers = List(answers.length(), answers::getString),
-            source = entry.getString("source")
+            source = entry.getString("source"),
+            feedback = copy.optJSONObject("feedback")?.let {
+                AssessmentFeedback(it.getString("correct"), it.getString("incorrect"))
+            }
         )
     }
 

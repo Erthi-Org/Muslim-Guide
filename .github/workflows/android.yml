@@ -123,9 +123,9 @@ jobs:
           pattern: instrumentation-API-*
           path: review-evidence
       - name: Assemble content review sources and matching emulator captures
-        run: python3 tools/prepare_content_review.py --evidence review-evidence --output review-output/content-review.zip
+        run: python3 tools/prepare_content_review.py --evidence review-evidence --output review-output/content-review.zip --tracks-dir review-output
       - uses: actions/upload-artifact@v4
         with:
           name: content-review
-          path: review-output/content-review.zip
+          path: review-output/*.zip
           if-no-files-found: error
