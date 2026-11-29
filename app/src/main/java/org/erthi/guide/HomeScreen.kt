@@ -28,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
@@ -110,6 +112,7 @@ fun HomeScreen(
     val detailListState = rememberLazyListState()
     val pathListState = rememberLazyListState()
     val reviewListState = rememberLazyListState()
+    val navigationFocus = remember { FocusRequester() }
     val bitmap = ImageBitmap.imageResource(R.drawable.guide_reference)
     val detail = modules.firstOrNull { it.id == selected }
     val lessonPosition = detail?.let { model.lessonPosition(it.id) }
@@ -503,8 +506,8 @@ fun HomeScreen(
                     .onPreviewKeyEvent { event ->
                         if (event.key != Key.Tab) return@onPreviewKeyEvent false
                         if (event.type == KeyEventType.KeyDown) {
-                            val direction = if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next
-                            focusManager.moveFocus(direction)
+                            if (event.isShiftPressed) focusManager.moveFocus(FocusDirection.Previous)
+                            else navigationFocus.requestFocus()
                         }
                         true
                     }
@@ -528,7 +531,7 @@ fun HomeScreen(
                 )
             )
         }
-        GuideNavigation(section, onSettings) { section = it; closeDetail() }
+        GuideNavigation(section, onSettings, navigationFocus) { section = it; closeDetail() }
     }
     if (model.saveError) {
         AlertDialog(onDismissRequest = model::dismissSaveError,
@@ -615,11 +618,17 @@ private val tabs = listOf(
 )
 
 @Composable
-private fun GuideNavigation(section: String, onSettings: () -> Unit, navigate: (String) -> Unit) {
+private fun GuideNavigation(
+    section: String,
+    onSettings: () -> Unit,
+    firstDestinationFocus: FocusRequester,
+    navigate: (String) -> Unit
+) {
     if (LocalDensity.current.fontScale >= 1.5f) {
         var menuOpen by rememberSaveable { mutableStateOf(false) }
         OutlinedButton(onClick = { menuOpen = true },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
+                .focusRequester(firstDestinationFocus)) {
             Icon(Icons.Default.Menu, contentDescription = null)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.guide_navigation))
@@ -659,11 +668,12 @@ private fun GuideNavigation(section: String, onSettings: () -> Unit, navigate: (
             .background(MaterialTheme.colorScheme.surfaceVariant).border(1.dp, MaterialTheme.colorScheme.outline, shape).padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically
     ) {
-        tabs.forEach { tab ->
+    tabs.forEachIndexed { index, tab ->
             val active = tab.id == section
             val tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             Column(
                 Modifier.weight(1f).heightIn(min = 52.dp).semantics { selected = active }
+                    .then(if (index == 0) Modifier.focusRequester(firstDestinationFocus) else Modifier)
                     .clickable(role = Role.Tab) { if (tab.id == "settings") onSettings() else navigate(tab.id) }
                     .padding(horizontal = 2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

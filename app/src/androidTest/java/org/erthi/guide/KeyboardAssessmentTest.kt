@@ -1,6 +1,7 @@
 package org.erthi.guide
 
 import android.app.Application
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
@@ -49,7 +50,11 @@ class KeyboardAssessmentTest {
             }
             val content = GuideContentRepository(app.assets, catalog)
             val model = GuideModel(app, store, content)
+            rule.runOnUiThread {
+                rule.activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+            }
             rule.setContent { MaterialTheme { HomeScreen({}, {}, {}, model) } }
+            rule.waitUntil(20000) { rule.activity.hasWindowFocus() }
 
             if (rule.activity.resources.configuration.fontScale >= 1.5f) activate(R.string.guide_navigation)
             activate(R.string.library)

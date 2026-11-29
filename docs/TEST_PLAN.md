@@ -61,3 +61,7 @@ The instrumentation APK owns a non-exported ContentProvider with platform URI gr
 The contrast regression exercises the WCAG relative-luminance ratio for selected text roles and control outlines in the normal and high-contrast palettes. The emulator display script measures 48 dp navigation controls at 100%, 150% and 200% in compact portrait and 150% in landscape. Physical TalkBack, Switch Access and low-vision acceptance use the human worksheet. The device plan records proposed performance thresholds and steps for three hardware tiers.
 
 Capture sidecars record Android API, active BCP 47 locale, app viewport width and height in dp, and font scale. The PNG provides pixel dimensions. The API artifact identifies the tested Git revision. The reviewer bundle keeps the metadata beside its matching capture.
+
+The local-storage suite also injects ENOSPC after a partial real staged-file write. It checks exact pre-existing bytes, deletion of the staging file and a successful retry. No filesystem is filled by the test.
+
+The assessment keyboard case covers leaving the search field for the destination bar and uses D-pad Up and Center to change and select an answer. It checks that the correct-response review heading is absent before submission.

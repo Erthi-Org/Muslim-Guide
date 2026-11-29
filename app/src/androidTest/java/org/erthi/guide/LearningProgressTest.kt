@@ -1,8 +1,12 @@
 package org.erthi.guide
 
 import android.app.Application
+import android.system.ErrnoException
+import android.system.OsConstants
 import androidx.core.util.AtomicFile
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import org.junit.Assert.assertFalse
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
@@ -97,6 +101,42 @@ class LearningProgressTest {
             assertTrue(store.save(original, testPaths))
             assertFalse(store.save(replacement, testPaths))
             assertEquals(original, store.load(testPaths))
+        } finally {
+            snapshot.delete()
+        }
+    }
+
+    @Test fun noSpaceAfterPartialWriteRollsBackAndAllowsRetry() {
+        val base = File.createTempFile("progress-no-space", ".json", app.cacheDir)
+        var injectNoSpace = false
+        val snapshot = object : AtomicFile(base) {
+            override fun startWrite(): FileOutputStream {
+                val staged = super.startWrite()
+                if (!injectNoSpace) return staged
+                return object : FileOutputStream(staged.fd) {
+                    override fun write(bytes: ByteArray) {
+                        staged.write(bytes, 0, bytes.size / 2)
+                        throw IOException(ErrnoException("write", OsConstants.ENOSPC))
+                    }
+
+                    override fun close() = staged.close()
+                }
+            }
+        }
+        snapshot.delete()
+        val store = LearningProgressStore(app, snapshot, "no-space-progress-legacy")
+        val previous = LearningProgress(favorites = setOf("prayer"))
+        val replacement = LearningProgress(bookmarks = setOf("2:43"))
+        try {
+            assertTrue(store.save(previous, paths))
+            val committed = snapshot.readFully()
+            injectNoSpace = true
+            assertFalse(store.save(replacement, paths))
+            assertTrue(committed.contentEquals(snapshot.readFully()))
+            assertFalse(File("${base.path}.new").exists())
+            injectNoSpace = false
+            assertTrue(store.save(replacement, paths))
+            assertEquals(replacement, store.load(paths))
         } finally {
             snapshot.delete()
         }
