@@ -157,8 +157,13 @@ fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideM
     val browseListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
     val detailListState = rememberLazyListState()
+    val pathListState = rememberLazyListState()
     val bitmap = ImageBitmap.imageResource(R.drawable.guide_reference)
     val detail = modules.firstOrNull { it.id == selected }
+    val lessonPosition = detail?.let { model.lessonPosition(it.id) }
+    LaunchedEffect(lessonOpen, lessonPosition) {
+        if (lessonOpen) pathListState.scrollToItem(0)
+    }
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
     val activities = remember(model.content, language) {
         modules.associate { it.id to model.content.activities(it.id, language) }
@@ -221,6 +226,7 @@ fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideM
                 else ((maxHeight - 420.dp).coerceIn(0.dp, 180.dp) / 3f)
             LazyColumn(
                 state = when {
+                    lessonOpen -> pathListState
                     detail != null -> detailListState
                     section == "home" && query.isNotBlank() -> searchListState
                     else -> browseListState
@@ -229,14 +235,62 @@ fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideM
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (detail != null) {
+                if (detail != null && lessonOpen) {
+                    val path = model.content.paths.getValue(detail.id)
+                    val index = path.indexOfFirst { it.id == lessonPosition }.coerceAtLeast(0)
+                    val step = path[index]
+                    item(key = "lesson-heading") {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = { lessonOpen = false }) { Text(stringResource(R.string.back)) }
+                            if (path.all(model::isCompleted)) {
+                                Text(stringResource(R.string.lesson_all_done),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                            }
+                            Text(stringResource(R.string.lesson_step, index + 1, path.size),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
+                        }
+                    }
+                    item(key = step.id) {
+                        when (step) {
+                            is LessonStep.Activity -> LearningActivityCard(
+                                activities.getValue(detail.id).first { it.id == step.id }, model, language)
+                            is LessonStep.Reading -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                QuranReading(detail.id, model.content.verses(step.references), model)
+                                CompletionCheckbox(R.string.reading_finished, model.isCompleted(step)) {
+                                    model.toggleReading(step)
+                                }
+                            }
+                        }
+                    }
+                    item(key = "lesson-controls") {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (index > 0) {
+                                OutlinedButton(onClick = { model.saveLessonPosition(detail.id, path[index - 1]) },
+                                    modifier = Modifier.fillMaxWidth()) {
+                                    Text(stringResource(R.string.previous))
+                                }
+                            }
+                            if (index + 1 < path.size) {
+                                Button(onClick = { model.saveLessonPosition(detail.id, path[index + 1]) },
+                                    modifier = Modifier.fillMaxWidth()) {
+                                    Text(stringResource(R.string.next))
+                                }
+                            }
+                            TextButton(onClick = { lessonOpen = false }) { Text(stringResource(detail.title)) }
+                        }
+                    }
+                } else if (detail != null) {
                     item(key = "detail") {
                         val done = detail.id in model.finished
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             TextButton(onClick = ::closeDetail) { Text(stringResource(R.string.back), color = MaterialTheme.colorScheme.primary) }
                             val lessons = activities.getValue(detail.id)
                             val path = model.content.paths.getValue(detail.id)
-                            val cursor = model.lessonPosition(detail.id)
+                            val cursor = lessonPosition
                             val focused = selectedActivity?.let(lessons::getOrNull)
                             val verses = model.content.verses(path.filterIsInstance<LessonStep.Reading>()
                                 .flatMap { it.references })
@@ -252,44 +306,6 @@ fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideM
                                     Text(stringResource(detail.title))
                                 }
                                 QuranReading(detail.id, verses, model)
-                                return@Column
-                            }
-                            if (lessonOpen) {
-                                val index = path.indexOfFirst { it.id == cursor }.coerceAtLeast(0)
-                                val step = path[index]
-                                if (path.all(model::isCompleted)) {
-                                    Text(stringResource(R.string.lesson_all_done),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                                }
-                                Text(stringResource(R.string.lesson_step, index + 1, path.size),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                                when (step) {
-                                    is LessonStep.Activity -> LearningActivityCard(
-                                        lessons.first { it.id == step.id }, model, language)
-                                    is LessonStep.Reading -> {
-                                        QuranReading(detail.id, model.content.verses(step.references), model)
-                                        CompletionCheckbox(R.string.reading_finished, model.isCompleted(step)) {
-                                            model.toggleReading(step)
-                                        }
-                                    }
-                                }
-                                if (index > 0) {
-                                    OutlinedButton(onClick = { model.saveLessonPosition(detail.id, path[index - 1]) },
-                                        modifier = Modifier.fillMaxWidth()) {
-                                        Text(stringResource(R.string.previous))
-                                    }
-                                }
-                                if (index + 1 < path.size) {
-                                    Button(onClick = { model.saveLessonPosition(detail.id, path[index + 1]) },
-                                        modifier = Modifier.fillMaxWidth()) {
-                                        Text(stringResource(R.string.next))
-                                    }
-                                }
-                                TextButton(onClick = { lessonOpen = false }) { Text(stringResource(detail.title)) }
                                 return@Column
                             }
                             PageTitle(stringResource(detail.title))

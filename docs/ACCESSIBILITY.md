@@ -3,3 +3,5 @@
 Use Compose headings, accessible control names, selected/toggle state and minimum touch targets. Exercise dashboard, library, sources, search, lesson navigation, progress, favorites and settings using TalkBack on physical phones and tablets. Include blind and low-vision Arabic and English users, Urdu RTL, portrait and landscape, 200% system font, light, dark and high contrast, plus keyboard navigation where available.
 
 Record device, API, locale, font, theme, commit, actual focus/announcement and result. Check that activity completion and goals are distinguishable, lesson steps announce progress, and Quran references, reading order and source attribution can be reached. Current emulator tests provide Compose semantics and rendering evidence. Physical and human acceptance is pending.
+
+The API 35 CI runner also sets the Android system font to 200% and checks lesson entry and source details in English/light and Arabic/dark. It restores the system setting after the test. Screenshots carry the tested Git revision and Android API in their artifact.

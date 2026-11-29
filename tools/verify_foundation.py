@@ -17,6 +17,14 @@ manifest=ET.parse(r/'app/src/main/AndroidManifest.xml').getroot()
 assert not manifest.findall('uses-permission'),'No network, recording, location or broad storage permissions allowed in foundation'
 a=manifest.find('application');ns='{http://schemas.android.com/apk/res/android}'
 assert a.get(ns+'allowBackup')=='false' and a.get(ns+'supportsRtl')=='true'
+assert a.get(ns+'fullBackupContent') == 'false'
+assert a.get(ns+'dataExtractionRules') == '@xml/data_extraction_rules'
+rules = ET.parse(r/'app/src/main/res/xml/data_extraction_rules.xml').getroot()
+for mode in ('cloud-backup', 'device-transfer'):
+ required = {'root', 'file', 'database', 'sharedpref', 'external', 'device_root',
+             'device_file', 'device_database', 'device_sharedpref'}
+ assert {entry.attrib['domain'] for entry in rules.findall(f'{mode}/exclude')
+         if entry.attrib['path'] == '.'} == required, mode
 assert 'admin@erthi.org' in (r/'PRIVACY.md').read_text()
 for f in r.rglob('*'):
  if '.git' in f.parts or 'build' in f.parts or not f.is_file():continue

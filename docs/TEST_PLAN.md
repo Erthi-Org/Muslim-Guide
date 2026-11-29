@@ -11,3 +11,5 @@
 | Acceptance | Accessibility, native-speaker, scholarly, rights, child suitability and performance reviews with documented owners and evidence |
 
 Match every result to the run's tested tree. A PR run can use GitHub's synthetic merge revision. Record missing reports and screenshots as pending.
+
+CI records five emulator cold-start samples per API using `am start -W` TotalTime. Compare runner distributions conservatively. The artifact also includes the debug APK checksum and runtime SBOM. Search latency, memory pressure, ANR review and measurements on physical devices remain open.

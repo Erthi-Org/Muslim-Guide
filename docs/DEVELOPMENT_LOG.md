@@ -24,3 +24,9 @@
 - Learning state now has a versioned JSON backup via Android's document picker. Import and deletion require confirmation. Files are limited to 32 KiB and validated before committing a replacement atomically to existing keys.
 - Verse bookmarks are distinct from module favorites and can be reopened from Favorites. Backups include both, plus goals, activity and reading confirmations, and resume positions. Appearance and language remain per device.
 - Added instrumentation coverage for backup round trips, invalid inputs, foundation-state compatibility and deletion. The Android run provides build and device evidence.
+
+## Visual, privacy and dependency checks
+
+- Lesson steps use separate scrollable content and controls. CI now captures prayer and source views in English/light and Arabic/dark at 200% system font.
+- Android 12+ backup and device transfer rules explicitly exclude private data in addition to the existing backup switch. The source gate verifies both policies.
+- Debug CI generates CycloneDX inventory and emulator cold-start samples, and records the actual checkout SHA in screenshot artifacts.

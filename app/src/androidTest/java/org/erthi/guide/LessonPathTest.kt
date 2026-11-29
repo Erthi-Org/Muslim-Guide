@@ -71,6 +71,7 @@ class LessonPathTest {
         waitForText(step2Text)
         rule.onNodeWithText(step2Text).assertExists()
         rule.onNodeWithText("2:43").assertExists()
+        scrollTo("Tanzil Project · https://tanzil.net")
         rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
         scrollTo(next)
         rule.onNodeWithText(next).performClick()
@@ -78,7 +79,9 @@ class LessonPathTest {
         waitForText(step3Text)
         rule.onNodeWithText(step3Text).assertExists()
         val step2Title = if (arabic) "تدرّب ثم اسأل" else "Practise and ask"
+        scrollTo(step2Title)
         rule.onNodeWithText(step2Title).assertExists()
+        scrollTo(prayerTitle)
         rule.onNodeWithText(prayerTitle).performClick()
         val resume = rule.activity.getString(R.string.lesson_resume)
         waitForText(resume)

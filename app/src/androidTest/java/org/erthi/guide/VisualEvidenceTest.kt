@@ -1,0 +1,62 @@
+package org.erthi.guide
+
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+/** The Android CI runner invokes this separately with the system font scale set to 2.0. */
+class VisualEvidenceTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun chooseSetting(label: String) {
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(label))
+        rule.onNodeWithText(label).performClick()
+        rule.waitForIdle()
+    }
+
+    private fun capture(name: String) {
+        val capture = InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/$name.png")
+        android.os.ParcelFileDescriptor.AutoCloseInputStream(capture).use { it.readBytes() }
+    }
+
+    @Test fun prayerAndSourcesRemainReachableAtDoubleFontScale() {
+        assertEquals(2f, rule.activity.resources.configuration.fontScale, 0.05f)
+        for ((code, language, theme) in listOf(
+            Triple("en", "English", R.string.light),
+            Triple("ar", "العربية", R.string.dark)
+        )) {
+            rule.onNodeWithText(rule.activity.getString(R.string.more)).performClick()
+            chooseSetting(language)
+            rule.waitUntil(30000) { rule.activity.resources.configuration.locales[0].language == code }
+            chooseSetting(rule.activity.getString(theme))
+            chooseSetting(rule.activity.getString(R.string.back))
+
+            val library = rule.activity.getString(R.string.library)
+            rule.onNodeWithText(library).performClick()
+            val sources = rule.activity.getString(R.string.sources)
+            val sourceButton = hasText(sources) and hasClickAction()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(sourceButton)
+            rule.onNode(sourceButton).performClick()
+            rule.onNodeWithText(sources).assertIsDisplayed()
+            capture("sources-${code}-200")
+            chooseSetting(rule.activity.getString(R.string.back))
+
+            val prayer = rule.activity.getString(R.string.learn_prayer)
+            chooseSetting(prayer)
+            val lessonButton = hasText(rule.activity.getString(R.string.lesson_start)) or
+                hasText(rule.activity.getString(R.string.lesson_resume))
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(lessonButton)
+            rule.onNode(lessonButton).performClick()
+            val step = (1..3).map { rule.activity.getString(R.string.lesson_step, it, 3) }
+                .map { hasText(it) }.reduce { first, second -> first or second }
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(step)
+            rule.onNode(step).assertIsDisplayed()
+            capture("lesson-prayer-${code}-200")
+            chooseSetting(rule.activity.getString(R.string.back))
+        }
+    }
+}

@@ -1,4 +1,5 @@
 import java.security.MessageDigest
+import groovy.json.JsonOutput
 
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
 android {
@@ -44,14 +45,59 @@ tasks.register("dependencyInventory") {
         val approved = mapOf("androidx." to "Apache-2.0", "org.jetbrains.kotlin" to "Apache-2.0", "org.jetbrains.kotlinx" to "Apache-2.0",
             "org.jetbrains" to "Apache-2.0", "com.google.guava" to "Apache-2.0", "com.google.errorprone" to "Apache-2.0",
             "com.google.code.findbugs" to "Apache-2.0", "com.google.j2objc" to "Apache-2.0", "com.google.android" to "Apache-2.0")
-        val rows = configurations.getByName("debugRuntimeClasspath").resolvedConfiguration.resolvedArtifacts.sortedBy { it.moduleVersion.id.toString() }.map { artifact ->
+        val artifacts = configurations.getByName("debugRuntimeClasspath").resolvedConfiguration
+            .resolvedArtifacts.sortedBy { it.moduleVersion.id.toString() + ":" + it.file.name }
+        val digests = artifacts.associateWith { artifact ->
+            val digest = MessageDigest.getInstance("SHA-256")
+            artifact.file.inputStream().use { input ->
+                val buffer = ByteArray(8192)
+                var count = input.read(buffer)
+                while (count != -1) {
+                    digest.update(buffer, 0, count)
+                    count = input.read(buffer)
+                }
+            }
+            digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+        }
+        val rows = artifacts.map { artifact ->
             val id = artifact.moduleVersion.id
             val license = approved.entries.firstOrNull { id.group.startsWith(it.key) }?.value
                 ?: error("Dependency license review required: $id")
-            val digest = MessageDigest.getInstance("SHA-256").digest(artifact.file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }
-            "$id\t$license\t$digest"
+            "$id\t$license\t${digests.getValue(artifact)}"
         }
         val output = layout.buildDirectory.file("dependency-inventory.tsv").get().asFile
-        output.parentFile.mkdirs(); output.writeText("coordinate\tlicense-policy\tsha256\n" + rows.joinToString("\n") + "\n")
+        output.parentFile.mkdirs()
+        output.writeText("coordinate\tlicense-policy\tsha256\n" + rows.joinToString("\n") + "\n")
+
+        val components = artifacts.map { artifact ->
+            val id = artifact.moduleVersion.id
+            val purl = "pkg:maven/${id.group}/${id.name}@${id.version}"
+            val qualifiers = listOfNotNull(
+                artifact.classifier?.let { "classifier=$it" },
+                "type=${artifact.extension}"
+            ).joinToString("&")
+            mapOf(
+                "type" to "library",
+                "bom-ref" to "$purl?$qualifiers",
+                "group" to id.group,
+                "name" to id.name,
+                "version" to id.version,
+                "purl" to "$purl?$qualifiers",
+                "hashes" to listOf(mapOf("alg" to "SHA-256", "content" to digests.getValue(artifact)))
+            )
+        }
+        val bom = mapOf(
+            "bomFormat" to "CycloneDX",
+            "specVersion" to "1.5",
+            "version" to 1,
+            "metadata" to mapOf("component" to mapOf(
+                "type" to "application",
+                "name" to "org.erthi.guide",
+                "version" to (android.defaultConfig.versionName ?: "0.1.0-alpha") + "-debug"
+            )),
+            "components" to components
+        )
+        layout.buildDirectory.file("debug-runtime.cdx.json").get().asFile
+            .writeText(JsonOutput.prettyPrint(JsonOutput.toJson(bom)) + "\n")
     }
 }

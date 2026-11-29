@@ -119,7 +119,7 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-066 | P18 | Audit exported components, private data, logging and dependency security | Partial | Manifest; SECURITY; DEPENDENCIES | Manifest inspected; full dependency audit pending | Integration audit |
 | MG-067 | P18 | Validate import, deletion and shared-device privacy controls | Missing | Local persistence and import | Pending features and regression tests | — |
 | MG-068 | P19 | Keep minimum API 26 and targeted API 35 coverage | Verified | Gradle; Android workflow | Build and both emulator jobs | Baseline / see below |
-| MG-069 | P19 | Measure startup, modules, search, resource use and APK size reproducibly | Missing | Performance evidence | Pending agreed measurements | — |
+| MG-069 | P19 | Measure startup, modules, search, resource use and APK size reproducibly | Partial | measure_emulator_startup.sh; Android workflow | Cold-start samples and Debug APK artifact; additional metrics pending | Integration PR #8 |
 | MG-070 | P19 | Measure long sessions, low-end devices, ANR and memory on real devices | Blocked | Performance evidence | Physical devices pending | Human or owner |
 | MG-071 | P20 | Run JVM, lint, instrumentation and process restart checks on baseline | Verified | Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-072 | P20 | Cover semantics, Quran integrity, activity persistence, search and locale regression | Partial | Android and Python suites | Existing suites cover subsets | 5e254d2 / local or PR |
@@ -131,14 +131,14 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Partial | NOTICE; CONTENT_REGISTRY; app/build.gradle.kts | Runtime inventory generated; component licenses pending | Baseline / see below |
-| MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Missing | Gradle verification and build reports | Pending inventory verification | — |
+| MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Partial | app/build.gradle.kts; Android workflow | Debug runtime CycloneDX generated; independent dependency verification pending | Integration PR #8 |
 | MG-077 | P21 | Generate Debug APK SHA-256 and verify debug signature | Verified | Android workflow | Build job passed | Baseline / see below |
 | MG-078 | P21 | Verify redistribution rights for artwork, fonts, translations and media | Blocked | NOTICE; CONTENT_REVIEW | Rights acceptance pending | Human or owner |
 | MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Partial | CONTENT_REVIEW; CONTENT_REGISTRY | Text/verse intake exists; full package pending | Integration audit |
 | MG-080 | P22 | Obtain scholarly and editorial decisions across all educational material | Blocked | CONTENT_REVIEW | Human review pending | Human or owner |
 | MG-081 | P23 | Maintain developer, build, contributing, privacy and source documentation | Partial | README; CONTRIBUTING; PRIVACY; TEST_PLAN | Build process and source links present | Integration audit |
 | MG-082 | P23 | Complete Arabic/English user, family, teacher, TalkBack and data guides | Missing | Documentation | Pending features and human workflow validation | — |
-| MG-083 | P24 | Capture real API 26/35 screenshots linked to tested revisions | Partial | Android workflow | Baseline instrumentation artifacts; broader screen/theme matrix pending | Baseline / see below |
+| MG-083 | P24 | Capture real API 26/35 screenshots linked to tested revisions | Partial | Android workflow; VisualEvidenceTest | Baseline artifacts exist; 200% API 35 cases and revision metadata added | Integration PR #8 |
 | MG-084 | P25 | Commit, push, maintain draft PR and inspect CI | Implemented | DEVELOPMENT_LOG; PR #8 | Remote ref and draft verified | 5e254d2 / local or PR |
 | MG-085 | P26 | Use targeted tests and debug builds, preserve paid-service restriction | Implemented | Android workflow; AGENTS | Workflow and branch inspection | Integration audit |
 | MG-086 | P27 | Document evidence and release acceptance status | Partial | RELEASE_CHECKLIST; FEATURE_PARITY | Open gates recorded | Integration audit |

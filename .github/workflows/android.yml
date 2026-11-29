@@ -43,6 +43,7 @@ jobs:
             app/build/outputs/apk/debug/app-debug.apk
             app/build/outputs/apk/debug/SHA256SUMS
             app/build/dependency-inventory.tsv
+            app/build/debug-runtime.cdx.json
             app/build/permissions.txt
           if-no-files-found: error
       - name: Test and lint reports
@@ -84,9 +85,16 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb shell mkdir -p /data/local/tmp/erthi-screenshots
-            gradle :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=org.erthi.guide.ProcessRestartTest --no-daemon --stacktrace
+            mkdir -p screenshots
+            git rev-parse HEAD > screenshots/TESTED_COMMIT
+            adb shell getprop ro.build.version.sdk > screenshots/ANDROID_API
+            trap 'adb pull /data/local/tmp/erthi-screenshots/. screenshots || true' EXIT
+            gradle :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=org.erthi.guide.ProcessRestartTest,org.erthi.guide.VisualEvidenceTest --no-daemon --stacktrace
             bash tools/check_process_restart.sh
-            adb pull /data/local/tmp/erthi-screenshots screenshots || echo "::warning::Optional emulator screenshots could not be collected"
+            bash tools/measure_emulator_startup.sh
+            if [[ "${{ matrix.api }}" == "35" ]]; then
+              bash tools/check_accessibility_scale.sh | tee app/build/font-scale-report.txt
+            fi
       - name: Check optional screenshot evidence
         if: always()
         run: |
@@ -101,4 +109,6 @@ jobs:
             app/build/outputs/androidTest-results/
             screenshots/
             app/build/restart-report.txt
+            app/build/font-scale-report.txt
+            app/build/emulator-startup.tsv
           if-no-files-found: ignore
