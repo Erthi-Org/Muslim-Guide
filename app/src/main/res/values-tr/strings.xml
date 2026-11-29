@@ -141,4 +141,5 @@
  <string name="unit_complete">Ünite tamamlandı (%1$d / %2$d)</string>
  <string name="unit_assessment">Değerlendirme</string>
  <string name="quran_language">Arapça metin</string>
+ <string name="copy_verse">Ayeti kopyala</string>
 </resources>

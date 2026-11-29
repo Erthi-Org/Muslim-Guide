@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fail closed on source, content, locale and privacy regressions; no device claims."""
 from pathlib import Path
+from datetime import date
+from lesson_metadata import lesson_metadata
 import hashlib,json,re,xml.etree.ElementTree as ET
 r=Path(__file__).resolve().parents[1]
 base=ET.parse(r/'app/src/main/res/values/strings.xml').getroot()
@@ -44,6 +46,7 @@ for e in registry['entries']:
  assert all(e.get(k) for k in ['source','license','version','sha256','review_status'])
  assert hashlib.sha256((r/e['path']).read_bytes()).hexdigest() == e['sha256']
  assert e['review_status'] in ['pending','approved']
+ assert date.fromisoformat(e['last_content_change']).isoformat() == e['last_content_change']
 if (r/'docs/upstream/IMPORT_MANIFEST.json').exists():
  imp=json.loads((r/'docs/upstream/IMPORT_MANIFEST.json').read_text())
  assert hashlib.sha256((r/'docs/upstream'/imp['archive']).read_bytes()).hexdigest()==imp['archive_sha256']
@@ -157,6 +160,11 @@ for unit in curriculum['units']:
         item['titleAr'].strip() and item['state'] == 'source-and-rights-needed' for item in unit['topicIntake']
     )
 print('Draft curriculum: ordered coverage of all 11 modules and existing lesson steps')
+metadata = lesson_metadata(r)['lessons']
+assert [record['id'] for record in metadata] == [
+    step['id'] for steps in catalog['modules'].values() for step in steps
+]
+print('Reviewer lesson metadata covers stable IDs, locale, objectives and provenance')
 
 
 pack_registry = json.loads((assets / 'approved-content-packs.json').read_text())

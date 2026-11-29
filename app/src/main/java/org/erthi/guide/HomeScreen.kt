@@ -37,6 +37,8 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -352,6 +354,7 @@ fun HomeScreen(
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(result.activity.title, style = MaterialTheme.typography.titleMedium)
                                     Text(stringResource(result.module.title), style = MaterialTheme.typography.bodyMedium)
+                                    ActivityLanguageNotice(language)
                                 }
                             }
                         }
@@ -650,9 +653,7 @@ private fun LearningActivityCard(activity: LearningActivity, model: GuideModel, 
     Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(16.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(activity.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            if (language !in listOf("ar", "en")) {
-                Text(stringResource(R.string.english_content), style = MaterialTheme.typography.labelMedium)
-            }
+            ActivityLanguageNotice(language)
             Text(activity.body, style = MaterialTheme.typography.bodyLarge)
             CompletionCheckbox(R.string.activity_finished, activity.id in model.completedActivities) {
                 model.toggleActivity(activity.id)
@@ -662,7 +663,16 @@ private fun LearningActivityCard(activity: LearningActivity, model: GuideModel, 
 }
 
 @Composable
+private fun ActivityLanguageNotice(language: String) {
+    if (language != "ar" && language != "en") {
+        Text(stringResource(R.string.english_content), style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+@Suppress("DEPRECATION")
+@Composable
 private fun QuranReading(moduleId: String, verses: List<QuranVerse>, model: GuideModel) {
+    val clipboard = LocalClipboardManager.current
     Text(stringResource(if (moduleId == "supplications") R.string.quran_supplications else R.string.quran_reading),
         color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge,
         modifier = Modifier.semantics { heading() })
@@ -677,6 +687,9 @@ private fun QuranReading(moduleId: String, verses: List<QuranVerse>, model: Guid
                 }
                 Text(verse.reference, color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelMedium.copy(textDirection = TextDirection.Ltr))
+                TextButton(onClick = { clipboard.setText(AnnotatedString(verse.text)) }) {
+                    Text(stringResource(R.string.copy_verse))
+                }
                 CompletionCheckbox(R.string.bookmark_verse, verse.reference in model.progress.bookmarks) {
                     model.toggleBookmark(verse.reference)
                 }

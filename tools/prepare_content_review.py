@@ -9,6 +9,7 @@ import subprocess
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from lesson_metadata import lesson_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,6 +51,9 @@ def write_archive(destination, evidence, tracks_dir=None):
         if hashlib.sha256(content).hexdigest() != entry["sha256"]:
             raise ValueError(f"Registered content changed: {entry['path']}")
         files[entry["path"]] = content
+    files["docs/review/lesson-metadata.json"] = (
+        json.dumps(lesson_metadata(ROOT), ensure_ascii=False, indent=2) + "\n"
+    ).encode()
     resources = {}
     for locale in ("ar", "en", "fr", "tr", "ur", "id", "de", "es"):
         qualifier = {"ar": "values", "id": "values-in"}.get(locale, f"values-{locale}")
@@ -94,6 +98,7 @@ def write_archive(destination, evidence, tracks_dir=None):
             *(path for path in files if path.startswith("app/src/main/res/drawable")),
         },
         "accessibility-and-child-review": {
+            "docs/review/lesson-metadata.json",
             "docs/review/acceptance-track.md", "docs/ACCESSIBILITY.md", "PRIVACY.md",
             "docs/HUMAN_ACCEPTANCE.md", "docs/USER_GUIDE.md", "docs/review/curriculum.json",
             *(path for path in files if path.startswith("screenshots/")),

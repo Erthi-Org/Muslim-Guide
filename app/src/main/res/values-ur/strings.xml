@@ -141,4 +141,5 @@
  <string name="unit_complete">یونٹ مکمل (%2$d میں سے %1$d)</string>
  <string name="unit_assessment">جائزہ</string>
  <string name="quran_language">عربی متن</string>
+ <string name="copy_verse">آیت نقل کریں</string>
 </resources>

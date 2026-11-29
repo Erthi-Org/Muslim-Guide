@@ -1,7 +1,36 @@
 # Development log
 
+## Partial-requirement closure audit
 
+Remote starting point is `cb6d9cc5d020e72f426785806fbc7ddba75a1abd` with [4/4 CI jobs](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46243539994), 36 connected cases per API, and 51 Verified, 25 Partial and 13 Blocked. Four rows start Ready for Verification and five Near Completion. Work proceeds through Quran display and language evidence, the lesson/editorial contracts, then dependency and device evidence. Scope and human acceptance remain with the original gates.
 
+| Class | ID | Existing implementation and evidence | Remaining acceptance, test and dependency | Effort / independent closure |
+| --- | --- | --- | --- | --- |
+| Ready for Verification | MG-018 | All verse strings and directions already checked | Exercise verbatim clipboard and attributable reading against the registered file on both APIs | Small / yes, MG-019 separate |
+| Ready for Verification | MG-060 | English fallback label and Arabic Quran label | Verify activity, search result, assessment, and installed-pack language context across locales | Small / yes |
+| Ready for Verification | MG-064 | Theme assertions and tablet/compact CI screenshots | Verify high contrast and live empty/loading/error behavior; preserve responsive cases | Small / yes |
+| Ready for Verification | MG-021 | Editorial schema already captures the requested Hadith fields | Validate isolated records, absent metadata and unsupported publication claims; MG-020 gates real intake | Small / technical support yes |
+| Near Completion | MG-012 | Stable lesson paths and bilingual prompts | Connect every step to validated title, description, module, level and age metadata | Medium / engineering schema yes |
+| Near Completion | MG-013 | Content registry and draft editorial metadata | Connect step objectives, provenance, locale, version, rights and update evidence | Medium / engineering schema yes |
+| Near Completion | MG-014 | Review states and independent decisions defined | Enforce valid recorded decisions and transitions on the editorial side and test negative cases | Medium / yes |
+| Near Completion | MG-059 | Eight locale settings passed | Exercise displayed format tokens, count variants and truncation; inventory actual date surfaces | Medium / yes with evidence |
+| Near Completion | MG-082 | Bilingual guide set and acceptance cases | Exercise guide workflows and obtain requested human walkthrough | Small engineering / human acceptance pending |
+| Requires Additional Development | MG-026 | Sequential paths and quiz prerequisites | Validate objectives, dependency order, and completion across all modules; review curriculum proposals separately | Medium / engineering subset |
+| Requires Additional Development | MG-047 | Synthetic local player with focus | Stop/resume and accessible controls; approved public media, device acceptance under MG-046 | Medium / engineering subset |
+| Requires Additional Development | MG-053 | Semantic labels and status announcements | Test focus and status across assessment/navigation; physical acceptance MG-057 | Medium / engineering subset |
+| Requires Additional Development | MG-054 | Compose labels, roles and navigation cases | Keyboard search and assessment journey; physical TalkBack MG-057 | Medium / engineering subset |
+| Requires Additional Development | MG-055 | 200% compact captures and theme proof | Verify touch sizes and contrast states; physical low-vision acceptance MG-057 | Medium / engineering subset |
+| Requires Additional Development | MG-056 | RTL/LTR and rotation cases | Keyboard navigation and media alternatives with accessibility coverage | Medium / pending media scope |
+| Requires Additional Development | MG-066 | Manifest audit, privacy controls and scoped OSV scan | Verify full build/test graph and app privacy logging, and capture device evidence | Medium / engineering subset |
+| Requires Additional Development | MG-075 | 79 runtime pins, tooling inventory and 24 publisher pins | Verify complete build/test graph and audit third-party component notices | Large / engineering subset |
+| Requires External Approval | MG-008 | 11 module routes and unit planning draft | Verify final introductions and educational objectives after editorial approval MG-080 | Medium / no |
+| Requires External Approval | MG-009 | Stable step paths and sourced excerpt exercise | Verify complete approved learning content across units, including source intake MG-080 | Large / no |
+| Requires External Approval | MG-025 | Four assessment formats and resumable attempts | Connected restoration edge cases, approved items and licensed media MG-046 and MG-080 | Large / no |
+| Requires External Approval | MG-030 | Feedback, retry and persisted answers | Synthetic lifecycle cases and reviewed quiz content/session acceptance MG-080 | Medium / no |
+| Requires External Approval | MG-032 | Short local activity UI | Validate age suitability and privacy acceptance with supervised representative users MG-034 | Medium / no |
+| Requires External Approval | MG-033 | Isolated profile storage and deletion | Extend restart/failure tests; owner and child-suitability scope MG-034 for adoption | Medium / no |
+| Requires External Approval | MG-045 | Illustrated modules and notice | Exercise approved inline lesson images after media rights decision MG-046 and MG-078 | Medium / no |
+| Requires External Approval | MG-067 | Bounded imports, backup exclusions and deletion tests | Confirm actual document provider and shared-device behavior with MG-034; add isolated regression evidence | Medium / no |
 
 ## Build-tool advisories and search follow-up
 

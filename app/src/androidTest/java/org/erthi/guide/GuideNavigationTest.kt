@@ -1,5 +1,6 @@
 package org.erthi.guide
 
+import android.content.ClipboardManager
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.ui.semantics.SemanticsActions
@@ -148,7 +149,19 @@ class GuideNavigationTest {
         scrollTo("14:40")
         rule.onNodeWithText("14:40").assertIsDisplayed()
         rule.onNodeWithText("2:201").assertDoesNotExist()
-        rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
+        val source = "Tanzil Project · https://tanzil.net"
+        scrollTo(source)
+        rule.onNodeWithText(source).assertIsDisplayed()
+        val expected = rule.activity.assets.open("quran/dua-uthmani-1.1.txt").bufferedReader().useLines { lines ->
+            lines.single { it.startsWith("14|40|") }.split('|', limit = 3).last()
+        }
+        val copy = rule.activity.getString(R.string.copy_verse)
+        scrollTo(copy)
+        rule.onNodeWithText(copy).assertIsDisplayed().performClick()
+        rule.runOnIdle {
+            val clipboard = rule.activity.getSystemService(ClipboardManager::class.java)
+            assertEquals(expected, clipboard.primaryClip?.getItemAt(0)?.text?.toString())
+        }
     }
 
     @Test fun allRegisteredVersesRenderExactTextWithIndependentReferenceDirection() {

@@ -1,6 +1,6 @@
 # Requirements and engineering evidence
 
-Engineering verification is **51/89 (57.3%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
+Engineering verification is **55/89 (61.8%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
 
 - Baseline is PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6`, with successful build, API 26 and API 35 jobs. Every baseline claim refers to that tested revision. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520)
 - Integration branch is `work/release-readiness`, based on the PR #7 head plus reusable tooling from PR #6. The APK check commit is `5e254d2cffd67ac9541ba67a2480dab687b60b06`. Its local source checks and 12 APK checker regression tests passed. See [integration PR](https://github.com/Erthi-Org/Muslim-Guide/pull/8) and [development log](DEVELOPMENT_LOG.md).
@@ -51,16 +51,16 @@ Engineering verification is **51/89 (57.3%)**. The denominator is the fixed orig
 | MG-009 | P3 | Cover the units with sequential, sourced lessons | Partial | HomeScreen; content registry | LessonPathTest exercises prayer and supplications; the 11-unit review map links the stable paths and records source-intake gaps | Baseline / see below |
 | MG-010 | P3 | Provide 22 initial bilingual activity prompts | Verified | learning-activities.json | Source checks and activity navigation | Baseline / see below |
 | MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Verified | HomeScreen; LessonPathTest | Reviews reopen existing steps without moving the resume cursor. Completion reuses existing saved state. Connected review and completion tests passed on both APIs | 99fc632 / run 46235101181 |
-| MG-012 | P4 | Track stable lesson ID, module, title, description, level and age | Partial | HomeScreen; learning assets | Pending schema coverage | Baseline / see below |
-| MG-013 | P4 | Track lesson objectives, sources, language, version, license and updates | Partial | CONTENT_REGISTRY; learning assets | Registry validation for the excerpt; editorial schema captures sources, language, objectives and version for new items | Baseline / see below |
-| MG-014 | P4 | Record scholarly and linguistic states and transitions | Partial | CONTENT_POLICY; CONTENT_REGISTRY | The review-only schema records lifecycle states and independent human decisions. Release packaging continues to be gated | Integration audit |
+| MG-012 | P4 | Track stable lesson ID, module, title, description, level and age | Verified | lesson_metadata.py; lesson paths | All 35 steps carry stable module and lesson IDs, bilingual titles and descriptions, and explicit draft level and age metadata | Source gate and reviewer packet |
+| MG-013 | P4 | Track lesson objectives, sources, language, version, license and updates | Verified | lesson_metadata.py; CONTENT_REGISTRY | Every existing step has objectives, exact source digest, language, version, license and recorded update date. Educational approval remains in MG-080 | Source gate and reviewer packet |
+| MG-014 | P4 | Record scholarly and linguistic states and transitions | Verified | editorial_review.py; item.schema.json | Synthetic fixtures exercise allowed transitions, version changes and independent scholarly and linguistic decisions bound to exact bytes | Python editorial regression tests |
 | MG-015 | P4 | Gate production packaging pending content approval | Verified | app/build.gradle.kts | Release variants disabled in AGP; the verified branch produced Debug test artifacts only | a461ffb / run 46210714712 |
 | MG-016 | P5 | Verify all 16 Quran references and underlying text against Tanzil | Verified | Quran asset; CONTENT_REVIEW | Exact upstream matches | Local source verification |
 | MG-017 | P5 | Preserve registered Quran asset hash in source and packaged test APK check | Verified | CONTENT_REGISTRY; check_apk.py | Source verifier and 12 checker tests | 5e254d2 / local or PR |
 | MG-018 | P5 | Check exact visual Quran display, direction, attribution and references | Partial | HomeScreen; CONTENT_REVIEW | Added connected checks of exact text and paragraph direction for all 16 registered excerpts and numeric references. Human display review is MG-019 | Baseline / see below |
 | MG-019 | P5 | Obtain human Quran display and context review | Blocked | CONTENT_REVIEW | Physical/rendering and scholarly acceptance pending | Human or owner |
 | MG-020 | P6 | Establish approved scope for hadith, remembrance and supplication material | Blocked | CONTENT_POLICY; CONTENT_REVIEW | Rights and scholarly intake pending | Human or owner |
-| MG-021 | P6 | Support sourced Hadith attribution, grading, numbering and translation metadata when approved | Partial | review/item.schema.json; item-decision | Editorial schema captures attribution, numbering, grading source, translation and rights; runtime inclusion depends on approved scope | MG-020 |
+| MG-021 | P6 | Support sourced Hadith attribution, grading, numbering and translation metadata when approved | Verified | editorial_review.py; item.schema.json | Isolated records validate attribution, numbering, edition, grading and optional translation source. MG-020 still gates actual content intake | Python editorial regression tests |
 
 ## Education and discovery
 

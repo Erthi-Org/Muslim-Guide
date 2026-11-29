@@ -141,4 +141,5 @@
  <string name="unit_complete">Unidad completada (%1$d de %2$d)</string>
  <string name="unit_assessment">Evaluación</string>
  <string name="quran_language">Texto en árabe</string>
+ <string name="copy_verse">Copiar versículo</string>
 </resources>

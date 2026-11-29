@@ -141,4 +141,5 @@
  <string name="unit_complete">Unit selesai (%1$d dari %2$d)</string>
  <string name="unit_assessment">Penilaian</string>
  <string name="quran_language">Teks bahasa Arab</string>
+ <string name="copy_verse">Salin ayat</string>
 </resources>
