@@ -4,15 +4,25 @@ import java.text.Normalizer
 
 private val marks = Regex("[\\p{M}ـ]+")
 
-internal fun indexSearchText(text: String): String =
-    Normalizer.normalize(text.trim(), Normalizer.Form.NFD)
-        .replace(marks, "")
-        .replace('ٱ', 'ا')
-        .map { character ->
-            val digit = character.digitToIntOrNull()
-            digit?.digitToChar() ?: character
+internal fun indexSearchText(text: String): String {
+    val trimmed = text.trim()
+    if (trimmed.all { it <= '\u007f' }) return trimmed
+    val unmarked = Normalizer.normalize(trimmed, Normalizer.Form.NFD).replace(marks, "")
+    val firstReplacement = unmarked.indexOfFirst { indexedSearchCharacter(it) != it }
+    if (firstReplacement < 0) return unmarked
+    return buildString(unmarked.length) {
+        append(unmarked, 0, firstReplacement)
+        for (index in firstReplacement until unmarked.length) {
+            append(indexedSearchCharacter(unmarked[index]))
         }
-        .joinToString("")
+    }
+}
+
+private fun indexedSearchCharacter(character: Char): Char = when {
+    character <= '\u007f' -> character
+    character == 'ٱ' -> 'ا'
+    else -> character.digitToIntOrNull()?.digitToChar() ?: character
+}
 
 // Keep both common searches for Ottoman text with superscript alifs.
 internal fun indexVerseText(text: String): String {
@@ -22,6 +32,26 @@ internal fun indexVerseText(text: String): String {
 
 internal fun matchesIndexedQuery(indexedText: String, indexedQuery: String): Boolean =
     indexedQuery.isNotEmpty() && indexedText.contains(indexedQuery, ignoreCase = true)
+
+internal class IndexedText(private val text: String) {
+    // BMP case folding follows String.regionMatches(ignoreCase = true). Keep the platform
+    // comparison for UTF-16 surrogate pairs, which can have platform-specific case mapping.
+    private val folded = text.takeUnless { value -> value.any(Char::isSurrogate) }?.let { value ->
+        val first = value.indexOfFirst { it.uppercaseChar().lowercaseChar() != it }
+        if (first < 0) value else buildString(value.length) {
+            append(value, 0, first)
+            for (index in first until value.length) append(value[index].uppercaseChar().lowercaseChar())
+        }
+    }
+
+    fun matches(query: IndexedText): Boolean {
+        if (query.text.isEmpty()) return false
+        val needle = query.folded
+        val haystack = folded
+        return if (needle != null && haystack != null) needle in haystack
+        else matchesIndexedQuery(text, query.text)
+    }
+}
 
 internal enum class SearchFilter(val label: Int) {
     All(R.string.search_all), Modules(R.string.search_modules), Activities(R.string.search_activities),
@@ -41,31 +71,46 @@ internal class GuideSearchIndex(
     activities: Map<String, List<LearningActivity>>,
     content: GuideContentRepository
 ) {
-    private val moduleIndex = titles.mapValues { indexSearchText(it.value) }
+    private val modules = titles.keys.toList()
+    private val moduleIndex = titles.map { (module, title) -> module to IndexedText(indexSearchText(title)) }
+
+    private data class IndexedActivity(val hit: ActivityMatch, val title: IndexedText, val body: IndexedText)
     private val activityIndex = titles.keys.flatMap { module ->
         activities.getValue(module.id).mapIndexed { index, activity ->
-            ActivityMatch(module, index, activity) to listOf(indexSearchText(activity.title), indexSearchText(activity.body))
+            IndexedActivity(
+                ActivityMatch(module, index, activity),
+                IndexedText(indexSearchText(activity.title)),
+                IndexedText(indexSearchText(activity.body))
+            )
         }
     }
     val verses = titles.keys.flatMap { module ->
         content.versesInModule(module.id).map { VerseMatch(module, it) }
     }
-    private val verseIndex = verses.map { it to indexVerseText(it.verse.text) }
+    private data class IndexedVerse(val hit: VerseMatch, val reference: IndexedText, val text: IndexedText)
+
+    private val verseIndex = verses.map {
+        IndexedVerse(it, IndexedText(it.verse.reference), IndexedText(indexVerseText(it.verse.text)))
+    }
 
     fun find(query: String, filter: SearchFilter): GuideSearchResults {
-        if (query.isBlank()) return GuideSearchResults(moduleIndex.keys.toList())
+        if (query.isBlank()) return GuideSearchResults(modules)
         val normalized = indexSearchText(query)
+        if (normalized.isEmpty()) return GuideSearchResults(emptyList())
+        val needle = IndexedText(normalized)
         val matchedModules = if (filter == SearchFilter.All || filter == SearchFilter.Modules) {
-            moduleIndex.filterValues { matchesIndexedQuery(it, normalized) }.keys.toList()
+            moduleIndex.mapNotNull { (module, title) ->
+                module.takeIf { title.matches(needle) }
+            }
         } else emptyList()
         val matchedActivities = if (filter == SearchFilter.All || filter == SearchFilter.Activities) {
-            activityIndex.mapNotNull { (hit, indexed) ->
-                if (indexed.any { matchesIndexedQuery(it, normalized) }) hit else null
+            activityIndex.mapNotNull { (hit, title, body) ->
+                hit.takeIf { title.matches(needle) || body.matches(needle) }
             }
         } else emptyList()
         val matchedVerses = if (filter == SearchFilter.All || filter == SearchFilter.Verses) {
-            verseIndex.mapNotNull { (hit, indexed) ->
-                if (matchesIndexedQuery(hit.verse.reference, normalized) || matchesIndexedQuery(indexed, normalized)) hit else null
+            verseIndex.mapNotNull { (hit, reference, text) ->
+                hit.takeIf { reference.matches(needle) || text.matches(needle) }
             }
         } else emptyList()
         return GuideSearchResults(matchedModules, matchedActivities, matchedVerses)

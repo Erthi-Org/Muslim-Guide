@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -20,7 +24,11 @@ class AssessmentCardTest {
         rule.setContent {
             MaterialTheme {
                 Box(Modifier.verticalScroll(rememberScrollState())) {
-                    AssessmentCard(question, englishFallback = false, passed = false, onPass = { passes++ })
+                    var attempt by remember(question.id) { mutableStateOf(question.emptyAttempt()) }
+                    AssessmentCard(question, englishFallback = false, passed = false, attempt = attempt) { updated ->
+                        attempt = updated
+                        if (updated.submitted && question.isCorrect(updated.answers)) passes++
+                    }
                 }
             }
         }

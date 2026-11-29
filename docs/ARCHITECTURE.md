@@ -10,7 +10,11 @@
 
 `LearningProgressStore` reads the existing foundation keys and atomically replaces the full learning snapshot. A successful migration removes the legacy learning preferences. `LearningDataScreen` uses Android's document picker for explicit backup/export. Schema 1 validates types, IDs, position ownership, duplicate entries and goal consistency before confirmation. Invalid imports leave the snapshot untouched. Appearance and AppCompat locale settings remain in their own stores.
 
-The assessment engine validates option IDs and response cardinality, compares exact choices/associations/order, and separates attempts from passing. A lesson assessment may require preceding steps. The assessment renderer, feedback and retry work offline; the loader requires scholarly and language approval. Schema 1 learning backups also carry passed assessment IDs when present and still read older schema 1 backups.
+The assessment engine validates option IDs and response cardinality, compares exact choices/associations/order, and separates attempts from passing. A lesson assessment may require preceding steps. The assessment renderer, feedback and retry work offline; the loader requires scholarly and language approval. Schema 1 learning backups carry passed IDs and optional structured attempts. Older schema 1 backups open normally. An attempt stores stable option IDs and its submission state. Retry drops the attempt while preserving previous completion. The renderer validates a restored selection against the current question.
+
+Optional family-profile storage uses app-private no-backup storage and generated identifiers. It keeps independent snapshots per age or level category and deletes the relevant snapshot when a profile is deleted. There is no user-facing profile selector. The local audio engine uses file descriptors, playback focus and the foreground lifecycle. Its synthetic tests generate a WAV fixture at runtime. Media rights, controls and human acceptance are release gates.
 
 
 Unit review uses the content repository’s ordered steps and the ViewModel's existing completion state. Its review cursor belongs to Compose navigation state. Moving through a review leaves the persisted resume cursor available when the learner returns to the unit. The backup file format stays the same.
+
+The [Android Work Profile compatibility cases](WORK_PROFILE.md) cover separate Android users, document policy, upgrade and removal.

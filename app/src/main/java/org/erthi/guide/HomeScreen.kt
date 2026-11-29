@@ -193,12 +193,16 @@ fun HomeScreen(
                                 if (path.any { it.id in step.prerequisites && !model.isCompleted(it) }) {
                                     Text(stringResource(R.string.assessment_prerequisites))
                                 } else {
+                                    val question = remember(model.content, step.id, language) {
+                                        model.content.assessment(step.id, language)
+                                    }
                                     AssessmentCard(
-                                        question = model.content.assessment(step.id, language),
+                                        question = question,
                                         englishFallback = language != "en" &&
                                             model.content.assessmentLanguage(step.id, language) == "en",
                                         passed = model.isCompleted(step),
-                                        onPass = { model.markAssessmentPassed(step) }
+                                        attempt = model.progress.assessmentAttempts[step.id] ?: question.emptyAttempt(),
+                                        onAttemptChanged = { model.saveAssessmentAttempt(question, it) }
                                     )
                                 }
                             }

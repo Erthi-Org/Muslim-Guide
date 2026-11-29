@@ -17,7 +17,9 @@ class GuideNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     private fun scrollTo(label: String) {
-        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(label))
+        val content = hasText(label) and !hasSetTextAction()
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(content)
+        rule.onNode(content).performScrollTo()
     }
 
     private fun waitForText(text: String, timeoutMs: Long = 20000) {
@@ -115,7 +117,7 @@ class GuideNavigationTest {
         searchField.performImeAction()
         scrollTo(title)
         rule.onNodeWithText(title).assertIsDisplayed().performClick()
-        rule.onNodeWithText(query, substring = true).assertIsDisplayed()
+        rule.onNodeWithText(query, substring = true).performScrollTo().assertIsDisplayed()
         rule.onNodeWithText(otherTitle).assertDoesNotExist()
         val completed = rule.activity.getString(R.string.activity_finished)
         scrollTo(completed)
@@ -164,7 +166,7 @@ class GuideNavigationTest {
             textNode.assertIsDisplayed().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { read ->
                 assertTrue(read(layout))
             }
-            assertEquals(direction, layout.single().getParagraphDirection(0))
+            assertEquals(text, direction, layout.single().getParagraphDirection(0))
         }
 
         for ((reference, text) in verses) {

@@ -1,5 +1,26 @@
 # Development log
 
+
+
+
+## Build-tool advisories and search follow-up
+
+- The resolved build-plugin classpath was patched for the 48 initially matched OSV IDs. The Commons Compress update brought in an additional Commons Lang advisory, which was also addressed. The verified result had zero IDs across 144 build-plugin and 79 Debug-runtime Maven versions. Independent Maven Central downloads matched all 24 upgraded tool artifact hashes, and the CI workflow now checks the pinned hashes. See [dependency evidence](DEPENDENCIES.md).
+- The search index now folds simple BMP case once and uses exact substring lookup on the folded strings. UTF-16 surrogate input retains the platform's case-insensitive comparison. A same-process JVM comparison against `a4d9420` used repository corpus fixtures, 80 warm-up batches and 51 interleaved samples. Median/P95 for 500 validated lookups was Arabic 17.20/35.15 ms before and 0.48/2.06 ms after, and English 10.84/11.69 ms before and 0.34/0.39 ms after. Hosted Android reproduction and device memory acceptance require their own runs.
+- The picker test now identifies the missing status in assertion output, and the Android 15 audio test hosts its lifecycle exercise in a foreground activity. Bilingual [Work Profile cases](WORK_PROFILE.md) define the managed-device verification.
+
+## Durable assessment attempts and optional engines
+
+- Assessment selections and submission state persist with the versioned learning snapshot. Older schema 1 backups still load. The existing unit-review cursor remains separate from the learner's resume cursor. The packaged assessment registry is empty pending approved content.
+- Added private family-profile storage and an offline local audio engine, with synthetic test fixtures and no new dependencies or permissions. User-facing adoption depends on the documented scope and acceptance decisions.
+- On OpenJDK 21 with Kotlin 2.0.21, a same-process comparison used the checked-in Arabic and English titles, activities and verse index, 80 warm-up batches and 51 interleaved timed batches per variant. Median/P95 in ms for 500 validated lookups were Arabic 19.34/30.09 before and 19.21/34.69 after, and English 12.46/29.21 before and 12.86/21.21 after. Results matched for all Unicode scalar values embedded in a sample string and for the exercised index queries. This host comparison does not establish Android speedup or the cause of the earlier hosted-emulator difference.
+
+## Search and document picker follow-up
+
+- Compared the search index and benchmark source at `dff570b` and `a4d9420`. The source is identical across these revisions. The interval includes the Kotlin, Compose compiler and Gradle update. The baseline and reported slowdown came from separate hosted emulator runs, so the figures alone do not isolate a compiler or runtime effect.
+- Removed the character list and generic join on every normalized query, reused blank results and reduced per-query result allocations. The original Quran text is still displayed and copied directly from the registered asset. The benchmark now keeps 21 measured batches per locale after 500 warm-up lookups and reports median and nearest-rank P95 alongside the raw samples.
+- The first API 35 attempt timed out while waiting for a Compose status in the pack-picker test. The public job log does not identify which status was missing. The test now sets picker results on the UI thread, asserts that each click launched the contract and exercises cancellation. The remove test scrolls back to the status before waiting for it. This covers the latency between the result and the visible status and makes future failures easier to locate.
+
 ## 2026-11-29 integration baseline
 
 - Main `7e833f3235e876df3508df08e3801bbe3a8b4880` contains the merged privacy/provenance PR #1. Android foundation `703040fec4e7a49d85d32987f6d2bce5ca23f223` remains in PR #2. PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6` descends from the foundation and provides the initial path. Its [Android run](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520) passed build and API 26/35 emulator jobs.

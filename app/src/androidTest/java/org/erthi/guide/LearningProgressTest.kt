@@ -127,15 +127,35 @@ class LearningProgressTest {
         assertEquals(LearningProgress(), readLearningBackup(atLimit.inputStream(), paths))
     }
 
-    @Test fun syntheticAssessmentPassSurvivesStorageAndBackup() {
+    @Test fun syntheticAssessmentSelectionAndSubmissionSurviveStorageAndBackup() {
         val assessment = LessonStep.Assessment("prayer:fixture-quiz", emptySet())
         val testPaths = paths + ("prayer" to (paths.getValue("prayer") + assessment))
         val snapshot = AtomicFile(File(app.cacheDir, "progress-quiz-test.json")).apply { delete() }
         val store = LearningProgressStore(app, snapshot, "progress-quiz-test")
-        val progress = LearningProgress(passedAssessments = setOf(assessment.id))
-        assertTrue(store.save(progress, testPaths))
-        assertEquals(progress, store.load(testPaths))
-        assertEquals(progress, readLearningBackup(progress.toBackup().byteInputStream(), testPaths))
-        snapshot.delete()
+        val position = mapOf("prayer" to assessment.id)
+        val partial = LearningProgress(positions = position,
+            assessmentAttempts = mapOf(assessment.id to AssessmentAttempt(listOf("red", ""))))
+        val submitted = partial.copy(
+            passedAssessments = setOf(assessment.id),
+            assessmentAttempts = mapOf(assessment.id to AssessmentAttempt(listOf("red", "blue"), submitted = true))
+        )
+        try {
+            for (progress in listOf(partial, submitted)) {
+                assertTrue(store.save(progress, testPaths))
+                val reopened = LearningProgressStore(app, snapshot, "progress-quiz-test")
+                assertEquals(progress, reopened.load(testPaths))
+                assertEquals(progress, readLearningBackup(progress.toBackup().byteInputStream(), testPaths))
+            }
+            for (invalid in listOf(
+                AssessmentAttempt(listOf("red", "red")),
+                AssessmentAttempt(listOf("red", ""), submitted = true),
+                AssessmentAttempt(List(MAX_ASSESSMENT_OPTIONS + 1) { "choice-$it" })
+            )) {
+                assertFalse(store.save(partial.copy(assessmentAttempts = mapOf(assessment.id to invalid)), testPaths))
+            }
+            assertEquals(submitted, store.load(testPaths))
+        } finally {
+            snapshot.delete()
+        }
     }
 }

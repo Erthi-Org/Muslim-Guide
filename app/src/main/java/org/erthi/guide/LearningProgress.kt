@@ -19,7 +19,8 @@ internal data class LearningProgress(
     val completedReadings: Set<String> = emptySet(),
     val passedAssessments: Set<String> = emptySet(),
     val bookmarks: Set<String> = emptySet(),
-    val positions: Map<String, String> = emptyMap()
+    val positions: Map<String, String> = emptyMap(),
+    val assessmentAttempts: Map<String, AssessmentAttempt> = emptyMap()
 ) {
     fun toBackup(): String = JSONObject()
         .put("schema", 1)
@@ -31,6 +32,17 @@ internal data class LearningProgress(
         .put("passedAssessments", JSONArray(passedAssessments.sorted()))
         .put("bookmarks", JSONArray(bookmarks.sorted()))
         .put("positions", JSONObject(positions.toSortedMap()))
+        .apply {
+            if (assessmentAttempts.isNotEmpty()) {
+                val attempts = JSONObject()
+                for ((id, attempt) in assessmentAttempts.toSortedMap()) {
+                    attempts.put(id, JSONObject()
+                        .put("answers", JSONArray(attempt.answers))
+                        .put("submitted", attempt.submitted))
+                }
+                put("assessmentAttempts", attempts)
+            }
+        }
         .toString(2)
 
     companion object {
@@ -39,6 +51,7 @@ internal data class LearningProgress(
             val positions = mutableMapOf<String, String>()
             var hasSchema = false
             var hasPositions = false
+            var attempts: Map<String, AssessmentAttempt>? = null
             val steps = paths.values.flatten()
             val activities = steps.filterIsInstance<LessonStep.Activity>().map { it.id }.toSet()
             val readings = steps.filterIsInstance<LessonStep.Reading>()
@@ -72,6 +85,10 @@ internal data class LearningProgress(
                             }
                             input.endObject()
                         }
+                        "assessmentAttempts" -> {
+                            require(attempts == null)
+                            attempts = input.readAssessmentAttempts(allowed.getValue("passedAssessments"))
+                        }
                         else -> {
                             val ids = allowed.getValue(key)
                             require(key !in fields)
@@ -101,10 +118,52 @@ internal data class LearningProgress(
                 completedReadings = fields.getValue("completedReadings"),
                 passedAssessments = fields["passedAssessments"].orEmpty(),
                 bookmarks = fields.getValue("bookmarks"),
-                positions = positions
+                positions = positions,
+                assessmentAttempts = attempts.orEmpty()
             )
         }
     }
+}
+
+private fun JsonReader.readAssessmentAttempts(allowedIds: Set<String>): Map<String, AssessmentAttempt> = buildMap {
+    beginObject()
+    while (hasNext()) {
+        val id = nextName()
+        require(id in allowedIds && id !in this)
+        var answers: List<String>? = null
+        var submitted: Boolean? = null
+        beginObject()
+        while (hasNext()) {
+            when (nextName()) {
+                "answers" -> {
+                    require(answers == null)
+                    beginArray()
+                    answers = buildList {
+                        while (hasNext()) {
+                            require(size < MAX_ASSESSMENT_OPTIONS && peek() == JsonToken.STRING)
+                            val choice = nextString()
+                            require(choice.length <= MAX_ANSWER_ID_LENGTH)
+                            require(choice.isEmpty() || (choice.isNotBlank() && choice !in this))
+                            add(choice)
+                        }
+                    }
+                    endArray()
+                }
+                "submitted" -> {
+                    require(submitted == null && peek() == JsonToken.BOOLEAN)
+                    submitted = nextBoolean()
+                }
+                else -> throw IllegalArgumentException("Unknown assessment attempt field")
+            }
+        }
+        endObject()
+        val choices = requireNotNull(answers)
+        val isSubmitted = requireNotNull(submitted)
+        require(choices.any(String::isNotEmpty))
+        require(!isSubmitted || choices.all(String::isNotEmpty))
+        put(id, AssessmentAttempt(choices, isSubmitted))
+    }
+    endObject()
 }
 
 internal const val MAX_BACKUP_BYTES = 32 * 1024

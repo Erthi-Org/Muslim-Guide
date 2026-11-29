@@ -34,13 +34,14 @@ def write_archive(destination, evidence, tracks_dir=None):
                      "docs/CONTENT_REVIEW.md", "docs/CONTENT_PACKS.md", "docs/FEATURE_PARITY.md",
                      "docs/HUMAN_ACCEPTANCE.md", "docs/RELEASE_CHECKLIST.md",
                      "docs/DEPENDENCIES.md", "docs/DEBUG_RUNTIME_PINS.tsv",
+                     "docs/BUILD_TOOLING_PINS.tsv", "docs/BUILD_TOOLING_ADVISORIES.tsv",
                      "docs/DEVELOPMENT_LOG.md", "docs/USER_GUIDE.md",
                      "docs/review/README.md", "docs/review/curriculum.json",
                      "docs/review/item-decision.md", "docs/review/item.schema.json",
                      "docs/review/linguistic-track.md", "docs/review/rights-track.md",
                      "docs/review/acceptance-track.md", "docs/review/scope-proposals.md",
                      "docs/RELEASE_GATES.md",
-                     "docs/ACCESSIBILITY.md", "PRIVACY.md",
+                     "docs/ACCESSIBILITY.md", "docs/WORK_PROFILE.md", "PRIVACY.md",
                      "app/src/main/res/drawable-nodpi/guide_reference.jpg",
                      "app/src/main/res/drawable/ic_erthi.xml")
     }

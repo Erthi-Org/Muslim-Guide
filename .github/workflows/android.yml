@@ -30,8 +30,10 @@ jobs:
           python3 -m unittest discover -s tools
       - name: Tests, lint, dependency inventory and Debug APK
         run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:dependencyInventory :buildToolingInventory --no-daemon --stacktrace
-      - name: Verify resolved Debug runtime artifact pins
-        run: python3 tools/verify_runtime_inventory.py app/build/debug-runtime.cdx.json
+      - name: Verify resolved dependency artifact pins
+        run: |
+          python3 tools/verify_runtime_inventory.py app/build/debug-runtime.cdx.json
+          python3 tools/verify_build_tooling_inventory.py app/build/build-tooling-inventory.tsv
       - name: Check APK permissions, signature and checksum
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk

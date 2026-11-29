@@ -7,6 +7,7 @@ import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.util.Locale
+import kotlin.math.ceil
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -48,15 +49,19 @@ class SearchPerformanceTest {
             assertEquals("child", expected[3].activities.single().module.id)
             assertEquals(GuideSearchResults(emptyList()), expected[4])
             repeat(100) { queries.forEach { (term, filter) -> index.find(term, filter) } }
-            repeat(5) { trial ->
+            val timings = List(21) { trial ->
                 val started = SystemClock.elapsedRealtimeNanos()
                 repeat(100) {
                     queries.forEachIndexed { query, (term, filter) ->
                         check(index.find(term, filter) == expected[query])
                     }
                 }
-                sample("lookup_500_with_result_checks", trial + 1, SystemClock.elapsedRealtimeNanos() - started, "ns")
-            }
+                val elapsed = SystemClock.elapsedRealtimeNanos() - started
+                sample("lookup_500_with_result_checks", trial + 1, elapsed, "ns")
+                elapsed
+            }.sorted()
+            sample("lookup_500_median", 1, timings[timings.size / 2], "ns")
+            sample("lookup_500_p95", 1, timings[ceil(timings.size * 0.95).toInt() - 1], "ns")
             val memory = Debug.MemoryInfo()
             Debug.getMemoryInfo(memory)
             sample("instrumented_process_pss", 1, memory.totalPss.toLong(), "KiB")

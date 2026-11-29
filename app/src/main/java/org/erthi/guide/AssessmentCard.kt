@@ -14,10 +14,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -35,13 +31,13 @@ internal fun AssessmentCard(
     question: AssessmentQuestion,
     englishFallback: Boolean,
     passed: Boolean,
-    onPass: () -> Unit
+    attempt: AssessmentAttempt,
+    onAttemptChanged: (AssessmentAttempt) -> Unit
 ) {
     val ordering = question.type == AssessmentType.Ordering
-    var answers by rememberSaveable(question.id) {
-        mutableStateOf<ArrayList<String>>(if (ordering) arrayListOf() else ArrayList(List(question.answerCount) { "" }))
-    }
-    var result by rememberSaveable(question.id) { mutableStateOf<Boolean?>(null) }
+    val activeAttempt = attempt.takeIf(question::accepts) ?: question.emptyAttempt()
+    val answers = activeAttempt.answers
+    val result = if (activeAttempt.submitted) question.isCorrect(answers) else null
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(question.prompt, style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { heading() })
@@ -57,7 +53,7 @@ internal fun AssessmentCard(
             }
             for (option in question.options) {
                 if (option.id !in answers) {
-                    OutlinedButton(onClick = { answers = ArrayList(answers + option.id) },
+                    OutlinedButton(onClick = { onAttemptChanged(AssessmentAttempt(answers + option.id)) },
                         enabled = result == null, modifier = Modifier.fillMaxWidth()) {
                         Text(option.text)
                     }
@@ -76,7 +72,10 @@ internal fun AssessmentCard(
                         val available = result == null && (selected || option.id !in answers)
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             .selectable(selected = selected, enabled = available, role = Role.RadioButton,
-                                onClick = { answers = ArrayList(answers).apply { set(index, option.id) } })
+                                onClick = {
+                                    val updated = answers.toMutableList().apply { set(index, option.id) }
+                                    onAttemptChanged(AssessmentAttempt(updated))
+                                })
                             .semantics {
                                 if (matchingPrompt != null) contentDescription = "$matchingPrompt, ${option.text}"
                             },
@@ -90,10 +89,7 @@ internal fun AssessmentCard(
         }
         Button(modifier = Modifier.testTag("assessment-submit"),
             enabled = result == null && question.canGrade(answers),
-            onClick = {
-                result = question.isCorrect(answers)
-                if (result == true) onPass()
-            }) {
+            onClick = { onAttemptChanged(activeAttempt.copy(submitted = true)) }) {
             Text(stringResource(R.string.assessment_check))
         }
         val feedback = when (result) {
@@ -104,10 +100,8 @@ internal fun AssessmentCard(
         if (feedback != null) Text(feedback,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         if (result != null || answers.any { it.isNotEmpty() }) {
-            TextButton(modifier = Modifier.testTag("assessment-retry"), onClick = {
-                answers = if (ordering) arrayListOf() else ArrayList(List(question.answerCount) { "" })
-                result = null
-            }) { Text(stringResource(R.string.retry)) }
+            TextButton(modifier = Modifier.testTag("assessment-retry"),
+                onClick = { onAttemptChanged(question.emptyAttempt()) }) { Text(stringResource(R.string.retry)) }
         }
         Text(question.source, style = MaterialTheme.typography.labelMedium)
     }

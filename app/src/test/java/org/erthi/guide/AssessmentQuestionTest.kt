@@ -54,4 +54,19 @@ class AssessmentQuestionTest {
         }
     }
 
+    @Test fun storedAttemptsAcceptPartialAnswersAndRejectUnknownOrMalformedSelections() {
+        val matching = AssessmentQuestion("match", AssessmentType.Matching, "Match the colors.",
+            colors, listOf("Red tile", "Blue tile"), listOf("red", "blue"), "Synthetic fixture")
+        val ordering = AssessmentQuestion("order", AssessmentType.Ordering, "Order the colors.",
+            colors, emptyList(), listOf("red", "blue"), "Synthetic fixture")
+        assertTrue(matching.accepts(matching.emptyAttempt()))
+        assertTrue(matching.accepts(AssessmentAttempt(listOf("", "blue"))))
+        assertTrue(ordering.accepts(AssessmentAttempt(listOf("red"))))
+        assertFalse(ordering.accepts(AssessmentAttempt(listOf(""))))
+        assertFalse(matching.accepts(AssessmentAttempt(listOf("red", "red"))))
+        assertFalse(matching.accepts(AssessmentAttempt(listOf("unknown", ""))))
+        assertFalse(matching.accepts(AssessmentAttempt(listOf("red", ""), submitted = true)))
+        assertTrue(matching.accepts(AssessmentAttempt(listOf("blue", "red"), submitted = true)))
+    }
+
 }

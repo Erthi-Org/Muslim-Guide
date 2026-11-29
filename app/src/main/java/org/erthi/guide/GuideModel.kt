@@ -55,8 +55,19 @@ class GuideModel internal constructor(app: Application, private val store: Learn
         replaceProgress(progress.copy(bookmarks = progress.bookmarks.toggled(reference)))
     }
 
-    internal fun markAssessmentPassed(step: LessonStep.Assessment) {
-        replaceProgress(progress.copy(passedAssessments = progress.passedAssessments + step.id))
+    internal fun saveAssessmentAttempt(question: AssessmentQuestion, attempt: AssessmentAttempt) {
+        require(question.accepts(attempt))
+        val attempts = if (attempt.answers.any(String::isNotEmpty)) {
+            progress.assessmentAttempts + (question.id to attempt)
+        } else {
+            progress.assessmentAttempts - question.id
+        }
+        val passed = if (attempt.submitted && question.isCorrect(attempt.answers)) {
+            progress.passedAssessments + question.id
+        } else {
+            progress.passedAssessments
+        }
+        replaceProgress(progress.copy(assessmentAttempts = attempts, passedAssessments = passed))
     }
 
     internal fun isCompleted(step: LessonStep): Boolean = when (step) {

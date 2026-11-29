@@ -31,3 +31,12 @@ Remaining build-tool matches require applicability review and a supported AGP/to
 
 
 A follow-up public OSV query after the Kotlin update returned 48 IDs across 12 of 142 build-plugin coordinates. The Kotlin advisory no longer appeared. All 79 current runtime coordinates returned no advisory IDs. A local AGP 8.13.2 inventory probe had the same 48 build-plugin matches and kept the runtime digest set intact. That probe resolved dependencies only. AGP 8.10.1 remains pinned while the outstanding toolchain advisories are triaged.
+
+
+### Build-plugin classpath remediation
+
+The [advisory register](BUILD_TOOLING_ADVISORIES.tsv) maps each match to its affected and fixed Maven version. The affected rows were present in the build-plugin classpath and absent from the verified Android runtime. Build-time parsers, TLS, package processing, and CI dependency resolution still warrant patched dependencies. The register records updates without suppressions. The Commons Compress update added Commons Lang 3.14.0, so the classpath also constrains Commons Lang to 3.18.0 for GHSA-j288-q9x7-2f5v.
+
+AGP 8.10.1, Gradle 8.14.4, Kotlin/Compose 2.4.21 and Java 17 are retained. Root build classpath constraints align Netty 4.1.137.Final and update Guava, Commons Compress, Commons Lang, jose4j, Bouncy Castle and JDOM. The distinct versions in the original advisory result were queried again after full resolution, along with the remaining classpath and runtime coordinates. A public OSV query on 2026-11-29 returned zero IDs for the 144 resolved build-plugin versions and the 79 Debug runtime versions.
+
+The [build-tool pins](BUILD_TOOLING_PINS.tsv) record publisher-declared license names, POM links and independent artifact SHA-256 for the 24 changed build-tool artifacts fetched from Maven Central. The workflow checks these pins and the complete Debug-runtime pin set after resolution. Strict pre-execution Gradle verification for the full build/test graph and final legal notice approval remain open.

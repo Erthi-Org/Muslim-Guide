@@ -28,12 +28,16 @@ class DocumentFlowTest {
         override val activityResultRegistry get() = this
         var selected: File? = null
         var action: String? = null
+            private set
+        var launches = 0
+            private set
 
         override fun <I, O> onLaunch(
             requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?
         ) {
             val intent = contract.createIntent(context, input)
             action = intent.action
+            launches++
             val file = selected
             dispatchResult(requestCode, if (file != null) Activity.RESULT_OK else Activity.RESULT_CANCELED,
                 file?.let { Intent().setData(Uri.fromFile(it)) })
@@ -48,8 +52,27 @@ class DocumentFlowTest {
         rule.onNode(button).performClick()
     }
 
-    private fun await(id: Int) = rule.waitUntil(10000) {
-        rule.onAllNodesWithText(text(id)).fetchSemanticsNodes().isNotEmpty()
+    private fun await(id: Int) {
+        val message = text(id)
+        try {
+            rule.waitUntil(10000) {
+                rule.onAllNodesWithText(message).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (error: ComposeTimeoutException) {
+            throw AssertionError("Missing document status: $message", error)
+        }
+    }
+
+    private fun pickPack(documents: DocumentRegistry, file: File?) {
+        val expectedLaunches = rule.runOnIdle {
+            documents.selected = file
+            documents.launches + 1
+        }
+        click(R.string.pack_import)
+        rule.runOnIdle {
+            assertEquals(Intent.ACTION_OPEN_DOCUMENT, documents.action)
+            assertEquals(expectedLaunches, documents.launches)
+        }
     }
 
     @Test fun backupPickerCorruptionRestoreCancellationAndDeleteKeepDataPrivate() {
@@ -123,24 +146,29 @@ class DocumentFlowTest {
                     }
                 }
             }
-            documents.selected = File(directory, "first.zip").apply { writeBytes(first) }
+            val firstFile = File(directory, "first.zip").apply { writeBytes(first) }
+            val secondFile = File(directory, "second.zip").apply { writeBytes(second) }
             await(R.string.pack_empty)
-            click(R.string.pack_import)
+            pickPack(documents, firstFile)
             await(R.string.pack_installed)
-            assertEquals(Intent.ACTION_OPEN_DOCUMENT, documents.action)
             assertEquals(1, store.installed().single().version)
 
-            click(R.string.pack_import)
+            pickPack(documents, null)
+            rule.onNodeWithText(text(R.string.pack_error)).assertDoesNotExist()
+            assertEquals(1, store.installed().single().version)
+
+            pickPack(documents, firstFile)
             await(R.string.pack_error)
             assertEquals(1, store.installed().single().version)
-            documents.selected = File(directory, "second.zip").apply { writeBytes(second) }
-            click(R.string.pack_import)
+
+            pickPack(documents, secondFile)
             await(R.string.pack_installed)
             assertEquals(2, store.installed().single().version)
             captureGuideScreen("content-pack-synthetic")
 
             click(R.string.pack_remove)
             rule.onNode(hasText(text(R.string.pack_remove)) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+            rule.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
             await(R.string.pack_removed)
             assertEquals(emptyList<ContentPack>(), store.installed())
         } finally {
