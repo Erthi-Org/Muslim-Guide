@@ -6,6 +6,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -158,6 +160,8 @@ private fun ReferenceArt(bitmap: ImageBitmap, art: Art, modifier: Modifier) {
 fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
     var section by rememberSaveable { mutableStateOf("home") }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedVerse by rememberSaveable { mutableStateOf<String?>(null) }
+    var searchFilter by rememberSaveable { mutableStateOf(SearchFilter.All) }
     var selectedActivity by rememberSaveable { mutableStateOf<Int?>(null) }
     var lessonOpen by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -173,25 +177,51 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
     val activityCounts = activities.mapValues { (_, lessons) ->
         lessons.count { it.id in model.completedActivities }
     }
-    val visible = modules.filter { matchesModuleQuery(stringResource(it.title), query) }
-    val activityMatches = remember(query, activities) {
-        if (query.isBlank()) emptyList() else modules.flatMap { module ->
-            activities.getValue(module.id).mapIndexedNotNull { index, activity ->
-                if (matchesModuleQuery(activity.title, query) || matchesModuleQuery(activity.body, query)) {
-                    ActivityMatch(module, index, activity)
-                } else null
+    val visible = modules.filter {
+        (searchFilter in listOf(SearchFilter.All, SearchFilter.Modules) || query.isBlank()) &&
+            matchesModuleQuery(stringResource(it.title), query)
+    }
+    val indexedQuery = remember(query) { indexSearchText(query) }
+    val activityMatches = remember(indexedQuery, activities, searchFilter) {
+        if (indexedQuery.isEmpty() || searchFilter !in listOf(SearchFilter.All, SearchFilter.Activities)) {
+            emptyList()
+        } else {
+            modules.flatMap { module ->
+                activities.getValue(module.id).mapIndexedNotNull { index, activity ->
+                    val matches = listOf(activity.title, activity.body).any {
+                        matchesIndexedQuery(indexSearchText(it), indexedQuery)
+                    }
+                    if (matches) ActivityMatch(module, index, activity) else null
+                }
             }
+        }
+    }
+    val verseIndex = remember(model.content) {
+        modules.flatMap { module ->
+            val readings = model.content.paths.getValue(module.id).filterIsInstance<LessonStep.Reading>()
+            model.content.verses(readings.flatMap { it.references }).map { verse ->
+                VerseMatch(module, verse, indexSearchText(verse.text))
+            }
+        }
+    }
+    val verseMatches = remember(indexedQuery, searchFilter, verseIndex) {
+        if (searchFilter !in listOf(SearchFilter.All, SearchFilter.Verses)) emptyList()
+        else verseIndex.filter {
+            matchesIndexedQuery(it.verse.reference, indexedQuery) ||
+                matchesIndexedQuery(it.indexedText, indexedQuery)
         }
     }
     fun closeDetail() {
         selected = null
         selectedActivity = null
+        selectedVerse = null
         lessonOpen = false
     }
     androidx.activity.compose.BackHandler(selected != null || section != "home" || lessonOpen) {
         when {
             lessonOpen -> lessonOpen = false
             selected != null -> closeDetail()
+            section == "sources" -> section = "library"
             else -> section = "home"
         }
     }
@@ -221,6 +251,12 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                             val focused = selectedActivity?.let(lessons::getOrNull)
                             val verses = model.content.verses(path.filterIsInstance<LessonStep.Reading>()
                                 .flatMap { it.references })
+                            val verse = verses.firstOrNull { it.reference == selectedVerse }
+                            if (verse != null) {
+                                PageTitle(stringResource(detail.title))
+                                QuranReading(detail.id, listOf(verse))
+                                return@Column
+                            }
                             if (focused != null) {
                                 LearningActivityCard(focused, model, language)
                                 TextButton(onClick = { selectedActivity = null }) {
@@ -298,6 +334,17 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                         moduleRows(visible.take(3), if (compact) 2 else 3, bitmap, true, extraArt) { selected = it.id }
                         moduleRows(visible.drop(3), if (compact) 2 else 4, bitmap, false, extraArt) { selected = it.id }
                     } else {
+                        item(key = "search-filters") {
+                            Row(Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                SearchFilter.entries.forEach { filter ->
+                                    FilterChip(selected = searchFilter == filter,
+                                        onClick = { searchFilter = filter },
+                                        label = { Text(stringResource(filter.label)) },
+                                        modifier = Modifier.heightIn(min = 48.dp))
+                                }
+                            }
+                        }
                         moduleRows(visible, if (compact) 2 else 3, bitmap, false) { selected = it.id }
                         items(activityMatches, key = { "activity-${it.module.id}-${it.index}" }) { result ->
                             Surface(
@@ -316,8 +363,39 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                             }
                         }
                     }
-                    if (visible.isEmpty() && activityMatches.isEmpty()) item {
+                    if (query.isNotBlank()) {
+                        items(verseMatches, key = { "verse-${it.verse.reference}" }) { result ->
+                            Surface(onClick = {
+                                selected = result.module.id
+                                selectedVerse = result.verse.reference
+                            }, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceVariant,
+                                shape = RoundedCornerShape(16.dp)) {
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(result.verse.reference, style = MaterialTheme.typography.labelLarge
+                                        .copy(textDirection = TextDirection.Ltr))
+                                    Text(result.verse.text, maxLines = 2,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                        style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl))
+                                    Text(stringResource(result.module.title), style = MaterialTheme.typography.bodyMedium)
+                                }
+                            }
+                        }
+                    }
+                    if (visible.isEmpty() && activityMatches.isEmpty() && verseMatches.isEmpty()) item {
                         Text(stringResource(R.string.no_search_results), color = MaterialTheme.colorScheme.onSurface)
+                    }
+                } else if (section == "sources") {
+                    item(key = "sources") {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            TextButton(onClick = { section = "library" }) { Text(stringResource(R.string.back)) }
+                            PageTitle(stringResource(R.string.sources))
+                            Text(stringResource(R.string.source_credit), modifier = Modifier.semantics { heading() })
+                            Text("CC BY 3.0 · Tanzil Project")
+                            Text(stringResource(R.string.quran_scholarly_pending))
+                            Text(stringResource(R.string.activity_source), modifier = Modifier.semantics { heading() })
+                            Text("Apache-2.0 · Erthi")
+                            Text(stringResource(R.string.pending))
+                        }
                     }
                 } else {
                     val title = when (section) {
@@ -347,6 +425,11 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                         }
                     }
                     if (section == "library") {
+                        item(key = "source-link") {
+                            OutlinedButton(onClick = { section = "sources" }, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.sources))
+                            }
+                        }
                         moduleRows(list, if (compact) 2 else 4, bitmap, false) { selected = it.id }
                     } else {
                         items(list, key = { it.id }) { module ->
@@ -499,6 +582,13 @@ private fun GuideNavigation(section: String, onSettings: () -> Unit, navigate: (
 }
 
 // Keep the bundled activity order stable because its positions are stored locally.
+private enum class SearchFilter(val label: Int) {
+    All(R.string.search_all), Modules(R.string.search_modules), Activities(R.string.search_activities),
+    Verses(R.string.search_verses)
+}
+
+private data class VerseMatch(val module: LearningModule, val verse: QuranVerse, val indexedText: String)
+
 private data class ActivityMatch(val module: LearningModule, val index: Int, val activity: LearningActivity)
 
 @Composable
@@ -535,7 +625,7 @@ private fun QuranReading(moduleId: String, verses: List<QuranVerse>) {
             }
         }
     }
-    Text(stringResource(R.string.pending), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.quran_scholarly_pending), color = MaterialTheme.colorScheme.onSurfaceVariant)
     Text("Tanzil Project · https://tanzil.net", color = MaterialTheme.colorScheme.onSurfaceVariant,
         style = MaterialTheme.typography.labelMedium)
 }

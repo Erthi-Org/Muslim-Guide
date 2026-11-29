@@ -13,3 +13,8 @@
 - The existing 11 modules now use bundled lesson paths with stable activity and verse step identifiers. The supplications path exercises a different length by giving each existing verse its own step.
 - Previous/next navigation, lesson resume and explicit reading confirmations use private storage. Existing activity and goal identifiers stay readable. Added locale fallback labels and a separate count for completed steps.
 - Local source, schema, reference coverage and APK-checker tests passed. The connected lesson tests exercise reading confirmation and navigation, and process-restart coverage now includes reading and last step. Emulator results and capture are tracked in PR #8.
+
+## Offline discovery
+
+- Search now indexes the existing verse text and surah/ayah references, including Arabic-Indic digits, and provides module, activity and verse filters. A verse result opens the referenced excerpt with Tanzil attribution. The library provides a local sources and licenses page with explicit pending scholarly review.
+- A duplicate resource key detected during source review was removed. The locale verifier now catches duplicate keys across all eight resources.

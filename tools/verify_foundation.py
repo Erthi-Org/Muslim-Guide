@@ -6,7 +6,9 @@ r=Path(__file__).resolve().parents[1]
 base=ET.parse(r/'app/src/main/res/values/strings.xml').getroot()
 strings={x.attrib['name']:x.text or '' for x in base}
 for folder in ['values','values-en','values-fr','values-tr','values-ur','values-in','values-de','values-es']:
- t={x.attrib['name']:x.text or '' for x in ET.parse(r/'app/src/main/res'/folder/'strings.xml').getroot()}
+ entries = ET.parse(r/'app/src/main/res'/folder/'strings.xml').getroot()
+ t={x.attrib['name']:x.text or '' for x in entries}
+ assert len(t) == len(entries), f'Duplicate resource keys: {folder}'
  assert t.keys()==strings.keys(),f'Locale keys differ: {folder}'
  for k,v in t.items():
   assert v.strip(),(folder,k)

@@ -72,9 +72,9 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-034 | P9 | Validate child suitability and shared-device behavior with people | Blocked | PRIVACY; ACCESSIBILITY | Human child/family review pending | Human or owner |
 | MG-035 | P10 | Decide separately on new-Muslim pathway | Blocked | PROJECT_CHARTER | Scope and content intake pending | Human or owner |
 | MG-036 | P11 | Search module titles and activity titles/bodies offline | Verified | ModuleSearch; HomeScreen | ModuleSearchTest; GuideNavigationTest | Baseline / see below |
-| MG-037 | P11 | Search lesson content and references with normalization confined to index | Partial | ModuleSearch; HomeScreen | Normalization tests cover titles | Baseline / see below |
-| MG-038 | P11 | Provide search filters and categories | Missing | HomeScreen | Pending UI and query tests | — |
-| MG-039 | P11 | Navigate from search results and maintain an offline source library | Partial | HomeScreen | Activity and module navigation tests | Baseline / see below |
+| MG-037 | P11 | Search lesson content and references with normalization confined to index | Implemented | ModuleSearch; HomeScreen | Verse text and localized references indexed; regression tests added | Integration PR #8 |
+| MG-038 | P11 | Provide search filters and categories | Implemented | HomeScreen | Module, activity and verse categories; connected UI validation pending | Integration PR #8 |
+| MG-039 | P11 | Navigate from search results and maintain an offline source library | Implemented | HomeScreen | Direct verse result and offline source detail with review states; connected UI validation pending | Integration PR #8 |
 | MG-040 | P11 | Maintain offline module favorites | Verified | HomeScreen; GuideModel | Navigation and process restart suites | Baseline / see below |
 | MG-041 | P11 | Maintain separate bookmarks and last reading location | Missing | GuideModel | Pending persistence and UI tests | — |
 
@@ -88,8 +88,8 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-045 | P13 | Render licensed inline images and illustrate modules | Partial | HomeScreen; NOTICE | Dashboard art present; lesson media and rights review pending | Baseline / see below |
 | MG-046 | P13 | Confirm media rights and audio scope | Blocked | NOTICE; CONTENT_REVIEW | Rights and editorial review pending | Human or owner |
 | MG-047 | P13 | Support accessible playback, pause, speed, repeat and audio focus if adopted | Missing | Media services | Pending scope and device tests | — |
-| MG-048 | P14 | Persist favorites, goals and activity completion through restart | Partial | GuideModel; AppearanceModel | Lesson resume and reading persisted; quizzes and bookmarks pending | Integration PR #8 |
-| MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; AppearanceModel | Settings and activity persistence covered | Baseline / see below |
+| MG-048 | P14 | Persist favorites, goals and activity completion through restart | Verified | GuideModel; ProcessRestartTest | Existing favorites, goals and activity state survived baseline CI | Baseline / see below |
+| MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; AppearanceModel | Lesson resume and reading persisted; quizzes and bookmarks pending | Integration PR #8 |
 | MG-050 | P14 | Import/export local versioned learning progress and optional backup | Missing | Local persistence; PRIVACY | Pending round-trip tests | — |
 | MG-051 | P14 | Migrate and validate progress, survive write failure and confirm deletion | Missing | GuideModel | Pending migration, fault and deletion tests | — |
 | MG-052 | P14 | Test rotation, locale, process death and app upgrades | Partial | Android test suites | Rotation and restart covered; upgrade pending | Baseline / see below |

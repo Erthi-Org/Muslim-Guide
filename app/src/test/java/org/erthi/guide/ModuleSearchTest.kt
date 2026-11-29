@@ -10,6 +10,12 @@ class ModuleSearchTest {
         assertTrue(matchesModuleQuery("الصَّلَاة", "الصلاة"))
     }
 
+    @Test fun findsLocalizedVerseReferencesAndArabicText() {
+        assertTrue(matchesModuleQuery("14:40", "١٤:٤٠"))
+        assertTrue(matchesModuleQuery("ٱلسَّمَـٰوَٰتِ", "ٱلسموات"))
+        assertFalse(matchesModuleQuery("14:40", "ً"))
+    }
+
     @Test fun unrelatedQueryDoesNotMatch() {
         assertFalse(matchesModuleQuery("Éthique", "zakat"))
     }

@@ -108,6 +108,20 @@ class GuideNavigationTest {
         rule.onNodeWithText(total).assertIsDisplayed()
     }
 
+    @Test fun verseSearchCanFilterAndOpenAnExactReference() {
+        val search = rule.onNode(hasSetTextAction())
+        search.performTextInput("١٤:٤٠")
+        search.performImeAction()
+        val filter = rule.activity.getString(R.string.search_verses)
+        rule.onNodeWithText(filter).performClick().assertIsSelected()
+        scrollTo("14:40")
+        rule.onNodeWithText("14:40").performClick()
+        scrollTo("14:40")
+        rule.onNodeWithText("14:40").assertIsDisplayed()
+        rule.onNodeWithText("2:201").assertDoesNotExist()
+        rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
+    }
+
     @Test fun libraryOpensOfflineQuranSupplications() {
         rule.onNodeWithText(rule.activity.getString(R.string.library)).performClick()
         val title = rule.activity.getString(R.string.supplications)

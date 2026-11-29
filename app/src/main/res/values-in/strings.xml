@@ -79,9 +79,14 @@
  <string name="lesson_start">Mulai Pelajaran</string>
  <string name="lesson_step">Langkah %1$d dari %2$d</string>
  <string name="lesson_all_done">Semua langkah pelajaran selesai</string>
- <string name="previous">Sebelumnya</string>
  <string name="lesson_resume">Lanjutkan pelajaran</string>
  <string name="reading_finished">Tandai bacaan selesai</string>
  <string name="lesson_progress">Langkah pelajaran selesai: %1$d dari %2$d</string>
  <string name="english_content">Aktivitas ini berbahasa Inggris</string>
+ <string name="search_all">Semua</string>
+ <string name="search_modules">Modul</string>
+ <string name="search_activities">Aktivitas</string>
+ <string name="search_verses">Ayat</string>
+ <string name="quran_scholarly_pending">Menunggu tinjauan keagamaan</string>
+ <string name="activity_source">Aktivitas belajar Erthi</string>
 </resources>
