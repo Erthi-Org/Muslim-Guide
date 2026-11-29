@@ -2,10 +2,12 @@
 <resources>
  <plurals name="unit_activities">
   <item quantity="one">%1$d actividad</item>
+  <item quantity="many">%1$d actividades</item>
   <item quantity="other">%1$d actividades</item>
  </plurals>
  <plurals name="unit_verses">
   <item quantity="one">%1$d versículo</item>
+  <item quantity="many">%1$d versículos</item>
   <item quantity="other">%1$d versículos</item>
  </plurals>
 </resources>

@@ -51,7 +51,8 @@ class FoundationUiTest {
             rule.onNodeWithText(title).assertIsDisplayed()
             val resources = rule.activity.resources
             listOf(R.plurals.unit_activities, R.plurals.unit_verses).forEach { resource ->
-                val values = listOf(0, 1, 2, 3, 11, 100).map { resources.getQuantityString(resource, it, it) }
+                val counts = listOf(0, 1, 2, 3, 11, 100, 1_000_000)
+                val values = counts.map { resources.getQuantityString(resource, it, it) }
                 assertTrue(values.all { it.isNotBlank() && "%" !in it })
                 if (code == "ar") assertEquals(3, values.take(3).distinct().size)
                 if (code == "en") {

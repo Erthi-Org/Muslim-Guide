@@ -24,6 +24,8 @@ for folder in ['values','values-en','values-fr','values-tr','values-ur','values-
   assert len(categories) == len(plural) and 'other' in categories
   if folder == 'values':
    assert categories == {'zero', 'one', 'two', 'few', 'many', 'other'}
+  if folder in {'values-es', 'values-fr'}:
+   assert {'one', 'many', 'other'} <= categories, (folder, plural.attrib['name'])
   for item in plural:
    value = item.text or ''
    assert value.strip() and all(token == '%1$d' for token in re.findall(r'%[^\s]+', value))
