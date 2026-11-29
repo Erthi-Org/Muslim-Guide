@@ -118,4 +118,19 @@
  <string name="assessment_incorrect">راجع إجابتك وحاول مرة أخرى.</string>
  <string name="assessment_passed">أكملت هذا الاختبار.</string>
  <string name="assessment_prerequisites">أكمل الخطوات المطلوبة أولًا.</string>
+ <string name="guide_privacy">الخصوصية</string>
+ <string name="guide_help">المساعدة</string>
+ <string name="guide_about">حول التطبيق</string>
+ <string name="guide_learning">التعلّم</string>
+ <string name="guide_accessibility">الإتاحة</string>
+ <string name="guide_contact">التواصل مع إرثي</string>
+ <string name="guide_privacy_device">يحفظ التطبيق التقدّم والتفضيلات على هذا الجهاز. لا يتطلب حسابًا ولا يجمع بيانات تتبّع.</string>
+ <string name="guide_privacy_backup">من التقدّم ← بيانات التعلّم، يمكنك التصدير إلى ملف تختاره أو حذف تقدّمك من التطبيق.</string>
+ <string name="guide_help_lesson">افتح وحدة وابدأ الدرس. سجّل انتهاءك من القراءة والنشاط كلًّا على حدة، واستأنف الدرس من آخر خطوة عند العودة.</string>
+ <string name="guide_help_search">ابحث عن وحدة أو نشاط أو آية من الصفحة الرئيسية. يمكنك كتابة مرجع مثل ٢:٤٣.</string>
+ <string name="guide_help_accessibility">غيّر حجم الخط في إعدادات Android، واضبط التباين والمظهر من إعدادات التطبيق.</string>
+ <string name="lesson_objectives">أهداف الدرس</string>
+ <string name="lesson_objectives_read">اقرأ الآيات المشار إليها في هذه الوحدة.</string>
+ <string name="lesson_objectives_practice">أكمل الأنشطة التطبيقية في الدرس.</string>
+ <string name="guide_contact_address">admin@erthi.org</string>
 </resources>

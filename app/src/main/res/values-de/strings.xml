@@ -118,4 +118,19 @@
  <string name="assessment_incorrect">Überprüfe deine Antwort und versuche es erneut.</string>
  <string name="assessment_passed">Du hast dieses Quiz bestanden.</string>
  <string name="assessment_prerequisites">Schließe zuerst die erforderlichen Schritte ab.</string>
+ <string name="guide_privacy">Datenschutz</string>
+ <string name="guide_help">Hilfe</string>
+ <string name="guide_about">Über die App</string>
+ <string name="guide_learning">Lernen</string>
+ <string name="guide_accessibility">Barrierefreiheit</string>
+ <string name="guide_contact">Erthi kontaktieren</string>
+ <string name="guide_privacy_device">Fortschritt und Einstellungen bleiben auf diesem Gerät. Es gibt keine Konten und keine Verfolgung.</string>
+ <string name="guide_privacy_backup">Unter Fortschritt → Lerndaten kannst du eine Datei exportieren oder deinen Fortschritt löschen.</string>
+ <string name="guide_help_lesson">Öffne ein Modul und beginne die Lektion. Markiere Lesen und Übungen getrennt und setze beim letzten Schritt fort.</string>
+ <string name="guide_help_search">Suche auf der Startseite nach Modulen, Aktivitäten oder Versen. Du kannst eine Referenz wie 2:43 eingeben.</string>
+ <string name="guide_help_accessibility">Ändere die Schriftgröße in den Android-Einstellungen und Kontrast und Design in der App.</string>
+ <string name="lesson_objectives">Lernziele</string>
+ <string name="lesson_objectives_read">Lies die in diesem Modul genannten Verse.</string>
+ <string name="lesson_objectives_practice">Bearbeite die Übungen der Lektion.</string>
+ <string name="guide_contact_address">admin@erthi.org</string>
 </resources>

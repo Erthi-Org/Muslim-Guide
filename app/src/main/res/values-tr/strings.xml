@@ -118,4 +118,19 @@
  <string name="assessment_incorrect">Yanıtını gözden geçirip tekrar dene.</string>
  <string name="assessment_passed">Bu testi geçtin.</string>
  <string name="assessment_prerequisites">Önce gerekli adımları tamamla.</string>
+ <string name="guide_privacy">Gizlilik</string>
+ <string name="guide_help">Yardım</string>
+ <string name="guide_about">Uygulama hakkında</string>
+ <string name="guide_learning">Öğrenme</string>
+ <string name="guide_accessibility">Erişilebilirlik</string>
+ <string name="guide_contact">Erthi ile iletişime geç</string>
+ <string name="guide_privacy_device">Uygulama ilerlemeyi ve tercihleri bu cihazda saklar. Hesap gerektirmez ve izleme verisi toplamaz.</string>
+ <string name="guide_privacy_backup">İlerleme → Öğrenme verileri bölümünden dosyayı dışa aktarabilir veya ilerlemeni silebilirsin.</string>
+ <string name="guide_help_lesson">Bir modül aç ve derse başla. Okumayı ve etkinlikleri ayrı işaretle. Son adımından devam edebilirsin.</string>
+ <string name="guide_help_search">Ana sayfadan modül, etkinlik veya ayet ara. 2:43 gibi bir ayet numarası girebilirsin.</string>
+ <string name="guide_help_accessibility">Metin boyutunu Android ayarlarından, karşıtlık ve temayı uygulama ayarlarından değiştir.</string>
+ <string name="lesson_objectives">Ders hedefleri</string>
+ <string name="lesson_objectives_read">Bu modülde belirtilen ayetleri oku.</string>
+ <string name="lesson_objectives_practice">Dersteki alıştırmaları tamamla.</string>
+ <string name="guide_contact_address">admin@erthi.org</string>
 </resources>

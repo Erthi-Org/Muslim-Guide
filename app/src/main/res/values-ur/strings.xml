@@ -118,4 +118,19 @@
  <string name="assessment_incorrect">اپنے جواب پر غور کریں اور دوبارہ کوشش کریں۔</string>
  <string name="assessment_passed">آپ یہ آزمائش مکمل کر چکے ہیں۔</string>
  <string name="assessment_prerequisites">پہلے مطلوبہ مراحل مکمل کریں۔</string>
+ <string name="guide_privacy">رازداری</string>
+ <string name="guide_help">مدد</string>
+ <string name="guide_about">ایپ کے بارے میں</string>
+ <string name="guide_learning">سیکھنا</string>
+ <string name="guide_accessibility">رسائی</string>
+ <string name="guide_contact">ارثی سے رابطہ</string>
+ <string name="guide_privacy_device">ایپ پیش رفت اور ترجیحات اسی آلے پر محفوظ کرتی ہے۔ اکاؤنٹ درکار نہیں اور نگرانی کا ڈیٹا جمع نہیں ہوتا۔</string>
+ <string name="guide_privacy_backup">پیش رفت ← تعلیمی ڈیٹا میں فائل برآمد کریں یا ایپ سے پیش رفت حذف کریں۔</string>
+ <string name="guide_help_lesson">یونٹ کھول کر سبق شروع کریں۔ مطالعہ اور سرگرمیاں الگ نشان زد کریں۔ واپس آ کر آخری مرحلے سے جاری رکھیں۔</string>
+ <string name="guide_help_search">مرکزی صفحے سے یونٹ، سرگرمی یا آیت تلاش کریں۔ حوالہ مثلاً ۲:۴۳ بھی لکھ سکتے ہیں۔</string>
+ <string name="guide_help_accessibility">متن کا حجم Android کی ترتیبات سے اور تھیم اور تضاد ایپ کی ترتیبات سے بدلیں۔</string>
+ <string name="lesson_objectives">سبق کے اہداف</string>
+ <string name="lesson_objectives_read">اس یونٹ میں درج آیات پڑھیں۔</string>
+ <string name="lesson_objectives_practice">سبق کی عملی سرگرمیاں مکمل کریں۔</string>
+ <string name="guide_contact_address">admin@erthi.org</string>
 </resources>

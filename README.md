@@ -3,7 +3,7 @@
 Erthi | إرثي — Free & Open-Source Islamic Software
 https://erthi.org · admin@erthi.org
 
-Android foundation alpha with 11 navigable learning modules, localized module search, on-device favorites and learning goals, library review state and settings. Screens are implemented; reviewed religious lessons are not bundled yet. Learning goals are not completed lessons.
+Offline Android alpha with the original 11 modules and 22 Arabic/English activities, sourced Quran excerpts, guided lesson paths, local search and portable learning progress. The original prompts and lesson placement await human review. Activity, reading, quiz and goal state are tracked independently.
 
 ## Test status and scope
 This is 0.1.0-alpha, for technical testing. No scholarly certification, production readiness or physical-device validation is claimed. Erthi is a personal free/open-source initiative; the GitHub organization is not asserted to be an independent legal entity. No legal HifzAI IP assignment is claimed.
@@ -25,7 +25,7 @@ python3 tools/verify_foundation.py
 Debug APK: `app/build/outputs/apk/debug/app-debug.apk`. It uses a disposable Debug signature, not a production release key. GitHub Actions uploads a test-only APK with SHA-256 only after the build job succeeds. Emulator tests run separately on API 26 and 35. Always check the exact commit/run and test reports before attributing results. Production packaging is blocked pending review.
 
 ## Next priorities
-Add sourced, licensed and human-reviewed lessons module by module, followed by real lesson progress, offline content packs and child-focused usability testing. The Canva reference was readable and informed the module structure; no paid assets were imported.
+Review the existing text, lesson ordering and prompts module by module. The quiz and pack engines have test fixtures, and their production catalogs await approved content. Follow the [content review intake](docs/CONTENT_REVIEW.md), [pack format](docs/CONTENT_PACKS.md) and [technical acceptance matrix](docs/FEATURE_PARITY.md).
 
 ## Move learning progress | نقل التقدّم
 

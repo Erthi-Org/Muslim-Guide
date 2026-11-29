@@ -118,4 +118,19 @@
  <string name="assessment_incorrect">Periksa jawabanmu dan coba lagi.</string>
  <string name="assessment_passed">Kamu sudah lulus kuis ini.</string>
  <string name="assessment_prerequisites">Selesaikan langkah yang diperlukan terlebih dahulu.</string>
+ <string name="guide_privacy">Privasi</string>
+ <string name="guide_help">Bantuan</string>
+ <string name="guide_about">Tentang aplikasi</string>
+ <string name="guide_learning">Belajar</string>
+ <string name="guide_accessibility">Aksesibilitas</string>
+ <string name="guide_contact">Hubungi Erthi</string>
+ <string name="guide_privacy_device">Aplikasi menyimpan kemajuan dan preferensi di perangkat ini. Akun dan data pelacakan tidak diperlukan.</string>
+ <string name="guide_privacy_backup">Di Kemajuan → Data pembelajaran, ekspor berkas atau hapus kemajuan dari aplikasi.</string>
+ <string name="guide_help_lesson">Buka modul dan mulai pelajaran. Tandai bacaan dan aktivitas secara terpisah. Lanjutkan dari langkah terakhir.</string>
+ <string name="guide_help_search">Cari modul, aktivitas, atau ayat dari Beranda. Masukkan rujukan seperti 2:43.</string>
+ <string name="guide_help_accessibility">Atur ukuran teks di pengaturan Android dan tema serta kontras di pengaturan aplikasi.</string>
+ <string name="lesson_objectives">Tujuan pelajaran</string>
+ <string name="lesson_objectives_read">Baca ayat yang dirujuk dalam modul ini.</string>
+ <string name="lesson_objectives_practice">Selesaikan aktivitas latihan dalam pelajaran.</string>
+ <string name="guide_contact_address">admin@erthi.org</string>
 </resources>

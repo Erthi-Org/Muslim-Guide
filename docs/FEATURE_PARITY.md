@@ -39,7 +39,7 @@ Engineering verification is **19/89 (21.3%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-008 | P3 | Preserve 11 modules with unit introductions and objectives | Partial | HomeScreen; resources | Navigation suite covers access | Baseline / see below |
+| MG-008 | P3 | Preserve 11 modules with unit introductions and objectives | Partial | HomeScreen; resources | Original 11 titles and common reading/practice objectives; tailored module descriptions pending | Integration PR #8 |
 | MG-009 | P3 | Cover the units with sequential, sourced lessons | Partial | HomeScreen; content registry | LessonPathTest exercises prayer path | Baseline / see below |
 | MG-010 | P3 | Provide 22 initial bilingual activity prompts | Verified | learning-activities.json | Source checks and activity navigation | Baseline / see below |
 | MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Missing | HomeScreen | Pending domain and UI tests | — |
@@ -109,7 +109,7 @@ Engineering verification is **19/89 (21.3%)**. The denominator is the fixed orig
 | MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Partial | HomeScreen; content assets | UI and content coverage differ | Baseline / see below |
 | MG-061 | P16 | Obtain human native-speaker review | Blocked | ACCESSIBILITY; RELEASE_CHECKLIST | Eight locale reviews pending | Human or owner |
 | MG-062 | P17 | Provide dashboard, library, detail, search, favorites, goals, progress and settings | Verified | HomeScreen; MainActivity | Connected UI suites | Baseline / see below |
-| MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Missing | Navigation and screen UI | Pending screens and tests | — |
+| MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Implemented | AssessmentCard; GuideInformationScreen; HomeScreen | Assessment, sources/licensing, privacy, help, about and contact surfaces; connected test pending | Integration PR #8 |
 | MG-064 | P17 | Support theme, high contrast, responsive/tablet layouts and state messages | Partial | MainActivity; HomeScreen | Theme, contrast and search-empty coverage | Baseline / see below |
 
 ## Security, stability and verification
@@ -135,7 +135,7 @@ Engineering verification is **19/89 (21.3%)**. The denominator is the fixed orig
 | MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Partial | app/build.gradle.kts; Android workflow | Debug runtime CycloneDX generated; independent dependency verification pending | Integration PR #8 |
 | MG-077 | P21 | Generate Debug APK SHA-256 and verify debug signature | Verified | Android workflow | Build job passed | Baseline / see below |
 | MG-078 | P21 | Verify redistribution rights for artwork, fonts, translations and media | Blocked | NOTICE; CONTENT_REVIEW | Rights acceptance pending | Human or owner |
-| MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Partial | CONTENT_REVIEW; CONTENT_REGISTRY | Text/verse intake exists; full package pending | Integration audit |
+| MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Implemented | CONTENT_REVIEW; prepare_content_review.py | Exact source package and CI screenshot revision matching; human review pending | Integration PR #8 |
 | MG-080 | P22 | Obtain scholarly and editorial decisions across all educational material | Blocked | CONTENT_REVIEW | Human review pending | Human or owner |
 | MG-081 | P23 | Maintain developer, build, contributing, privacy and source documentation | Partial | README; CONTRIBUTING; PRIVACY; TEST_PLAN | Build process and source links present | Integration audit |
 | MG-082 | P23 | Complete Arabic/English user, family, teacher, TalkBack and data guides | Missing | Documentation | Pending features and human workflow validation | — |

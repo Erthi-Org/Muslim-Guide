@@ -40,3 +40,8 @@
 
 - Added assessment IDs and prerequisites in lesson paths, editable answer choices, retry and feedback, and durable passed state independent of readings, activities and goals.
 - Choice, true/false, matching and ordering use a single evaluator and an offline Compose entry point. The catalog permits only approved referenced entries, and currently contains zero questions. Tests use synthetic prompts.
+
+## Review packet and offline help
+
+- The unit overview explains reading and practice objectives. Local privacy, help and about pages cover learning data, accessible controls and Erthi contact.
+- Android CI now assembles the exact source and license assets alongside API 26 and 35 emulator images, verifies screenshot revision markers, and uploads the packet for reviewers. The package records open scholarly, language, rights and physical-device approval.

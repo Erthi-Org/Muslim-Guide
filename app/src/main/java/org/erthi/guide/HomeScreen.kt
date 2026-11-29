@@ -332,6 +332,11 @@ fun HomeScreen(
                                 return@Column
                             }
                             PageTitle(stringResource(detail.title))
+                            Text(stringResource(R.string.lesson_objectives),
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.semantics { heading() })
+                            Text(stringResource(R.string.lesson_objectives_read))
+                            Text(stringResource(R.string.lesson_objectives_practice))
                             Button(
                                 onClick = {
                                     if (cursor == null) model.saveLessonPosition(detail.id, path.first())

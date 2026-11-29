@@ -122,6 +122,26 @@ class GuideNavigationTest {
         rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
     }
 
+    @Test fun settingsOpensOfflinePrivacyAndHelp() {
+        rule.onNodeWithText(rule.activity.getString(R.string.more)).performClick()
+        val privacy = rule.activity.getString(R.string.guide_privacy)
+        scrollTo(privacy)
+        rule.onNodeWithText(privacy).performClick()
+        val privacyCopy = rule.activity.getString(R.string.guide_privacy_device)
+        scrollTo(privacyCopy)
+        rule.onNodeWithText(privacyCopy).assertIsDisplayed()
+
+        val back = rule.activity.getString(R.string.back)
+        scrollTo(back)
+        rule.onNodeWithText(back).performClick()
+        val help = rule.activity.getString(R.string.guide_help)
+        scrollTo(help)
+        rule.onNodeWithText(help).performClick()
+        val searchInstructions = rule.activity.getString(R.string.guide_help_search)
+        scrollTo(searchInstructions)
+        rule.onNodeWithText(searchInstructions).assertIsDisplayed()
+    }
+
     @Test fun libraryOpensOfflineQuranSupplications() {
         rule.onNodeWithText(rule.activity.getString(R.string.library)).performClick()
         val title = rule.activity.getString(R.string.supplications)

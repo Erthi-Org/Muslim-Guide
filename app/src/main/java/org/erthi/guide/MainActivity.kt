@@ -75,7 +75,15 @@ class MainActivity : AppCompatActivity() {
             }
             composable("content-packs") { ContentPacksScreen(guide) { nav.popBackStack() } }
             composable("learning-data") { LearningDataScreen(guide) { nav.popBackStack() } }
-            composable("settings") { SettingsScreen(appearance, { nav.popBackStack() }) }
+            composable("settings") {
+                SettingsScreen(appearance, back = { nav.popBackStack() },
+                    openInfo = { nav.navigate("information/${it.name}") })
+            }
+            for (info in GuideInformation.entries) {
+                composable("information/${info.name}") {
+                    GuideInformationScreen(info) { nav.popBackStack() }
+                }
+            }
         }
     } }
 }
@@ -83,7 +91,8 @@ class MainActivity : AppCompatActivity() {
 @Composable fun PageTitle(text: String) { Text(text, style = MaterialTheme.typography.headlineMedium,
     modifier = Modifier.semantics { heading() }.padding(vertical = 8.dp)) }
 
-@Composable fun SettingsScreen(model: AppearanceModel, back: () -> Unit) {
+@Composable
+internal fun SettingsScreen(model: AppearanceModel, back: () -> Unit, openInfo: (GuideInformation) -> Unit) {
     val localeNames = listOf("العربية", "English", "Français", "Türkçe", "اردو", "Bahasa Indonesia", "Deutsch", "Español")
     val localeCodes = listOf("ar", "en", "fr", "tr", "ur", "id", "de", "es")
     val chosen = AppCompatDelegate.getApplicationLocales().toLanguageTags().ifBlank {
@@ -119,6 +128,11 @@ class MainActivity : AppCompatActivity() {
             Text(stringResource(R.string.high_contrast), Modifier.weight(1f))
             Switch(checked = model.contrast, onCheckedChange = null)
         } }
+        items(GuideInformation.entries) { info ->
+            OutlinedButton(onClick = { openInfo(info) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(info.title))
+            }
+        }
         item { Text(stringResource(R.string.review_notice)); Spacer(Modifier.height(20.dp)) }
     }
 }

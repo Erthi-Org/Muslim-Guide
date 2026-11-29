@@ -101,3 +101,20 @@ jobs:
             app/build/font-scale-report.txt
             app/build/emulator-startup.tsv
           if-no-files-found: ignore
+  content-review-packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    needs: [build, emulator]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: instrumentation-API-*
+          path: review-evidence
+      - name: Assemble content review sources and matching emulator captures
+        run: python3 tools/prepare_content_review.py --evidence review-evidence --output review-output/content-review.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-review
+          path: review-output/content-review.zip
+          if-no-files-found: error

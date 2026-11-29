@@ -118,4 +118,19 @@
  <string name="assessment_incorrect">Revisa tu respuesta e inténtalo de nuevo.</string>
  <string name="assessment_passed">Has superado este cuestionario.</string>
  <string name="assessment_prerequisites">Completa primero los pasos requeridos.</string>
+ <string name="guide_privacy">Privacidad</string>
+ <string name="guide_help">Ayuda</string>
+ <string name="guide_about">Acerca de la aplicación</string>
+ <string name="guide_learning">Aprendizaje</string>
+ <string name="guide_accessibility">Accesibilidad</string>
+ <string name="guide_contact">Contactar con Erthi</string>
+ <string name="guide_privacy_device">La aplicación guarda el progreso y las preferencias en este dispositivo. No requiere cuenta ni recopila datos de seguimiento.</string>
+ <string name="guide_privacy_backup">En Progreso → Datos de aprendizaje, puedes exportar un archivo o borrar el progreso de la aplicación.</string>
+ <string name="guide_help_lesson">Abre un módulo y empieza la lección. Marca la lectura y las actividades por separado y continúa desde tu último paso.</string>
+ <string name="guide_help_search">Busca un módulo, actividad o versículo desde Inicio. Puedes escribir una referencia como 2:43.</string>
+ <string name="guide_help_accessibility">Cambia el tamaño del texto en los ajustes de Android y el contraste y el tema en la aplicación.</string>
+ <string name="lesson_objectives">Objetivos de la lección</string>
+ <string name="lesson_objectives_read">Lee los versículos citados en este módulo.</string>
+ <string name="lesson_objectives_practice">Completa las actividades prácticas de la lección.</string>
+ <string name="guide_contact_address">admin@erthi.org</string>
 </resources>
