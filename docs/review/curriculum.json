@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "purpose": "Erthi editorial planning draft for human review. Topic titles request source intake.",
+  "sources": {
+    "lessonSequence": "app/src/main/assets/lesson-paths.json",
+    "existingActivities": "app/src/main/assets/learning-activities.json",
+    "existingQuran": "app/src/main/assets/quran/dua-uthmani-1.1.txt",
+    "provenance": "docs/CONTENT_REGISTRY.json"
+  },
+  "units": [
+    {
+      "id": "child",
+      "title": {
+        "ar": "المسلم الصغير",
+        "en": "Muslim Child"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "تبدأ الوحدة بأنشطة قصيرة عن الأمانة والكلمة الطيبة.",
+        "en": "Short activities introduce honesty and kind speech."
+      },
+      "objective": {
+        "ar": "وصف موقف عن الأمانة واقتراح كلمة طيبة.",
+        "en": "Describe a situation involving honesty and suggest kind words."
+      },
+      "ageProposal": "6–9",
+      "levelProposal": "child-beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "child:0",
+        "child:read:31:13",
+        "child:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "التعريف بالإسلام",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "أركان الإسلام",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "النظافة والسلوك اليومي",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الصدق واحترام الوالدين",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "prayer",
+      "title": {
+        "ar": "علّمني الصلاة",
+        "en": "Learn Prayer"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "يتابع المتعلم مسارًا للتهيؤ للصلاة والقراءة والتدرّب.",
+        "en": "Learners follow a path through preparation, reading and practice."
+      },
+      "objective": {
+        "ar": "تسجيل سؤال عن الاستعداد للصلاة لمناقشته مع معلّم.",
+        "en": "Record a question about preparing to pray to discuss with a teacher."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [
+        "child"
+      ],
+      "existingLessonSteps": [
+        "prayer:0",
+        "prayer:read:2:43",
+        "prayer:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "الطهارة والوضوء والتيمم",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الشروط والأوقات",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الأركان والواجبات",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "خطوات الصلاة والجماعة",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الأخطاء الشائعة",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "hisn",
+      "title": {
+        "ar": "حصن المسلم",
+        "en": "Hisn Al-Muslim"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "يتعرّف المتعلم على ربط نشاط التذكّر بعادة يومية.",
+        "en": "Learners explore connecting a remembrance activity to a daily routine."
+      },
+      "objective": {
+        "ar": "اقتراح وقت لإضافة نشاط التذكّر إلى الروتين اليومي.",
+        "en": "Identify a time to include a remembrance activity in a daily routine."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "hisn:0",
+        "hisn:read:13:28",
+        "hisn:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "الصباح والمساء",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "النوم والاستيقاظ",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "دخول المنزل والخروج منه",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "السفر",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "أذكار الصلاة",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "prophets",
+      "title": {
+        "ar": "قصص الأنبياء",
+        "en": "Prophets’ Stories"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "تقدّم الوحدة مدخلًا إلى القراءة وفهم سياق القصص.",
+        "en": "The unit introduces reading and discussing the context of stories."
+      },
+      "objective": {
+        "ar": "طرح سؤال عن سياق القصة وتعيين المرجع المعروض.",
+        "en": "Ask a question about story context and identify the displayed reference."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "prophets:0",
+        "prophets:read:12:111",
+        "prophets:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "اختيار قصص من القرآن",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "التسلسل التعليمي",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "تمييز النص عن التفسير",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الدروس المستفادة",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "manners",
+      "title": {
+        "ar": "الآداب والأخلاق",
+        "en": "Manners and Ethics"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "يستعرض المتعلم مواقف يومية للنقاش والتدرّب.",
+        "en": "Learners discuss and practise responses to everyday situations."
+      },
+      "objective": {
+        "ar": "اقتراح طريقة للتعامل باحترام في موقف يومي.",
+        "en": "Suggest a respectful response in an everyday situation."
+      },
+      "ageProposal": "6+",
+      "levelProposal": "child-beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "manners:0",
+        "manners:read:49:11",
+        "manners:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "الصدق والأمانة",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الرحمة والعدل والصبر",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "احترام الآخرين",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "آداب الطعام والحديث والطريق",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "creed",
+      "title": {
+        "ar": "العقيدة المبسطة",
+        "en": "Simplified Creed"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "تبدأ الوحدة بقراءة موجّهة ونشاط للتعلّم بمساعدة بالغ.",
+        "en": "A guided reading and an adult-supported activity introduce the unit."
+      },
+      "objective": {
+        "ar": "العثور على مرجع القراءة وتسجيل كلمة تحتاج إلى شرح.",
+        "en": "Locate the reading reference and note a word to ask about."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [
+        "child"
+      ],
+      "existingLessonSteps": [
+        "creed:0",
+        "creed:read:112:1",
+        "creed:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "أركان الإيمان",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الإيمان بالله والملائكة والكتب",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الرسل واليوم الآخر والقدر",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "seerah",
+      "title": {
+        "ar": "السيرة النبوية",
+        "en": "Seerah"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "تنظّم الوحدة دراسة السيرة بالتسلسل وتهيّئ لمراجعة المصادر.",
+        "en": "The unit organizes a chronological study of the Seerah and introduces source review."
+      },
+      "objective": {
+        "ar": "ترتيب موضوعات السيرة المقترحة وطرح سؤال عن التوثيق.",
+        "en": "Sequence the proposed Seerah topics and ask a provenance question."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [
+        "prophets"
+      ],
+      "existingLessonSteps": [
+        "seerah:0",
+        "seerah:read:33:21",
+        "seerah:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "المولد والنشأة",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "بداية الوحي",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "المرحلة المكية",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الهجرة",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "المرحلة المدنية",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "supplications",
+      "title": {
+        "ar": "الأدعية المأثورة",
+        "en": "Supplications"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "يستعرض المتعلم ثلاثة مراجع قرآنية في مسار واحد.",
+        "en": "Learners explore three Quran references in a single path."
+      },
+      "objective": {
+        "ar": "استرجاع المراجع الثلاثة من فهرس خطوات الوحدة.",
+        "en": "Find the three references again using the unit review."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [
+        "hisn"
+      ],
+      "existingLessonSteps": [
+        "supplications:0",
+        "supplications:read:2:201",
+        "supplications:read:7:23",
+        "supplications:read:14:40",
+        "supplications:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "الأدعية القرآنية",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الأدعية النبوية الموثقة",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "المناسبات والتوثيق",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "zakat",
+      "title": {
+        "ar": "الزكاة والصدقة",
+        "en": "Zakat and Charity"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "تقدّم الوحدة نشاطًا عن العطاء يعقبه استعراض مرجع قرآني.",
+        "en": "An activity about giving leads into a Quran reference."
+      },
+      "objective": {
+        "ar": "وصف مثال للعطاء وتحديد سؤال يناقش مع معلّم.",
+        "en": "Describe an example of giving and identify a question for a teacher."
+      },
+      "ageProposal": "12+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "zakat:0",
+        "zakat:read:2:110",
+        "zakat:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "مفهوم الزكاة والصدقة",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الأموال الزكوية والنصاب",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "المصارف",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "أمثلة تعليمية",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "fasting",
+      "title": {
+        "ar": "الصيام ورمضان",
+        "en": "Fasting and Ramadan"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "ينظّم المتعلم أنشطة عن الاستعداد لرمضان ويتتبع تقدّمه.",
+        "en": "Learners organize activities about preparing for Ramadan and track their progress."
+      },
+      "objective": {
+        "ar": "اقتراح ترتيب عملي لأنشطة الاستعداد لرمضان.",
+        "en": "Suggest a practical sequence for Ramadan preparation activities."
+      },
+      "ageProposal": "9+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "fasting:0",
+        "fasting:read:2:183",
+        "fasting:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "مفهوم الصيام وشروطه",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الأحكام الأساسية وآداب رمضان",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الإفطار والسحور",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الاعتكاف وزكاة الفطر",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    },
+    {
+      "id": "hajj",
+      "title": {
+        "ar": "الحج والعمرة",
+        "en": "Hajj and Umrah"
+      },
+      "version": 1,
+      "introduction": {
+        "ar": "تمهّد الوحدة لدراسة تسلسل المناسك ومراجعة المراجع.",
+        "en": "The unit prepares learners to study the sequence of rites and review references."
+      },
+      "objective": {
+        "ar": "إعداد قائمة بالمفاهيم التي تحتاج إلى شرح قبل دراسة المناسك.",
+        "en": "List the concepts that need explaining before studying the rites."
+      },
+      "ageProposal": "12+",
+      "levelProposal": "beginner",
+      "suggestedPrerequisites": [],
+      "existingLessonSteps": [
+        "hajj:0",
+        "hajj:read:22:27",
+        "hajj:1"
+      ],
+      "topicIntake": [
+        {
+          "titleAr": "المفاهيم الأساسية",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "المواقيت والإحرام",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "تسلسل المناسك",
+          "state": "source-and-rights-needed"
+        },
+        {
+          "titleAr": "الآداب والأخطاء الشائعة",
+          "state": "source-and-rights-needed"
+        }
+      ],
+      "reviewActivity": {
+        "ar": "افتح مراجعة الوحدة، واختر خطوة سابقة واشرح ما تتذكره. سجّل سؤالًا لمعلّم.",
+        "en": "Open the unit review, revisit a step and describe what you remember. Write down a question for a teacher."
+      },
+      "assessmentIntake": "awaiting-sourced-and-human-reviewed-items",
+      "review": {
+        "scholarly": "pending",
+        "linguistic": "pending",
+        "rights": "pending",
+        "accessibility": "pending",
+        "childSuitability": "pending"
+      }
+    }
+  ]
+}

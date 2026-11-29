@@ -23,11 +23,16 @@ class FoundationUiTest {
         rule.onNode(isToggleable()).performClick()
         rule.waitForIdle()
         assertEquals(!before,prefs.getBoolean("contrast",false))
-        // Exercise real application locale recreation, including Urdu RTL and long German UI.
-        for ((code, label) in listOf("en" to "English", "ur" to "اردو", "de" to "Deutsch", "ar" to "العربية")) {
+        val locales = listOf(
+            "en" to "English", "fr" to "Français", "tr" to "Türkçe", "ur" to "اردو",
+            "id" to "Bahasa Indonesia", "de" to "Deutsch", "es" to "Español", "ar" to "العربية"
+        )
+        for ((code, label) in locales) {
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(label))
             rule.onNodeWithText(label).performClick()
-            rule.waitUntil(30000) { rule.activity.resources.configuration.locales[0].language==code }
+            rule.waitUntil(30000) {
+                rule.activity.resources.configuration.locales[0].toLanguageTag().substringBefore('-') == code
+            }
             rule.waitForIdle()
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(label))
             rule.onNodeWithText(label).assertIsSelected()

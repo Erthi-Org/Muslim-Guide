@@ -68,6 +68,11 @@ class VisualEvidenceTest {
             capture("lesson-prayer-${code}-200")
             chooseSetting(rule.activity.getString(R.string.back))
 
+            val review = rule.activity.getString(R.string.unit_review)
+            chooseSetting(review)
+            rule.onNodeWithText(review).assertIsDisplayed()
+            capture("unit-review-prayer-${code}-200")
+
             chooseDestination(R.string.home)
             val search = rule.onNode(hasSetTextAction())
             search.performTextReplacement("١٤:٤٠")

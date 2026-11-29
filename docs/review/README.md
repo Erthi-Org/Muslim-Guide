@@ -1,0 +1,7 @@
+# مسودات المناهج | Curriculum drafts
+
+يضم [فهرس المناهج](curriculum.json) مقترحًا لكل وحدة من الوحدات الإحدى عشرة، بالعربية والإنجليزية للمقدمة والهدف ونشاط المراجعة. تمثّل الأعمار والمستويات والمتطلبات السابقة مقترحات للمراجعين. تشير معرفات الخطوات إلى المسارات الحالية والأنشطة الـ22 والمراجع القرآنية المسجلة. تتطلب موضوعات الاستكمال تحديد المصادر والطبعات والتراخيص ومراجعة المحتوى قبل إعداد الدروس أو التقييمات.
+
+The [curriculum index](curriculum.json) links the existing stable lesson steps and their registered sources to bilingual editorial objectives and review activities. Age groups, educational levels and prerequisites are proposals. The Arabic topic titles identify gaps for source intake. Each gap needs a source, edition, redistribution permission and review before the project adds a lesson, assessment, translation or media item.
+
+Use the [content registry](../CONTENT_REGISTRY.json) for the existing text provenance and the [decision template](item-decision.md) for each item. The drafts live in the reviewer archive. The Android asset set continues to use the registered Alpha material. Use the separate acceptance scenarios in the [human acceptance worksheet](../HUMAN_ACCEPTANCE.md).

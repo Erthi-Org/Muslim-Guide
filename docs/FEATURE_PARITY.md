@@ -46,16 +46,16 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-008 | P3 | Preserve 11 modules with unit introductions and objectives | Partial | HomeScreen; resources | Original module titles and sourced-content counts; tailored educational descriptions pending | Integration PR #8 |
-| MG-009 | P3 | Cover the units with sequential, sourced lessons | Partial | HomeScreen; content registry | LessonPathTest exercises prayer path | Baseline / see below |
+| MG-009 | P3 | Cover the units with sequential, sourced lessons | Partial | HomeScreen; content registry | LessonPathTest exercises prayer and supplications; the 11-unit review map links the stable paths and records source-intake gaps | Baseline / see below |
 | MG-010 | P3 | Provide 22 initial bilingual activity prompts | Verified | learning-activities.json | Source checks and activity navigation | Baseline / see below |
-| MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Missing | HomeScreen | Pending domain and UI tests | — |
+| MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Implemented | HomeScreen; LessonPathTest | Reviews reopen existing steps without moving the resume cursor. Completion reuses existing saved state. Connected CI pending | Integration PR #8 |
 | MG-012 | P4 | Track stable lesson ID, module, title, description, level and age | Partial | HomeScreen; learning assets | Pending schema coverage | Baseline / see below |
 | MG-013 | P4 | Track lesson objectives, sources, language, version, license and updates | Partial | CONTENT_REGISTRY; learning assets | Registry validation for excerpt | Baseline / see below |
 | MG-014 | P4 | Record scholarly and linguistic states and transitions | Partial | CONTENT_POLICY; CONTENT_REGISTRY | Registry checks support limited states | Integration audit |
 | MG-015 | P4 | Gate production packaging pending content approval | Verified | app/build.gradle.kts | Release variants disabled in AGP; the verified branch produced Debug test artifacts only | a461ffb / run 46210714712 |
 | MG-016 | P5 | Verify all 16 Quran references and underlying text against Tanzil | Verified | Quran asset; CONTENT_REVIEW | Exact upstream matches | Local source verification |
 | MG-017 | P5 | Preserve registered Quran asset hash in source and packaged test APK check | Verified | CONTENT_REGISTRY; check_apk.py | Source verifier and 12 checker tests | 5e254d2 / local or PR |
-| MG-018 | P5 | Check exact visual Quran display, direction, attribution and references | Partial | HomeScreen; CONTENT_REVIEW | Emulator prayer test verifies attribution/reference | Baseline / see below |
+| MG-018 | P5 | Check exact visual Quran display, direction, attribution and references | Partial | HomeScreen; CONTENT_REVIEW | Prayer test checks exact text against the packaged asset, source and reference. Compact RTL/LTR captures and human display review remain separate | Baseline / see below |
 | MG-019 | P5 | Obtain human Quran display and context review | Blocked | CONTENT_REVIEW | Physical/rendering and scholarly acceptance pending | Human or owner |
 | MG-020 | P6 | Establish approved scope for hadith, remembrance and supplication material | Blocked | CONTENT_POLICY; CONTENT_REVIEW | Rights and scholarly intake pending | Human or owner |
 | MG-021 | P6 | Support sourced Hadith attribution, grading, numbering and translation metadata when approved | Missing | Content schema | Pending scope and schema | — |
@@ -68,13 +68,13 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-023 | P7 | Navigate previous/next and resume a step after restart | Verified | HomeScreen; GuideModel | Prior/next and cursor resume passed on both APIs | 9e90e6e / run 46208769230 |
 | MG-024 | P7 | Render text, verses and activities inside paths | Verified | HomeScreen | Connected lesson paths rendered text, referenced verses, and both reading and practice actions | 58e2961 / run 46230251173 |
 | MG-025 | P7 | Include licensed lesson media, assessments and review steps where approved | Missing | Content schema; lesson UI | Pending content and tests | — |
-| MG-026 | P8 | Define learning paths, prerequisites and objectives | Partial | GuideContentRepository; HomeScreen | Paths and prerequisites implemented; full per-unit objectives and pedagogy pending | Integration PR #8 |
+| MG-026 | P8 | Define learning paths, prerequisites and objectives | Partial | GuideContentRepository; HomeScreen | Runtime paths and assessment prerequisites implemented. Draft includes objectives, age, level and candidate unit prerequisites | Integration PR #8 |
 | MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Verified | GuideModel; LearningProgress | Separate persisted activity, reading and goal state, plus assessed pass semantics | 3e48399 / run 46209725162 |
 | MG-028 | P8 | Implement multiple choice and true/false | Verified | AssessmentQuestion; AssessmentCard | Synthetic choice/true-false grading plus Compose retry case | 3e48399 / run 46209725162 |
 | MG-029 | P8 | Implement matching and ordering | Verified | AssessmentQuestion; AssessmentCard | Matching and ordering Compose tests covered correct, reversed, incomplete and repeated choices | 58e2961 / run 46230251173 |
 | MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Partial | AssessmentCard; CONTENT_POLICY | Feedback and retry implemented; reviewed items and review sessions pending | Integration PR #8 |
 | MG-031 | P8 | Track personal goals and activity completion independently | Verified | GuideModel; HomeScreen | Navigation and restart suites | Baseline / see below |
-| MG-032 | P9 | Use accessible, short activities and local child-friendly learning | Partial | HomeScreen; privacy | Existing local activity UI | Baseline / see below |
+| MG-032 | P9 | Use accessible, short activities and local child-friendly learning | Partial | HomeScreen; privacy | Existing local activity UI; curriculum draft includes age proposals and short reviews | Baseline / see below |
 | MG-033 | P9 | Adopt age levels and optional local family profiles when approved | Missing | Content schema; settings | Pending family scope and tests | — |
 | MG-034 | P9 | Validate child suitability and shared-device behavior with people | Blocked | PRIVACY; ACCESSIBILITY | Human child/family review pending | Human or owner |
 | MG-035 | P10 | Decide separately on new-Muslim pathway | Blocked | PROJECT_CHARTER | Scope and content intake pending | Human or owner |
@@ -144,7 +144,7 @@ Engineering verification is **45/89 (50.6%)**. The denominator is the fixed orig
 | MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Verified | CONTENT_REVIEW; prepare_content_review.py | Revision-matched source, hash, review worksheet and emulator capture archive produced | 58e2961 / run 46230251173 |
 | MG-080 | P22 | Obtain scholarly and editorial decisions across all educational material | Blocked | CONTENT_REVIEW | Human review pending | Human or owner |
 | MG-081 | P23 | Maintain developer, build, contributing, privacy and source documentation | Partial | README; CONTRIBUTING; PRIVACY; TEST_PLAN | Build process and source links present | Integration audit |
-| MG-082 | P23 | Complete Arabic/English user, family, teacher, TalkBack and data guides | Missing | Documentation | Pending features and human workflow validation | — |
+| MG-082 | P23 | Complete Arabic/English user, family, teacher, TalkBack and data guides | Partial | USER_GUIDE; ACCESSIBILITY; HUMAN_ACCEPTANCE | Bilingual learning, family, teacher, TalkBack, sources and data guides drafted against the test app. Human workflow validation pending | Integration PR #8 |
 | MG-083 | P24 | Capture real API 26/35 screenshots linked to tested revisions | Verified | Android workflow; VisualEvidenceTest | Revision markers, API 26/35 captures and English/Arabic 200% captures | 3e48399 / run 46209725162 |
 | MG-084 | P25 | Commit, push, maintain draft PR and inspect CI | Verified | DEVELOPMENT_LOG; PR #8 | Remote ref, draft and the full CI run verified | 3e48399 / run 46209725162 |
 | MG-085 | P26 | Use targeted tests and debug builds, preserve paid-service restriction | Verified | Android workflow; AGENTS | Targeted Debug tests, public standard CI and Android-only workflow tree inspected | 58e2961 / run 46230251173 |

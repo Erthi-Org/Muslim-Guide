@@ -87,16 +87,19 @@ fun HomeScreen(
     var selectedVerse by rememberSaveable { mutableStateOf<String?>(null) }
     var searchFilter by rememberSaveable { mutableStateOf(SearchFilter.All) }
     var selectedActivity by rememberSaveable { mutableStateOf<Int?>(null) }
+    var unitReviewOpen by rememberSaveable { mutableStateOf(false) }
+    var reviewPosition by rememberSaveable { mutableStateOf<String?>(null) }
     var lessonOpen by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     val browseListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
     val detailListState = rememberLazyListState()
     val pathListState = rememberLazyListState()
+    val reviewListState = rememberLazyListState()
     val bitmap = ImageBitmap.imageResource(R.drawable.guide_reference)
     val detail = modules.firstOrNull { it.id == selected }
     val lessonPosition = detail?.let { model.lessonPosition(it.id) }
-    LaunchedEffect(lessonOpen, lessonPosition) {
+    LaunchedEffect(lessonOpen, lessonPosition, reviewPosition) {
         if (lessonOpen) pathListState.scrollToItem(0)
     }
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
@@ -119,10 +122,17 @@ fun HomeScreen(
         selectedActivity = null
         selectedVerse = null
         lessonOpen = false
+        unitReviewOpen = false
+        reviewPosition = null
+    }
+    fun closeLesson() {
+        lessonOpen = false
+        reviewPosition = null
     }
     androidx.activity.compose.BackHandler(selected != null || section != "home" || lessonOpen) {
         when {
-            lessonOpen -> lessonOpen = false
+            lessonOpen -> closeLesson()
+            unitReviewOpen -> unitReviewOpen = false
             selected != null -> closeDetail()
             section == "sources" -> section = "library"
             else -> section = "home"
@@ -136,6 +146,7 @@ fun HomeScreen(
             LazyColumn(
                 state = when {
                     lessonOpen -> pathListState
+                    unitReviewOpen -> reviewListState
                     detail != null -> detailListState
                     section == "home" && query.isNotBlank() -> searchListState
                     else -> browseListState
@@ -146,11 +157,16 @@ fun HomeScreen(
             ) {
                 if (detail != null && lessonOpen) {
                     val path = model.content.paths.getValue(detail.id)
-                    val index = path.indexOfFirst { it.id == lessonPosition }.coerceAtLeast(0)
+                    val position = if (unitReviewOpen) reviewPosition else lessonPosition
+                    val index = path.indexOfFirst { it.id == position }.coerceAtLeast(0)
+                    fun moveTo(step: LessonStep) {
+                        if (unitReviewOpen) reviewPosition = step.id
+                        else model.saveLessonPosition(detail.id, step)
+                    }
                     val step = path[index]
                     item(key = "lesson-heading") {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { lessonOpen = false }) { Text(stringResource(R.string.back)) }
+                            TextButton(onClick = ::closeLesson) { Text(stringResource(R.string.back)) }
                             if (path.all(model::isCompleted)) {
                                 Text(stringResource(R.string.lesson_all_done),
                                     style = MaterialTheme.typography.titleMedium,
@@ -191,18 +207,53 @@ fun HomeScreen(
                     item(key = "lesson-controls") {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (index > 0) {
-                                OutlinedButton(onClick = { model.saveLessonPosition(detail.id, path[index - 1]) },
+                                OutlinedButton(onClick = { moveTo(path[index - 1]) },
                                     modifier = Modifier.fillMaxWidth()) {
                                     Text(stringResource(R.string.previous))
                                 }
                             }
                             if (index + 1 < path.size) {
-                                Button(onClick = { model.saveLessonPosition(detail.id, path[index + 1]) },
+                                Button(onClick = { moveTo(path[index + 1]) },
                                     modifier = Modifier.fillMaxWidth()) {
                                     Text(stringResource(R.string.next))
                                 }
                             }
-                            TextButton(onClick = { lessonOpen = false }) { Text(stringResource(detail.title)) }
+                            TextButton(onClick = ::closeLesson) {
+                                Text(stringResource(if (unitReviewOpen) R.string.unit_review else detail.title))
+                            }
+                        }
+                    }
+                } else if (detail != null && unitReviewOpen) {
+                    val path = model.content.paths.getValue(detail.id)
+                    item(key = "review-heading") {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = { unitReviewOpen = false }) {
+                                Text(stringResource(R.string.back))
+                            }
+                            PageTitle(stringResource(R.string.unit_review))
+                            Text(titles.getValue(detail))
+                            UnitProgress(path.count(model::isCompleted), path.size)
+                        }
+                    }
+                    items(path.size, key = { path[it].id }) { index ->
+                        val step = path[index]
+                        val label = when (step) {
+                            is LessonStep.Activity -> activities.getValue(detail.id).first { it.id == step.id }.title
+                            is LessonStep.Reading -> step.references.joinToString()
+                            is LessonStep.Assessment -> stringResource(R.string.unit_assessment)
+                        }
+                        val status = stringResource(
+                            if (model.isCompleted(step)) R.string.step_complete else R.string.step_incomplete
+                        )
+                        OutlinedButton(onClick = {
+                            reviewPosition = step.id
+                            lessonOpen = true
+                        }, modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.lesson_step, index + 1, path.size))
+                                Text(label)
+                                Text(status, style = MaterialTheme.typography.bodyMedium)
+                            }
                         }
                     }
                 } else if (detail != null) {
@@ -246,7 +297,11 @@ fun HomeScreen(
                                 Spacer(Modifier.width(4.dp))
                                 Text(stringResource(if (cursor == null) R.string.lesson_start else R.string.lesson_resume))
                             }
-                            Text(stringResource(R.string.lesson_progress, path.count(model::isCompleted), path.size))
+                            UnitProgress(path.count(model::isCompleted), path.size)
+                            OutlinedButton(onClick = { unitReviewOpen = true },
+                                modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.unit_review))
+                            }
                             Text(stringResource(R.string.unit_outline, lessons.size, verses.size))
                             lessons.forEach { LearningActivityCard(it, model, language) }
 
@@ -396,7 +451,7 @@ fun HomeScreen(
                                 if (section == "progress") {
                                     Text(stringResource(R.string.activity_progress, activityCounts.getValue(module.id), activities.getValue(module.id).size))
                                     val path = model.content.paths.getValue(module.id)
-                                    Text(stringResource(R.string.lesson_progress, path.count(model::isCompleted), path.size))
+                                    UnitProgress(path.count(model::isCompleted), path.size)
                                     if (module.id in model.goals) GoalCompletion(module.id in model.finished) {
                                         model.toggleFinished(module.id)
                                     }
@@ -649,4 +704,15 @@ private fun CompletionCheckbox(label: Int, done: Boolean, change: () -> Unit) {
         Icon(if(checked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,null)
         Spacer(Modifier.width(8.dp));Text(stringResource(if(checked) R.string.remove_favorite else R.string.add_favorite))
     }
+}
+
+@Composable
+private fun UnitProgress(completed: Int, total: Int) {
+    Text(
+        stringResource(
+            if (completed == total) R.string.unit_complete else R.string.lesson_progress,
+            completed, total
+        ),
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    )
 }

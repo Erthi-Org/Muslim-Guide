@@ -135,4 +135,9 @@
  <string name="guide_contact_address">admin@erthi.org</string>
  <string name="guide_navigation">Navigation</string>
  <string name="unit_outline">Activités %1$d · Versets %2$d</string>
+ <string name="unit_review">Révision de l’unité</string>
+ <string name="step_complete">Terminé</string>
+ <string name="step_incomplete">À terminer</string>
+ <string name="unit_complete">Unité terminée (%1$d sur %2$d)</string>
+ <string name="unit_assessment">Évaluation</string>
 </resources>

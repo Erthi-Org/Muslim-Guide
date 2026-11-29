@@ -127,6 +127,26 @@ assert linked_assessments == assessment_ids
 assert set(all_references) == verses and len(all_references) == len(verses)
 print('Lesson schema, stable activity IDs and exact Quran reference coverage: PASS')
 
+curriculum_path = r / 'docs/review/curriculum.json'
+curriculum = json.loads(curriculum_path.read_text())
+assert curriculum['schema'] == 1
+assert [unit['id'] for unit in curriculum['units']] == module_id_list
+assert all((r / path).is_file() for path in curriculum['sources'].values())
+review_tracks = {'scholarly', 'linguistic', 'rights', 'accessibility', 'childSuitability'}
+for unit in curriculum['units']:
+    module_id = unit['id']
+    assert unit['existingLessonSteps'] == [step['id'] for step in catalog['modules'][module_id]]
+    assert set(unit['suggestedPrerequisites']) <= module_ids - {module_id}
+    for field in ('title', 'introduction', 'objective', 'reviewActivity'):
+        assert unit[field].keys() == {'ar', 'en'} and all(text.strip() for text in unit[field].values())
+    assert unit['review'].keys() == review_tracks
+    assert all(status == 'pending' for status in unit['review'].values())
+    assert unit['topicIntake'] and all(
+        item['titleAr'].strip() and item['state'] == 'source-and-rights-needed' for item in unit['topicIntake']
+    )
+print('Draft curriculum: ordered coverage of all 11 modules and existing lesson steps')
+
+
 pack_registry = json.loads((assets / 'approved-content-packs.json').read_text())
 assert pack_registry['schema'] == 1
 assert set(pack_registry) == {'schema', 'packs'}

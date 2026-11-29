@@ -73,6 +73,12 @@ class LessonPathTest {
         waitForText(step2Text)
         rule.onNodeWithText(step2Text).assertExists()
         rule.onNodeWithText("2:43").assertExists()
+        val exactText = rule.activity.assets.open("quran/dua-uthmani-1.1.txt")
+            .bufferedReader().useLines { lines ->
+                lines.first { it.startsWith("2|43|") }.split('|', limit = 3)[2]
+            }
+        scrollTo(exactText)
+        rule.onNodeWithText(exactText).assertExists()
         scrollTo("Tanzil Project · https://tanzil.net")
         rule.onNodeWithText("Tanzil Project · https://tanzil.net").assertExists()
         scrollTo(next)
@@ -173,5 +179,51 @@ class LessonPathTest {
         val allDone = rule.activity.getString(R.string.lesson_all_done)
         scrollTo(allDone)
         rule.onNodeWithText(allDone).assertExists()
+        scrollTo(prayerTitle)
+        rule.onNodeWithText(prayerTitle).performClick()
+        val unitComplete = rule.activity.getString(R.string.unit_complete, 3, 3)
+        scrollTo(unitComplete)
+        rule.onNodeWithText(unitComplete).assertExists()
     }
+
+    @Test fun unitReviewOpensEarlierStepWithoutChangingResumePosition() {
+        waitReady()
+        rule.onNodeWithText(rule.activity.getString(R.string.library)).performClick()
+        val prayer = rule.activity.getString(R.string.learn_prayer)
+        scrollTo(prayer)
+        rule.onNodeWithText(prayer).performClick()
+
+        fun clickText(text: String) {
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text) and hasClickAction())
+            rule.onNode(hasText(text) and hasClickAction()).assertIsDisplayed().performClick()
+        }
+
+        val start = rule.activity.getString(R.string.lesson_start)
+        val next = rule.activity.getString(R.string.next)
+        clickText(start)
+        waitForText(rule.activity.getString(R.string.lesson_step, 1, 3))
+        clickText(next)
+        waitForText(rule.activity.getString(R.string.lesson_step, 2, 3))
+        clickText(next)
+        waitForText(rule.activity.getString(R.string.lesson_step, 3, 3))
+        clickText(rule.activity.getString(R.string.back))
+
+        val review = rule.activity.getString(R.string.unit_review)
+        clickText(review)
+        val reference = "2:43"
+        val incomplete = rule.activity.getString(R.string.step_incomplete)
+        rule.onNode(hasText(reference) and hasText(incomplete) and hasClickAction()).performClick()
+        val readingFinished = rule.activity.getString(R.string.reading_finished)
+        scrollTo(readingFinished)
+        rule.onNodeWithText(readingFinished).assertIsOff().performClick().assertIsOn()
+        clickText(rule.activity.getString(R.string.back))
+        val completed = rule.activity.getString(R.string.step_complete)
+        rule.onNode(hasText(reference) and hasText(completed) and hasClickAction()).assertIsDisplayed()
+        captureGuideScreen("prayer-unit-review")
+        clickText(rule.activity.getString(R.string.back))
+
+        clickText(rule.activity.getString(R.string.lesson_resume))
+        waitForText(rule.activity.getString(R.string.lesson_step, 3, 3))
+    }
+
 }

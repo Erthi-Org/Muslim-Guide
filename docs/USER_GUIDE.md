@@ -1,0 +1,31 @@
+# دليل المستخدم | User guide
+
+## العربية
+
+**التثبيت.** نزّل APK الاختباري من وظيفة البناء الناجحة للمراجعة المطلوبة في GitHub Actions. طابق بصمة SHA-256 في `SHA256SUMS` قبل التثبيت. يتطلب التطبيق Android 8.0 أو أحدث. استخدم النسخة الاختبارية على جهاز اختبار.
+
+**التعلّم.** افتح وحدة من الرئيسية أو المكتبة. اضغط «ابدأ الدرس» واتبع الخطوات بالترتيب. سجّل إنجاز القراءة والنشاط باستخدام خانات الاختيار. اختر «مراجعة الوحدة» لرؤية حالة كل خطوة والعودة إليها مع الاحتفاظ بموضع الاستئناف. يعرض «التقدّم» إنجاز الخطوات والأنشطة والأهداف. اعثر على الوحدات والأنشطة والآيات من البحث. تحفظ المفضلة الوحدات والعلامات التي تضيفها إلى الآيات.
+
+**الأسرة والمعلّم.** اختر نشاطًا قصيرًا يناسب المتعلم وناقش ما فهمه منه. راجع صفحة المصادر لمعرفة أصل النصوص وحالة المراجعة. تابع الإنجاز على الجهاز مع المتعلم واحفظ ملفات النسخ الاحتياطي بعيدًا عن الأجهزة المشتركة وأماكن التخزين العامة. يعرض التطبيق الأنشطة بالعربية أو الإنجليزية بحسب لغة العرض المتاحة.
+
+**الإتاحة.** فعّل TalkBack أو كبّر الخط من إعدادات Android. افتح المزيد في التطبيق لاختيار اللغة والمظهر والتباين. تنقّل بين العناوين والأزرار وخانات الاختيار بإيماءات TalkBack. عند تكبير الخط، استخدم زر التنقّل لفتح قائمة الوجهات. دوّن اسم الشاشة والخطوة والجهاز عند الإبلاغ عن صعوبة في الوصول.
+
+**الخصوصية والملفات.** افتح «التقدّم ← بيانات التعلّم» لتصدير نسخة JSON أو استعادتها. اختر الملف في منتقي مستندات Android. راجع عملية الاستبدال قبل التأكيد. يمحو تأكيد الحذف بيانات التعلّم داخل التطبيق. احذف النسخ التي صدّرتها من موضع حفظها عند الحاجة. تتبع اللغة والمظهر إعدادات الجهاز والتطبيق. توجد صفحة الخصوصية والمساعدة وحول التطبيق في «المزيد».
+
+**المصادر والحزم.** تعرض «المكتبة ← المصادر» بيانات Tanzil وإرثي والتراخيص. تتيح «حزم المحتوى» تثبيت حزم يقرّها سجل التطبيق. سجل هذه النسخة الاختبارية فارغ.
+
+## English
+
+**Installation.** Download the test APK from the successful GitHub Actions build for the revision you are evaluating. Match its SHA-256 against `SHA256SUMS` before installation. The app requires Android 8.0 or newer. Use a test device.
+
+**Learning.** Open a unit from Home or Library and choose **Start lesson**. Use the checkboxes to record completed readings and activities. **Unit review** shows the state of each step and reopens it while keeping your resume position. **Progress** lists finished steps, activities and goals. Use Search to find units, activities or verses. Favorites contains saved units and verse bookmarks.
+
+**Families and teachers.** Pick a short activity that suits the learner and discuss what they understood. Check **Library → Sources** for provenance and review status. Track progress with the learner on the device and keep backups out of shared storage. Activities are available in Arabic or English depending on the display language.
+
+**Accessibility.** Turn on TalkBack or change the system font size in Android settings. Open **More** to select app language, appearance or high contrast. Use TalkBack gestures to move through headings, buttons and checkboxes. At large font sizes use the navigation button to open the destination list. Include the screen, step and device when reporting an accessibility issue.
+
+**Privacy and files.** Open **Progress → Learning data** to export or restore a JSON backup through Android's document picker. Review the replacement prompt before confirming. Confirmed deletion clears learning data inside the app. Remove any exported copies from their storage locations as needed. Language and appearance follow the settings on each device. Open **More** for Privacy, Help and About.
+
+**Sources and packs.** Open **Library → Sources** for Tanzil and Erthi notices and licenses. **Content packs** installs bundles allowed by the app registry. The test build currently has an empty approval registry.
+
+For bilingual reporting and the planned physical-device scenarios, use the [accessibility worksheet](ACCESSIBILITY.md) and [acceptance packet](HUMAN_ACCEPTANCE.md). For build, tests and contributions, see the [repository guide](../README.md), [test plan](TEST_PLAN.md) and [contribution guide](../CONTRIBUTING.md).

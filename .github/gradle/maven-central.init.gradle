@@ -1,0 +1,16 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+// This also applies to the original Debug v1 worktree used for the upgrade test.
+gradle.settingsEvaluated { settings ->
+    def repositories = [
+        settings.pluginManagement.repositories,
+        settings.dependencyResolutionManagement.repositories
+    ]
+    repositories.each { handler ->
+        handler.withType(MavenArtifactRepository).each { repository ->
+            if (repository.url.toString().replaceFirst('/$', '') == 'https://repo.maven.apache.org/maven2') {
+                repository.url = 'https://repo1.maven.org/maven2'
+            }
+        }
+    }
+}

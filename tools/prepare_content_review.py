@@ -18,7 +18,10 @@ def write_archive(destination, evidence):
         for name in ("NOTICE.md", "LICENSE", "docs/CONTENT_REGISTRY.json", "docs/CONTENT_POLICY.md",
                      "docs/CONTENT_REVIEW.md", "docs/CONTENT_PACKS.md", "docs/FEATURE_PARITY.md",
                      "docs/HUMAN_ACCEPTANCE.md", "docs/RELEASE_CHECKLIST.md",
-                     "docs/DEPENDENCIES.md", "docs/DEBUG_RUNTIME_PINS.tsv")
+                     "docs/DEPENDENCIES.md", "docs/DEBUG_RUNTIME_PINS.tsv",
+                     "docs/DEVELOPMENT_LOG.md", "docs/USER_GUIDE.md",
+                     "docs/review/README.md", "docs/review/curriculum.json",
+                     "docs/review/item-decision.md")
     }
     for entry in registry["entries"]:
         content = (ROOT / entry["path"]).read_bytes()
@@ -43,6 +46,10 @@ def write_archive(destination, evidence):
         f"Emulator evidence included: {'yes' if evidence else 'no'}\n"
         "Scholarly, linguistic, rights and physical-device acceptance: pending\n"
         "Use docs/CONTENT_REVIEW.md and docs/CONTENT_REGISTRY.json to start review.\n"
+    ).encode()
+    files["SHA256SUMS"] = "".join(
+        f"{hashlib.sha256(content).hexdigest()}  {name}\n"
+        for name, content in sorted(files.items())
     ).encode()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
