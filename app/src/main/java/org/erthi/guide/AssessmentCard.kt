@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -61,7 +62,8 @@ internal fun AssessmentCard(
         } else {
             repeat(question.answerCount) { index ->
                 Column(Modifier.selectableGroup()) {
-                    question.matchingPrompts.getOrNull(index)?.let { prompt ->
+                    val matchingPrompt = question.matchingPrompts.getOrNull(index)
+                    matchingPrompt?.let { prompt ->
                         Text(prompt, style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.semantics { heading() })
                     }
@@ -70,7 +72,10 @@ internal fun AssessmentCard(
                         val available = result == null && (selected || option.id !in answers)
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             .selectable(selected = selected, enabled = available, role = Role.RadioButton,
-                                onClick = { answers = ArrayList(answers).apply { set(index, option.id) } }),
+                                onClick = { answers = ArrayList(answers).apply { set(index, option.id) } })
+                            .semantics {
+                                if (matchingPrompt != null) contentDescription = "$matchingPrompt, ${option.text}"
+                            },
                             verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(selected = selected, onClick = null, enabled = available)
                             Text(option.text)

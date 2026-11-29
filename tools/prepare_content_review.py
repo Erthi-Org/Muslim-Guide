@@ -31,7 +31,7 @@ def write_archive(destination, evidence):
             captures = evidence / f"instrumentation-API-{api}" / "screenshots"
             if (captures / "TESTED_COMMIT").read_text().strip() != revision:
                 raise ValueError(f"API {api} screenshots do not match {revision}")
-            images = sorted(captures.glob("*.png"))
+            images = sorted(image for image in captures.glob("*.png") if not image.stem.endswith("-synthetic"))
             if not images:
                 raise ValueError(f"API {api} screenshots are missing")
             for image in images:

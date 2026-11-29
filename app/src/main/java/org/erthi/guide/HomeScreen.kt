@@ -349,7 +349,8 @@ fun HomeScreen(
                         }
                     }
                     if (visible.isEmpty() && activityMatches.isEmpty() && verseMatches.isEmpty()) item {
-                        Text(stringResource(R.string.no_search_results), color = MaterialTheme.colorScheme.onSurface)
+                        Text(stringResource(R.string.no_search_results), color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                 } else if (section == "sources") {
                     item(key = "sources") {

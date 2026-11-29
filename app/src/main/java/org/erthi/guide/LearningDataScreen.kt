@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -29,8 +30,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private const val MAX_BACKUP_BYTES = 32 * 1024
-
 @Composable
 internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
     val resolver = LocalContext.current.contentResolver
@@ -38,7 +37,7 @@ internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<Int?>(null) }
     var pendingImport by remember { mutableStateOf<LearningProgress?>(null) }
-    var confirmDeletion by remember { mutableStateOf(false) }
+    var confirmDeletion by rememberSaveable { mutableStateOf(false) }
 
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
@@ -72,10 +71,7 @@ internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
             scope.launch {
                 try {
                     pendingImport = withContext(Dispatchers.IO) {
-                        val text = requireNotNull(resolver.openInputStream(uri)).use {
-                            it.readBounded(MAX_BACKUP_BYTES).decodeToString(throwOnInvalidSequence = true)
-                        }
-                        LearningProgress.fromBackup(text, model.content.paths)
+                        readLearningBackup(requireNotNull(resolver.openInputStream(uri)), model.content.paths)
                     }
                 } catch (error: kotlinx.coroutines.CancellationException) {
                     throw error
@@ -124,6 +120,7 @@ internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
             confirmDeletion = false
         }
         AlertDialog(onDismissRequest = ::dismiss,
+            title = { Text(stringResource(if (deleting) R.string.learning_delete else R.string.backup_replace)) },
             text = { Text(stringResource(if (deleting) R.string.learning_delete_confirm else R.string.backup_replace_confirm)) },
             dismissButton = { TextButton(onClick = ::dismiss) { Text(stringResource(R.string.back)) } },
             confirmButton = {

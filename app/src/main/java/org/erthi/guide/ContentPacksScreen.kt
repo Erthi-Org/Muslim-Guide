@@ -36,8 +36,14 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun ContentPacksScreen(model: GuideModel, back: () -> Unit) {
     val context = LocalContext.current.applicationContext
-    val scope = rememberCoroutineScope()
     val store = remember(context, model) { ContentPackStore.create(context, model.content.paths.keys) }
+    ContentPacksScreen(store, back)
+}
+
+@Composable
+internal fun ContentPacksScreen(store: ContentPackStore, back: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var packs by remember { mutableStateOf<List<ContentPack>>(emptyList()) }
     var removePack by remember { mutableStateOf<ContentPack?>(null) }
     var busy by remember { mutableStateOf(true) }

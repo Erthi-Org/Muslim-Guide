@@ -1,7 +1,7 @@
 package org.erthi.guide
 
 import android.content.Context
-import android.util.AtomicFile
+import androidx.core.util.AtomicFile
 import java.io.File
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
@@ -89,16 +89,7 @@ internal class ContentPackStore(
         val current = load(pack.id)
         require(current == null || pack.version > current.version) { "The pack is already current or older" }
         check(directory.isDirectory || directory.mkdirs())
-        val storage = file(pack.id)
-        val output = storage.startWrite()
-        try {
-            output.write(bytes)
-            output.fd.sync()
-            storage.finishWrite(output)
-        } catch (error: Exception) {
-            storage.failWrite(output)
-            throw error
-        }
+        file(pack.id).writeSnapshot(bytes)
         checkNotNull(load(pack.id)).also { check(it.version == pack.version) }
     }
 

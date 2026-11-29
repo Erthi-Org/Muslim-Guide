@@ -1,6 +1,9 @@
 package org.erthi.guide
 
 import android.app.Application
+import androidx.core.util.AtomicFile
+import java.io.File
+import org.junit.Assert.assertFalse
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -44,10 +47,63 @@ class LearningProgressTest {
         assertTrue(preferences.edit().clear()
             .putStringSet("favorites", setOf("prayer"))
             .putStringSet("completed-activities", setOf("prayer:0")).commit())
-        val store = LearningProgressStore(preferences)
-        assertEquals(LearningProgress(favorites = setOf("prayer"), completedActivities = setOf("prayer:0")),
-            store.load(paths))
-        assertTrue(store.save(LearningProgress(), paths.keys))
+        val snapshot = AtomicFile(File(app.cacheDir, "progress-store-test.json")).apply { delete() }
+        val store = LearningProgressStore(app, snapshot, "progress-store-test")
+        val original = LearningProgress(favorites = setOf("prayer"), completedActivities = setOf("prayer:0"))
+        assertEquals(original, store.load(paths))
+        assertTrue(store.save(original.copy(bookmarks = setOf("2:43")), paths))
+        assertTrue(app.getSharedPreferences("progress-store-test", 0).all.isEmpty())
+        assertTrue(store.save(LearningProgress(), paths))
         assertEquals(LearningProgress(), store.load(paths))
+        snapshot.delete()
+    }
+
+    @Test fun failedDiskWriteLeavesLastCommittedProgressAndCanBeRetried() {
+        val base = File(app.cacheDir, "progress-failure-test.json")
+        val storage = AtomicFile(base).apply { delete() }
+        val store = LearningProgressStore(app, storage, "progress-failure-legacy")
+        val original = LearningProgress(favorites = setOf("prayer"))
+        val replacement = LearningProgress(bookmarks = setOf("2:43"))
+        assertTrue(store.save(original, paths))
+        val staging = File("${base.path}.new")
+        assertTrue(staging.mkdir())
+        File(staging, "occupied").writeText("fixture")
+        try {
+            val model = GuideModel(app, store)
+            assertFalse(model.replaceProgress(replacement))
+            assertTrue(model.saveError)
+            assertEquals(original, model.progress)
+            assertEquals(original, store.load(paths))
+        } finally {
+            staging.deleteRecursively()
+        }
+        assertTrue(store.save(replacement, paths))
+        assertEquals(replacement, store.load(paths))
+        storage.delete()
+    }
+
+    @Test fun importRejectsOversizedInvalidUtf8AndTruncatedDocuments() {
+        for (bytes in listOf(
+            ByteArray(MAX_BACKUP_BYTES + 1),
+            byteArrayOf(0xc3.toByte(), 0x28),
+            LearningProgress().toBackup().dropLast(1).encodeToByteArray()
+        )) {
+            assertTrue(runCatching { readLearningBackup(bytes.inputStream(), paths) }.isFailure)
+        }
+        val text = LearningProgress().toBackup()
+        val atLimit = (text + " ".repeat(MAX_BACKUP_BYTES - text.length)).encodeToByteArray()
+        assertEquals(LearningProgress(), readLearningBackup(atLimit.inputStream(), paths))
+    }
+
+    @Test fun syntheticAssessmentPassSurvivesStorageAndBackup() {
+        val assessment = LessonStep.Assessment("prayer:fixture-quiz", emptySet())
+        val testPaths = paths + ("prayer" to (paths.getValue("prayer") + assessment))
+        val snapshot = AtomicFile(File(app.cacheDir, "progress-quiz-test.json")).apply { delete() }
+        val store = LearningProgressStore(app, snapshot, "progress-quiz-test")
+        val progress = LearningProgress(passedAssessments = setOf(assessment.id))
+        assertTrue(store.save(progress, testPaths))
+        assertEquals(progress, store.load(testPaths))
+        assertEquals(progress, readLearningBackup(progress.toBackup().byteInputStream(), testPaths))
+        snapshot.delete()
     }
 }

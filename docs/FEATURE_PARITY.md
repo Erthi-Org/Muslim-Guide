@@ -31,7 +31,7 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-001 | P0 | Audit repository, branches, manifests, source, dependencies and tests | Implemented | DEVELOPMENT_LOG; ARCHITECTURE | Git inspection | Integration audit |
 | MG-002 | P0 | Freeze requirement scope and publish development evidence | Implemented | FEATURE_PARITY; DEVELOPMENT_LOG | Document review | Integration audit |
-| MG-003 | P1 | Integrate foundation, PR #7 and reusable later APK tooling | Implemented | Git tree; PR #8 | Android CI pending | 5e254d2 / local or PR |
+| MG-003 | P1 | Integrate foundation, PR #7 and reusable later APK tooling | Implemented | Git tree; PR #8 | Integration present; build and emulator suites passed | a461ffb / run 46210714712 |
 | MG-004 | P1 | Keep cloud AI workflows outside application integration | Implemented | Git tree | Branch comparison | 5e254d2 / local or PR |
 | MG-005 | P2 | Kotlin, Material 3, Compose, ViewModels and offline startup | Verified | MainActivity; HomeScreen | Build and connected suites | Baseline / see below |
 | MG-006 | P2 | Separate UI, content repository, domain and local persistence | Implemented | GuideModel; GuideContentRepository; LearningProgressStore | ViewModel, content, storage and Compose separated; final integration evidence pending | Integration PR #8 |
@@ -67,7 +67,7 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | MG-026 | P8 | Define learning paths, prerequisites and objectives | Partial | GuideContentRepository; HomeScreen | Paths and prerequisites implemented; full per-unit objectives and pedagogy pending | Integration PR #8 |
 | MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Verified | GuideModel; LearningProgress | Separate persisted activity, reading and goal state, plus assessed pass semantics | 3e48399 / run 46209725162 |
 | MG-028 | P8 | Implement multiple choice and true/false | Verified | AssessmentQuestion; AssessmentCard | Synthetic choice/true-false grading plus Compose retry case | 3e48399 / run 46209725162 |
-| MG-029 | P8 | Implement matching and ordering | Implemented | AssessmentQuestion; AssessmentCard | Matching and ordering, with synthetic evaluator tests | Integration PR #8 |
+| MG-029 | P8 | Implement matching and ordering | Implemented | AssessmentQuestion; AssessmentCard | Four-format Compose tests include incomplete, wrong, correct and retry paths; continuation CI pending | PR #8 continuation |
 | MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Partial | AssessmentCard; CONTENT_POLICY | Feedback and retry implemented; reviewed items and review sessions pending | Integration PR #8 |
 | MG-031 | P8 | Track personal goals and activity completion independently | Verified | GuideModel; HomeScreen | Navigation and restart suites | Baseline / see below |
 | MG-032 | P9 | Use accessible, short activities and local child-friendly learning | Partial | HomeScreen; privacy | Existing local activity UI | Baseline / see below |
@@ -79,7 +79,7 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | MG-038 | P11 | Provide search filters and categories | Verified | HomeScreen | Verse filter Compose semantics exercised on both APIs | 9e90e6e / run 46208769230 |
 | MG-039 | P11 | Navigate from search results and maintain an offline source library | Verified | HomeScreen; VisualEvidenceTest | Direct verse result and source page inspected, including English and Arabic at 200% | 3e48399 / run 46209725162 |
 | MG-040 | P11 | Maintain offline module favorites | Verified | HomeScreen; GuideModel | Navigation and process restart suites | Baseline / see below |
-| MG-041 | P11 | Maintain separate bookmarks and last reading location | Implemented | GuideModel; HomeScreen | Bookmarks persisted and available in Favorites; dedicated UI case pending | 9e90e6e / run 46208769230 |
+| MG-041 | P11 | Maintain separate bookmarks and last reading location | Implemented | GuideModel; HomeScreen | Bookmark reopening and removal after Activity recreation; continuation CI pending | PR #8 continuation |
 
 ## Local state and media
 
@@ -87,15 +87,15 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-042 | P12 | Define pack ID, version, languages, coverage and compatibility | Verified | ContentPackVerifier; approved-content-packs.json | Schema and compatibility verified with synthetic fixture | 3e48399 / run 46209725162 |
 | MG-043 | P12 | Validate file list, digests, licensing and trustworthy approval | Verified | ContentPackVerifier; CONTENT_PACKS | Pack pin and declared digest checked and invalid fixtures rejected | 3e48399 / run 46209725162 |
-| MG-044 | P12 | Use document picker to install, update, remove and recover a content pack | Implemented | ContentPacksScreen; ContentPackStore | Document picker and atomic install/update/removal; runtime tests pending | Integration PR #8 |
+| MG-044 | P12 | Use document picker to install, update, remove and recover a content pack | Implemented | ContentPacksScreen; ContentPackStore | Document result contract, valid update, error, removal and write rollback cases; continuation CI pending | PR #8 continuation |
 | MG-045 | P13 | Render licensed inline images and illustrate modules | Partial | HomeScreen; NOTICE | Dashboard art present; lesson media and rights review pending | Baseline / see below |
 | MG-046 | P13 | Confirm media rights and audio scope | Blocked | NOTICE; CONTENT_REVIEW | Rights and editorial review pending | Human or owner |
 | MG-047 | P13 | Support accessible playback, pause, speed, repeat and audio focus if adopted | Missing | Media services | Pending scope and device tests | — |
 | MG-048 | P14 | Persist favorites, goals and activity completion through restart | Verified | GuideModel; ProcessRestartTest | Existing favorites, goals and activity state survived baseline CI | Baseline / see below |
-| MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; LearningProgressStore | Reading, cursor, bookmarks and settings persist; quiz state pending | Integration PR #8 |
-| MG-050 | P14 | Import/export local versioned learning progress and optional backup | Implemented | LearningDataScreen; LearningProgress | Document picker and versioned validated backup; connected evidence pending | Integration PR #8 |
-| MG-051 | P14 | Migrate and validate progress, survive write failure and confirm deletion | Partial | LearningProgressStore; LearningDataScreen | Legacy keys, validation and confirmed deletion; fault-injection pending | Integration PR #8 |
-| MG-052 | P14 | Test rotation, locale, process death and app upgrades | Partial | Android test suites | Rotation and restart covered; upgrade pending | Baseline / see below |
+| MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; LearningProgressStore | Private snapshot, cursor, reading, bookmarks and fixture quiz persistence; settings kept per device; continuation CI pending | PR #8 continuation |
+| MG-050 | P14 | Import/export local versioned learning progress and optional backup | Implemented | LearningDataScreen; LearningProgress | Document result contracts with fixture files, restore confirmation and malformed input; continuation CI pending | PR #8 continuation |
+| MG-051 | P14 | Migrate and validate progress, survive write failure and confirm deletion | Partial | LearningProgressStore; LearningDataScreen | Atomic migration, write failure, retry, confirmation and deletion cases; continuation CI pending | PR #8 continuation |
+| MG-052 | P14 | Test rotation, locale, process death and app upgrades | Partial | Android test suites | Rotation, locale and restart coverage extended with real Debug APK upgrade; continuation CI pending | PR #8 continuation |
 
 ## Accessibility, language and interface
 
@@ -103,7 +103,7 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-053 | P15 | Expose semantics, labels, focus order and status announcements | Partial | HomeScreen; MainActivity | Compose checks cover some state | Baseline / see below |
 | MG-054 | P15 | Ensure accessible navigation, search and assessment controls | Partial | HomeScreen; ACCESSIBILITY | Navigation and search connected tests; assessment missing | Baseline / see below |
-| MG-055 | P15 | Provide high contrast, target sizes and 200% text | Partial | MainActivity; HomeScreen | Contrast and dashboard theme tests; 200% pending | Baseline / see below |
+| MG-055 | P15 | Provide high contrast, target sizes and 200% text | Partial | MainActivity; HomeScreen | Prior API 35 200% captures in Arabic/dark and English/light; tablet and physical contrast pending | a461ffb / run 46210714712 |
 | MG-056 | P15 | Exercise RTL/LTR, portrait/landscape, keyboard and media alternatives | Partial | Resources; Android suites | RTL and orientation cases; keyboard/media pending | Baseline / see below |
 | MG-057 | P15 | Conduct TalkBack acceptance on real devices with blind and low-vision users | Blocked | ACCESSIBILITY | Human sessions pending | Human or owner |
 | MG-058 | P16 | Maintain eight nonempty matching resource sets with compatible format arguments | Verified | values resources; verify_foundation.py | Static locale audit | Baseline / see below |
@@ -120,14 +120,14 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | --- | --- | --- | --- | --- | --- | --- |
 | MG-065 | P18 | Use no sensitive permissions, accounts, analytics or cloud backup | Verified | Manifest; PRIVACY; FoundationUiTest | APK and Android permission checks | Baseline / see below |
 | MG-066 | P18 | Audit exported components, private data, logging and dependency security | Partial | Manifest; SECURITY; DEPENDENCIES | Manifest inspected; full dependency audit pending | Integration audit |
-| MG-067 | P18 | Validate import, deletion and shared-device privacy controls | Missing | Local persistence and import | Pending features and regression tests | — |
+| MG-067 | P18 | Validate import, deletion and shared-device privacy controls | Partial | Local persistence and import | Import and confirmed deletion regression tests added; physical shared-device review pending | PR #8 continuation |
 | MG-068 | P19 | Keep minimum API 26 and targeted API 35 coverage | Verified | Gradle; Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-069 | P19 | Measure startup, modules, search, resource use and APK size reproducibly | Partial | measure_emulator_startup.sh; Android workflow | Cold-start samples and Debug APK artifact; additional metrics pending | Integration PR #8 |
 | MG-070 | P19 | Measure long sessions, low-end devices, ANR and memory on real devices | Blocked | Performance evidence | Physical devices pending | Human or owner |
 | MG-071 | P20 | Run JVM, lint, instrumentation and process restart checks on baseline | Verified | Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-072 | P20 | Cover semantics, Quran integrity, activity persistence, search and locale regression | Partial | Android and Python suites | Existing suites cover subsets | 5e254d2 / local or PR |
-| MG-073 | P20 | Add engine, import, packs, upgrades, storage failure and performance tests | Missing | Test suites; TEST_PLAN | Pending features and matrix | — |
-| MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Partial | Android suites | Orientation and locale cases; sizes/font pending | Baseline / see below |
+| MG-073 | P20 | Add engine, import, packs, upgrades, storage failure and performance tests | Partial | Test suites; TEST_PLAN | Engine, import, pack, upgrade and fault regression suites added; performance coverage pending | PR #8 continuation |
+| MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Partial | Android suites | Baseline RTL/LTR API 35 captures at 200% and connected rotation; broader tablet matrix pending | a461ffb / run 46210714712 |
 
 ## Rights, review and release
 

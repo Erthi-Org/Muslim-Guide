@@ -24,4 +24,20 @@ run_phase() {
   test -z "$(adb shell pidof "$package" || true)"
   echo "Confirmed app process is absent after force-stop"
   run_phase verify
+
+  adb shell am instrument -w -e class "$test_class" -e restartPhase interrupt "$runner" > app/build/interrupted-write.txt 2>&1 &
+  interrupted=$!
+  for attempt in {1..20}; do
+    if adb shell "run-as $package sh -c 'test -f files/progress-write-staged'"; then break; fi
+    sleep 1
+  done
+  adb shell "run-as $package sh -c 'test -f files/progress-write-staged'"
+  test -n "$(adb shell pidof "$package")"
+  adb shell am force-stop "$package"
+  wait "$interrupted" || true
+  test -z "$(adb shell pidof "$package" || true)"
+  run_phase verify
+  adb shell "run-as $package sh -c 'test ! -e files/learning-progress-v1.json.new'"
+  adb shell run-as "$package" rm files/progress-write-staged
+  echo "Last committed snapshot survived a process stop during a staged write"
 } 2>&1 | tee "$report"

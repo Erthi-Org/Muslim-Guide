@@ -13,3 +13,11 @@
 Match every result to the run's tested tree. A PR run can use GitHub's synthetic merge revision. Record missing reports and screenshots as pending.
 
 CI records five emulator cold-start samples per API using `am start -W` TotalTime. Compare runner distributions conservatively. The artifact also includes the debug APK checksum and runtime SBOM. Search latency, memory pressure, ANR review and measurements on physical devices remain open.
+
+## Recovery and upgrade
+
+- API 26 and 35 exercise all four quiz formats with synthetic inputs. The catalog remains empty pending human approval.
+- The document-flow suite exercises the real AndroidX activity result contracts, file I/O, import confirmation, corruption, cancellation, export and deletion. It supplies fixture files at the OS picker boundary. Physical document-provider and shared-device behavior remain separate acceptance checks.
+- The process-stop suite starts an actual staged private-file write, force-stops the app from ADB and verifies the last committed snapshot after restart.
+- The upgrade suite builds Debug version 1 from `a461ffbeccf40747375adc385dd613322ca9cd02`, seeds its learning state, installs Debug version 2 in place with the same ephemeral key, migrates the snapshot and verifies it after a new process starts.
+- Corruption and limit tests cover bounded UTF-8 and ZIP reads, the pack root-entry allowlist, duplicate approvals/modules, incompatible updates, retry and preservation of the earlier file. The regression fixtures contain no religious content.

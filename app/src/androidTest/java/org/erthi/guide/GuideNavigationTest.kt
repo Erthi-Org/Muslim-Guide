@@ -21,6 +21,27 @@ class GuideNavigationTest {
         }
     }
 
+    @Test fun bookmarkOpensTheSavedVerseAfterActivityRecreation() {
+        val search = rule.onNode(hasSetTextAction())
+        search.performTextInput("2:43")
+        search.performImeAction()
+        scrollTo("2:43")
+        rule.onNodeWithText("2:43").performClick()
+        val bookmark = rule.activity.getString(R.string.bookmark_verse)
+        scrollTo(bookmark)
+        rule.onNodeWithText(bookmark).assertIsOff().performClick().assertIsOn()
+        rule.activityRule.scenario.recreate()
+
+        rule.onNodeWithText(rule.activity.getString(R.string.favorites)).performClick()
+        val row = hasText("2:43", substring = true) and hasClickAction()
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(row)
+        rule.onNode(row).performClick()
+        scrollTo(bookmark)
+        rule.onNodeWithText(bookmark).assertIsOn()
+        captureGuideScreen("saved-verse")
+        rule.onNodeWithText(bookmark).performClick().assertIsOff()
+    }
+
     @Test fun searchDoesNotHideFavoritesAfterReturningFromDetail() {
         rule.onNodeWithText(rule.activity.getString(R.string.app_name)).assertIsDisplayed()
         runCatching {

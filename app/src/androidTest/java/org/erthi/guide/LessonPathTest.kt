@@ -18,8 +18,10 @@ class LessonPathTest {
     val clearPrefsRule: TestRule = TestRule { base, _ ->
         object : Statement() {
             override fun evaluate() {
-                InstrumentationRegistry.getInstrumentation().targetContext
-                    .getSharedPreferences("guide-learning-v1", 0).edit().clear().commit()
+                InstrumentationRegistry.getInstrumentation().targetContext.run {
+                    deleteSharedPreferences("guide-learning-v1")
+                    androidx.core.util.AtomicFile(java.io.File(filesDir, "learning-progress-v1.json")).delete()
+                }
                 base.evaluate()
             }
         }

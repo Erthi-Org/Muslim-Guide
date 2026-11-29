@@ -1,6 +1,10 @@
 package org.erthi.guide
 
-import android.content.SharedPreferences
+import android.content.Context
+import androidx.core.util.AtomicFile
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
 import org.json.JSONArray
 import org.json.JSONObject
 import android.util.JsonReader
@@ -103,8 +107,63 @@ internal data class LearningProgress(
     }
 }
 
-internal class LearningProgressStore(private val preferences: SharedPreferences) {
-    fun load(paths: Map<String, List<LessonStep>>): LearningProgress {
+internal const val MAX_BACKUP_BYTES = 32 * 1024
+
+internal fun readLearningBackup(input: java.io.InputStream, paths: Map<String, List<LessonStep>>): LearningProgress =
+    input.use { LearningProgress.fromBackup(it.readBounded(MAX_BACKUP_BYTES).decodeToString(throwOnInvalidSequence = true), paths) }
+
+internal class LearningProgressStore(
+    private val context: Context,
+    private val file: AtomicFile = AtomicFile(File(context.filesDir, "learning-progress-v1.json")),
+    private val legacyName: String = "guide-learning-v1"
+) {
+    fun load(paths: Map<String, List<LessonStep>>): LearningProgress = synchronized(diskLock) {
+        readSnapshot(paths) ?: loadLegacy(paths)
+    }
+
+    fun save(progress: LearningProgress, paths: Map<String, List<LessonStep>>): Boolean = synchronized(diskLock) {
+        try {
+            // Preserve the old state on disk before dropping the legacy copy.
+            val legacy = loadLegacy(paths)
+            if (legacy != LearningProgress() && readSnapshot(paths) == null) {
+                writeSnapshot(legacy, paths)
+            }
+            if (!context.deleteSharedPreferences(legacyName)) return@synchronized false
+            writeSnapshot(progress, paths)
+            true
+        } catch (_: IOException) {
+            false
+        } catch (_: IllegalArgumentException) {
+            false
+        } catch (_: NoSuchElementException) {
+            false
+        }
+    }
+
+    private fun readSnapshot(paths: Map<String, List<LessonStep>>): LearningProgress? {
+        val input = try {
+            file.openRead()
+        } catch (error: FileNotFoundException) {
+            if (file.baseFile.exists()) throw error
+            return null
+        }
+        return try {
+            readLearningBackup(input, paths)
+        } catch (error: RuntimeException) {
+            throw IOException("Invalid private learning snapshot", error)
+        }
+    }
+
+    private fun writeSnapshot(progress: LearningProgress, paths: Map<String, List<LessonStep>>) {
+        val document = progress.toBackup()
+        if (LearningProgress.fromBackup(document, paths) != progress) throw IOException("Invalid learning snapshot")
+        file.writeSnapshot(document.encodeToByteArray())
+        if (readSnapshot(paths) != progress) throw IOException("Learning snapshot was not committed")
+    }
+
+    private fun loadLegacy(paths: Map<String, List<LessonStep>>): LearningProgress {
+        val preferences = context.getSharedPreferences(legacyName, Context.MODE_PRIVATE)
+        fun ids(key: String) = preferences.getStringSet(key, emptySet()).orEmpty().toSet()
         val positions = paths.mapNotNull { (moduleId, path) ->
             val id = preferences.getString("lesson-position:$moduleId", null)
             if (id != null && path.any { it.id == id }) moduleId to id else null
@@ -121,20 +180,7 @@ internal class LearningProgressStore(private val preferences: SharedPreferences)
         )
     }
 
-    fun save(progress: LearningProgress, moduleIds: Set<String>): Boolean {
-        val update = preferences.edit()
-            .putStringSet("favorites", progress.favorites)
-            .putStringSet("goals", progress.goals)
-            .putStringSet("finished", progress.finishedGoals)
-            .putStringSet("completed-activities", progress.completedActivities)
-            .putStringSet("read-steps", progress.completedReadings)
-            .putStringSet("passed-assessments", progress.passedAssessments)
-            .putStringSet("bookmarks", progress.bookmarks)
-        for (moduleId in moduleIds) {
-            update.putString("lesson-position:$moduleId", progress.positions[moduleId])
-        }
-        return update.commit()
+    companion object {
+        private val diskLock = Any()
     }
-
-    private fun ids(key: String): Set<String> = preferences.getStringSet(key, emptySet()).orEmpty().toSet()
 }

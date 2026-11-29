@@ -1,6 +1,9 @@
 package org.erthi.guide
 
 import android.app.Application
+import androidx.core.util.AtomicFile
+import java.io.File
+import java.util.concurrent.CountDownLatch
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -12,10 +15,13 @@ class ProcessRestartTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val phase = InstrumentationRegistry.getArguments().getString("restartPhase")
         val app = instrumentation.targetContext.applicationContext as Application
-        val prefs = app.getSharedPreferences("guide-learning-v1", 0)
+        val base = File(app.filesDir, "learning-progress-v1.json")
+        val marker = File(app.filesDir, "progress-write-staged")
         when (phase) {
             "seed" -> {
-                assertTrue(prefs.edit().clear().commit())
+                app.deleteSharedPreferences("guide-learning-v1")
+                AtomicFile(base).delete()
+                marker.delete()
                 instrumentation.runOnMainSync {
                     GuideModel(app).apply {
                         favorite("prayer")
@@ -25,10 +31,21 @@ class ProcessRestartTest {
                         val reading = content.paths.getValue("prayer").filterIsInstance<LessonStep.Reading>().single()
                         saveLessonPosition("prayer", reading)
                         toggleReading(reading)
+                        toggleBookmark("2:43")
                     }
                 }
             }
-            "verify" -> {
+            "interrupt" -> {
+                val file = AtomicFile(base)
+                file.startWrite().use { output ->
+                    output.write("{".encodeToByteArray())
+                    output.fd.sync()
+                }
+                marker.writeText("pending")
+                check(!CountDownLatch(1).await(45, java.util.concurrent.TimeUnit.SECONDS))
+                error("The shell did not stop the app during the write")
+            }
+            "verify", "upgrade" -> {
                 val model = GuideModel(app)
                 assertEquals(setOf("prayer"), model.favorites)
                 assertEquals(setOf("fasting"), model.goals)
@@ -36,6 +53,12 @@ class ProcessRestartTest {
                 assertEquals(setOf("prayer:0"), model.completedActivities)
                 assertEquals("prayer:read:2:43", model.lessonPosition("prayer"))
                 assertEquals(setOf("prayer:read:2:43"), model.readSteps)
+                if (phase == "upgrade") {
+                    assertTrue(model.replaceProgress(model.progress.copy(bookmarks = setOf("2:43"))))
+                    assertTrue(app.getSharedPreferences("guide-learning-v1", 0).all.isEmpty())
+                    assertEquals(model.progress, GuideModel(app).progress)
+                }
+                assertEquals(setOf("2:43"), model.progress.bookmarks)
             }
             else -> error("Missing restart phase")
         }

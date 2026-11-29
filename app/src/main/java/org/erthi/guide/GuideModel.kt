@@ -6,22 +6,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 
-class GuideModel(app: Application) : AndroidViewModel(app) {
+class GuideModel internal constructor(app: Application, private val store: LearningProgressStore) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, LearningProgressStore(app))
+
     internal val content = GuideContentRepository(app.assets)
-    private val store = LearningProgressStore(app.getSharedPreferences("guide-learning-v1", 0))
-    internal var progress by mutableStateOf(store.load(content.paths))
+    internal var saveError by mutableStateOf(false)
+        private set
+    internal var progress by mutableStateOf(
+        try {
+            store.load(content.paths)
+        } catch (_: java.io.IOException) {
+            saveError = true
+            LearningProgress()
+        }
+    )
         private set
     val favorites: Set<String> get() = progress.favorites
     val goals: Set<String> get() = progress.goals
     val finished: Set<String> get() = progress.finishedGoals
     val completedActivities: Set<String> get() = progress.completedActivities
     internal val readSteps: Set<String> get() = progress.completedReadings
-    internal var saveError by mutableStateOf(false)
-        private set
 
     internal fun replaceProgress(updated: LearningProgress): Boolean {
         if (updated == progress) return true
-        saveError = !store.save(updated, content.paths.keys)
+        saveError = !store.save(updated, content.paths)
         if (!saveError) progress = updated
         return !saveError
     }

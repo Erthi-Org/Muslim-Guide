@@ -98,6 +98,8 @@ jobs:
             app/build/outputs/androidTest-results/
             screenshots/
             app/build/restart-report.txt
+            app/build/interrupted-write.txt
+            app/build/upgrade-report.txt
             app/build/font-scale-report.txt
             app/build/emulator-startup.tsv
           if-no-files-found: ignore

@@ -54,3 +54,9 @@
 - Status and navigation bar icon contrast now follow the app's chosen theme, with Android theme assertions. AGP configuration disables creation of production release variants while the review gate is active.
 
 - [Android run 46210277672](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46210277672) passed on PR head `d6d0d4c72ddadb9f0dd40f884537a22efb2f355b`. Both emulator artifacts and the revision-matched content review archive are available. Independent inspection of its Debug APK confirmed the package ID, app-local AndroidX permission, signature, 80-component SBOM and registered content digests.
+
+## Continuation of PR #8
+
+- Resumed from PR head `a461ffbeccf40747375adc385dd613322ca9cd02` and its [verified Android run](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46210714712). The requirement scope remains 89.
+- Added connected cases for all quiz formats, bookmark reopening, Android document-result backup and pack flows, invalid inputs, and write failure. Synthetic captures are retained in engineering artifacts and excluded from the human content packet.
+- Learning progress now uses a private atomic snapshot. Migration reads the version 1 preferences, preserves a durable copy before deletion of the old preferences and is exercised by an in-place Debug upgrade. The process harness stops the app while a replacement is staged.
