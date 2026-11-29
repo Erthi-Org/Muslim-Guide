@@ -93,8 +93,9 @@ def validate_history(records):
                 raise ValueError("Editorial history switches item identity")
             old, new = previous["contentVersion"], record["contentVersion"]
             if new == old:
-                if record["sha256"] != previous["sha256"]:
-                    raise ValueError("Changed digest requires a new content version")
+                immutable = set(record) | set(previous)
+                if any(record.get(key) != previous.get(key) for key in immutable - {"status", "review"}):
+                    raise ValueError("Changed content metadata requires a new content version")
                 if record["status"] not in {previous["status"], *TRANSITIONS[previous["status"]]}:
                     raise ValueError("Invalid editorial review transition")
             elif new != old + 1 or record["status"] != "draft" or any(

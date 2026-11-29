@@ -4,7 +4,7 @@
 
 **التثبيت.** نزّل APK الاختباري من وظيفة البناء الناجحة للمراجعة المطلوبة في GitHub Actions. طابق بصمة SHA-256 في `SHA256SUMS` قبل التثبيت. يتطلب التطبيق Android 8.0 أو أحدث. استخدم النسخة الاختبارية على جهاز اختبار.
 
-**التعلّم.** افتح وحدة من الرئيسية أو المكتبة. اضغط «ابدأ الدرس» واتبع الخطوات بالترتيب. سجّل إنجاز القراءة والنشاط باستخدام خانات الاختيار. اختر «مراجعة الوحدة» لرؤية حالة كل خطوة والعودة إليها مع الاحتفاظ بموضع الاستئناف. يعرض «التقدّم» إنجاز الخطوات والأنشطة والأهداف. اعثر على الوحدات والأنشطة والآيات من البحث. تحفظ المفضلة الوحدات والعلامات التي تضيفها إلى الآيات.
+**التعلّم.** افتح وحدة من الرئيسية أو المكتبة. اضغط «ابدأ الدرس» واتبع الخطوات بالترتيب. سجّل إنجاز القراءة والنشاط باستخدام خانات الاختيار. اختر «مراجعة الوحدة» لرؤية حالة كل خطوة والعودة إليها مع الاحتفاظ بموضع الاستئناف. يعرض «التقدّم» إنجاز الخطوات والأنشطة والأهداف. اعثر على الوحدات والأنشطة والآيات من البحث. تحفظ المفضلة الوحدات والعلامات التي تضيفها إلى الآيات. استخدم «نسخ الآية» لنقل نصها من شاشة القراءة، ويظهر المصدر والمرجع في الشاشة نفسها.
 
 **الأسرة والمعلّم.** اختر نشاطًا قصيرًا يناسب المتعلم وناقش ما فهمه منه. راجع صفحة المصادر لمعرفة أصل النصوص وحالة المراجعة. تابع الإنجاز على الجهاز مع المتعلم واحفظ ملفات النسخ الاحتياطي بعيدًا عن الأجهزة المشتركة وأماكن التخزين العامة. يعرض التطبيق الأنشطة بالعربية أو الإنجليزية بحسب لغة العرض المتاحة.
 
@@ -18,7 +18,7 @@
 
 **Installation.** Download the test APK from the successful GitHub Actions build for the revision you are evaluating. Match its SHA-256 against `SHA256SUMS` before installation. The app requires Android 8.0 or newer. Use a test device.
 
-**Learning.** Open a unit from Home or Library and choose **Start lesson**. Use the checkboxes to record completed readings and activities. **Unit review** shows the state of each step and reopens it while keeping your resume position. **Progress** lists finished steps, activities and goals. Use Search to find units, activities or verses. Favorites contains saved units and verse bookmarks.
+**Learning.** Open a unit from Home or Library and choose **Start lesson**. Use the checkboxes to record completed readings and activities. **Unit review** shows the state of each step and reopens it while keeping your resume position. **Progress** lists finished steps, activities and goals. Use Search to find units, activities or verses. Favorites contains saved units and verse bookmarks. Use **Copy verse** in the reading view to copy the exact verse text. The reference and attribution are shown in the reading view.
 
 **Families and teachers.** Pick a short activity that suits the learner and discuss what they understood. Check **Library → Sources** for provenance and review status. Track progress with the learner on the device and keep backups out of shared storage. Activities are available in Arabic or English depending on the display language.
 
@@ -29,3 +29,10 @@
 **Sources and packs.** Open **Library → Sources** for Tanzil and Erthi notices and licenses. **Content packs** installs bundles allowed by the app registry. The test build currently has an empty approval registry.
 
 For bilingual reporting and the planned physical-device scenarios, use the [accessibility worksheet](ACCESSIBILITY.md) and [acceptance packet](HUMAN_ACCEPTANCE.md). For build, tests and contributions, see the [repository guide](../README.md), [test plan](TEST_PLAN.md) and [contribution guide](../CONTRIBUTING.md).
+
+
+## Engineering fixtures | وظائف الاختبار الهندسي
+
+The distributed catalog contains no approved assessment questions or media. Automated suites use synthetic answer attempts, family snapshots and generated audio to test the engines. The family selector and media controls are outside the current user workflow.
+
+سجل التقييمات والوسائط المعتمدة في هذه النسخة فارغ. تستخدم الاختبارات محاولات تقييم وملفات عائلية وصوتًا اصطناعيًا للتحقق من المحركات. اختيار الملف العائلي والتحكم بالوسائط خارج مسارات الاستخدام الحالية.

@@ -31,3 +31,8 @@ The storage suite also checks a syntactically valid learning snapshot over the 3
 
 
 The connected Quran display case finds all 16 registered excerpts through the search entry point. It checks the exact text in the rendered Compose node and checks paragraph directions independently for the verse and its numeric reference.
+
+
+### Controlled emulator startup
+
+API 35 runs `tools/compare_emulator_startup.sh` after the stateful checks. It builds the recorded pre-slowdown revision with the same SDK, JDK and Gradle as the candidate. The two APKs share a disposable emulator and signer. The ABBA order uses four batches, one discarded launch per batch, and ten measured process-cold starts per version after a data reset per batch. The report preserves revisions and sample order. Compare its results separately from the independent hosted runs and physical-device acceptance.

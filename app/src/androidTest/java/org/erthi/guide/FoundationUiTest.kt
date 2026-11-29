@@ -1,6 +1,8 @@
 package org.erthi.guide
 
 import android.content.pm.PackageManager
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -52,6 +54,41 @@ class FoundationUiTest {
         }
         assertEquals(!before,prefs.getBoolean("contrast",false))
     }
+    @Test fun frenchSearchAndReadingDiscloseTheActualContentLanguage() {
+        val original = AppCompatDelegate.getApplicationLocales()
+        try {
+            rule.runOnUiThread {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fr"))
+            }
+            rule.waitUntil(30000) { rule.activity.resources.configuration.locales[0].language == "fr" }
+
+            val fallback = rule.activity.getString(R.string.english_content)
+            val language = rule.activity.getString(R.string.quran_language)
+            val search = rule.onNode(hasSetTextAction())
+            search.performTextReplacement("Honesty at school")
+            search.performImeAction()
+            val activityResult = hasText("Honesty at school") and hasClickAction() and !hasSetTextAction()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(activityResult)
+            rule.onNode(activityResult).assert(hasText(fallback)).performClick()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(fallback))
+            rule.onNodeWithText(fallback).assertExists()
+
+            val back = rule.activity.getString(R.string.back)
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(back))
+            rule.onNodeWithText(back).performClick()
+            search.performTextReplacement("14:40")
+            search.performImeAction()
+            val verse = hasText("14:40") and hasClickAction() and !hasSetTextAction()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(verse)
+            rule.onNode(verse).performClick()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(language))
+            rule.onNodeWithText(language).assertExists()
+            rule.onNodeWithText(fallback).assertDoesNotExist()
+        } finally {
+            rule.runOnUiThread { AppCompatDelegate.setApplicationLocales(original) }
+        }
+    }
+
     @Test fun appHasNoSensitivePermissionsOrBackup() {
         val app=rule.activity.applicationInfo
         assertEquals(0,app.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP)

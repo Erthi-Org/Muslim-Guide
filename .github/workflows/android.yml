@@ -111,6 +111,7 @@ jobs:
             app/build/upgrade-report.txt
             app/build/font-scale-report.txt
             app/build/emulator-startup.tsv
+            app/build/emulator-startup-comparison.tsv
             app/build/emulator-search.tsv
             app/build/emulator-app-memory.txt
             app/build/debug-apk-bytes.txt

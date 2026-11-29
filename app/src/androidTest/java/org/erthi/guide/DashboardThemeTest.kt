@@ -28,6 +28,24 @@ class DashboardThemeTest {
         return pixels[1, pixels.height / 2].luminance()
     }
 
+    @Test fun highContrastReplacesDashboardBackgroundWithBlackOrWhite() {
+        chooseTheme(R.string.light)
+        rule.onNodeWithContentDescription(rule.activity.getString(R.string.settings)).performClick()
+        val toggle = hasText(rule.activity.getString(R.string.high_contrast)) and isToggleable()
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(toggle)
+        val switch = rule.onNode(toggle)
+        val enabled = switch.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.ToggleableState] ==
+            androidx.compose.ui.state.ToggleableState.On
+        if (!enabled) switch.performClick()
+        switch.assertIsOn()
+        val back = rule.activity.getString(R.string.back)
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(back))
+        rule.onNodeWithText(back).performClick()
+        assertTrue(backgroundLuminance() > .99f)
+        chooseTheme(R.string.dark)
+        assertTrue(backgroundLuminance() < .01f)
+    }
+
     @Test fun homeActuallyChangesBetweenLightAndDark() {
         chooseTheme(R.string.light)
         assertTrue(backgroundLuminance() > .7f)

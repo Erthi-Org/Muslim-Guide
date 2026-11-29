@@ -12,6 +12,8 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.util.AtomicFile
@@ -152,6 +154,9 @@ class DocumentFlowTest {
             pickPack(documents, firstFile)
             await(R.string.pack_installed)
             assertEquals(1, store.installed().single().version)
+            val language = rule.activity.getString(R.string.pack_version, 1, "en")
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(language))
+            rule.onNodeWithText(language).assertExists()
 
             pickPack(documents, null)
             rule.onNodeWithText(text(R.string.pack_error)).assertDoesNotExist()
@@ -159,6 +164,8 @@ class DocumentFlowTest {
 
             pickPack(documents, firstFile)
             await(R.string.pack_error)
+            rule.onNodeWithText(text(R.string.pack_error))
+                .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
             assertEquals(1, store.installed().single().version)
 
             pickPack(documents, secondFile)

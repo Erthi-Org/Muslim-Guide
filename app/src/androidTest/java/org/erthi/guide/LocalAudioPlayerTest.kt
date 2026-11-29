@@ -56,6 +56,9 @@ class LocalAudioPlayerTest {
                 assertTrue(player.repeat)
                 assertTrue(player.seekTo(1000))
                 assertTrue(player.play())
+                assertTrue(player.stop())
+                assertEquals(AudioPlaybackState.Paused, player.state)
+                assertTrue(player.play())
                 lifecycle.currentState = Lifecycle.State.CREATED
                 assertEquals(AudioPlaybackState.Paused, player.state)
                 assertFalse(player.play())

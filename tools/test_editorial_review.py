@@ -65,6 +65,10 @@ class EditorialReviewTest(unittest.TestCase):
         revised["sha256"] = "3" * 64
         with self.assertRaisesRegex(ValueError, "new content version"):
             validate_history([draft, revised])
+        changed_source = fixture()
+        changed_source["hadith"]["recordedGrade"] = "Different synthetic grade"
+        with self.assertRaisesRegex(ValueError, "new content version"):
+            validate_history([draft, changed_source])
         revised["contentVersion"] += 1
         validate_history([draft, revised])
         revised["review"]["scholarly"].update(status="approved", evidenceReference="synthetic",

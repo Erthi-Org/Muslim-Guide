@@ -32,6 +32,11 @@ Remote starting point is `cb6d9cc5d020e72f426785806fbc7ddba75a1abd` with [4/4 CI
 | Requires External Approval | MG-045 | Illustrated modules and notice | Exercise approved inline lesson images after media rights decision MG-046 and MG-078 | Medium / no |
 | Requires External Approval | MG-067 | Bounded imports, backup exclusions and deletion tests | Confirm actual document provider and shared-device behavior with MG-034; add isolated regression evidence | Medium / no |
 
+The first group met the source and synthetic acceptance criteria for MG-012, MG-013, MG-014 and MG-021. It also introduced an explicit, localized copy action that copies the unchanged Quran record. The connected cases in the second group exercise clipboard bytes, French interface fallbacks, assessment and pack language labels, high-contrast theme colors, import announcements, profile write rejection and audio stop/resume. The controlled startup comparison runs on the same API 35 host and retains both app revisions in the raw report.
+
+Resume at the connected evidence for MG-018, MG-060 and MG-064, then continue dependency verification, formatting and accessibility coverage. Keep all independent human and owner gates open.
+
+
 ## Build-tool advisories and search follow-up
 
 - The resolved build-plugin classpath was patched for the 48 initially matched OSV IDs. The Commons Compress update brought in an additional Commons Lang advisory, which was also addressed. The verified result had zero IDs across 144 build-plugin and 79 Debug-runtime Maven versions. Independent Maven Central downloads matched all 24 upgraded tool artifact hashes, and the CI workflow now checks the pinned hashes. See [dependency evidence](DEPENDENCIES.md).

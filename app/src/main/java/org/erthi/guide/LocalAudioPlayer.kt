@@ -129,6 +129,12 @@ internal class LocalAudioPlayer(
         abandonFocus()
     }
 
+    fun stop(): Boolean {
+        requireMainThread()
+        pause()
+        return seekTo(0)
+    }
+
     fun seekTo(position: Long): Boolean {
         requireMainThread()
         return playerAction {

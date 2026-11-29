@@ -20,12 +20,12 @@ class AssessmentCardTest {
 
     private var passes = 0
 
-    private fun show(question: AssessmentQuestion) {
+    private fun show(question: AssessmentQuestion, englishFallback: Boolean = false) {
         rule.setContent {
             MaterialTheme {
                 Box(Modifier.verticalScroll(rememberScrollState())) {
                     var attempt by remember(question.id) { mutableStateOf(question.emptyAttempt()) }
-                    AssessmentCard(question, englishFallback = false, passed = false, attempt = attempt) { updated ->
+                    AssessmentCard(question, englishFallback = englishFallback, passed = false, attempt = attempt) { updated ->
                         attempt = updated
                         if (updated.submitted && question.isCorrect(updated.answers)) passes++
                     }
@@ -46,7 +46,9 @@ class AssessmentCardTest {
             emptyList(), listOf("red"), "Synthetic fixture",
             AssessmentFeedback("Red matches the prompt.", "Try the red tile.")
         )
-        show(question)
+        show(question, englishFallback = true)
+        val context = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        rule.onNodeWithText(context.getString(R.string.english_content)).assertExists()
         submit().assertIsNotEnabled()
         option("Blue tile").performClick().assertIsSelected()
         submit().performClick().assertIsNotEnabled()
