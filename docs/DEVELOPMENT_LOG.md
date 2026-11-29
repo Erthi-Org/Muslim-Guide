@@ -34,7 +34,7 @@ Remote starting point is `cb6d9cc5d020e72f426785806fbc7ddba75a1abd` with [4/4 CI
 
 The first group met the source and synthetic acceptance criteria for MG-012, MG-013, MG-014 and MG-021. It also introduced an explicit, localized copy action that copies the unchanged Quran record. The connected cases in the second group exercise clipboard bytes, French interface fallbacks, assessment and pack language labels, high-contrast theme colors, import announcements, profile write rejection and audio stop/resume. The controlled startup comparison runs on the same API 35 host and retains both app revisions in the raw report.
 
-Resume at the connected evidence for MG-018, MG-060 and MG-064, then continue dependency verification, formatting and accessibility coverage. Keep all independent human and owner gates open.
+The six targeted cases passed on the local API 26 emulator at `9df171d`, supplying connected evidence for MG-018, MG-060 and MG-064. MG-075 adds independently verified Gradle checksums for 867 artifact and metadata files and the 79-component Debug runtime notice catalog. Resume with the published CI comparison and then formatting, keyboard and physical-device evidence. Keep all independent human and owner gates open.
 
 
 ## Build-tool advisories and search follow-up

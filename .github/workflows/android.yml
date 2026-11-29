@@ -29,7 +29,7 @@ jobs:
           python3 tools/verify_foundation.py
           python3 -m unittest discover -s tools
       - name: Tests, lint, dependency inventory and Debug APK
-        run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:dependencyInventory :buildToolingInventory --no-daemon --stacktrace
+        run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:dependencyInventory :buildToolingInventory --dependency-verification strict --no-daemon --stacktrace
       - name: Verify resolved dependency artifact pins
         run: |
           python3 tools/verify_runtime_inventory.py app/build/debug-runtime.cdx.json
@@ -52,6 +52,8 @@ jobs:
             app/build/build-tooling-inventory.tsv
             app/build/debug-runtime.cdx.json
             app/build/permissions.txt
+            docs/THIRD_PARTY_NOTICES.md
+            gradle/verification-metadata.xml
           if-no-files-found: error
       - name: Test and lint reports
         if: always()

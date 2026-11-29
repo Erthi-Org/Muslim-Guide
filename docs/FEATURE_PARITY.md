@@ -1,6 +1,6 @@
 # Requirements and engineering evidence
 
-Engineering verification is **55/89 (61.8%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
+Engineering verification is **59/89 (66.3%)**. The denominator is the fixed original scope, including conditional gates until an explicit scope decision is recorded. The rows count engineering verification only. Independent religious, linguistic, rights, physical device and owner approvals are tracked in their corresponding rows.
 
 - Baseline is PR #7 at `c321c278e55a821d52ad56f5771e24fe9abfa9b6`, with successful build, API 26 and API 35 jobs. Every baseline claim refers to that tested revision. [Baseline CI](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/44837417520)
 - Integration branch is `work/release-readiness`, based on the PR #7 head plus reusable tooling from PR #6. The APK check commit is `5e254d2cffd67ac9541ba67a2480dab687b60b06`. Its local source checks and 12 APK checker regression tests passed. See [integration PR](https://github.com/Erthi-Org/Muslim-Guide/pull/8) and [development log](DEVELOPMENT_LOG.md).
@@ -57,7 +57,7 @@ Engineering verification is **55/89 (61.8%)**. The denominator is the fixed orig
 | MG-015 | P4 | Gate production packaging pending content approval | Verified | app/build.gradle.kts | Release variants disabled in AGP; the verified branch produced Debug test artifacts only | a461ffb / run 46210714712 |
 | MG-016 | P5 | Verify all 16 Quran references and underlying text against Tanzil | Verified | Quran asset; CONTENT_REVIEW | Exact upstream matches | Local source verification |
 | MG-017 | P5 | Preserve registered Quran asset hash in source and packaged test APK check | Verified | CONTENT_REGISTRY; check_apk.py | Source verifier and 12 checker tests | 5e254d2 / local or PR |
-| MG-018 | P5 | Check exact visual Quran display, direction, attribution and references | Partial | HomeScreen; CONTENT_REVIEW | Added connected checks of exact text and paragraph direction for all 16 registered excerpts and numeric references. Human display review is MG-019 | Baseline / see below |
+| MG-018 | P5 | Check exact visual Quran display, direction, attribution and references | Verified | HomeScreen; GuideNavigationTest | All 16 registered records render exact text and separate paragraph/reference direction. API 26 exercised source attribution and exact clipboard bytes; MG-019 covers independent human display and scholarly review | Connected source and clipboard cases |
 | MG-019 | P5 | Obtain human Quran display and context review | Blocked | CONTENT_REVIEW | Physical/rendering and scholarly acceptance pending | Human or owner |
 | MG-020 | P6 | Establish approved scope for hadith, remembrance and supplication material | Blocked | CONTENT_POLICY; CONTENT_REVIEW | Rights and scholarly intake pending | Human or owner |
 | MG-021 | P6 | Support sourced Hadith attribution, grading, numbering and translation metadata when approved | Verified | editorial_review.py; item.schema.json | Isolated records validate attribution, numbering, edition, grading and optional translation source. MG-020 still gates actual content intake | Python editorial regression tests |
@@ -114,11 +114,11 @@ Engineering verification is **55/89 (61.8%)**. The denominator is the fixed orig
 | MG-057 | P15 | Conduct TalkBack acceptance on real devices with blind and low-vision users | Blocked | ACCESSIBILITY | Human sessions pending | Human or owner |
 | MG-058 | P16 | Maintain eight nonempty matching resource sets with compatible format arguments | Verified | values resources; verify_foundation.py | Static locale audit | Baseline / see below |
 | MG-059 | P16 | Verify plurals, dates, language switching and truncation | Partial | Resources; FoundationUiTest | Connected switching across eight locales passed. Date/plural coverage and broader truncation checks remain open | 99fc632 / run 46235101181 |
-| MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Partial | HomeScreen; content assets | Activity and assessment fallbacks are labelled. Quran reading shows its actual Arabic language. Broader fallback coverage is pending | Integration PR #8 |
+| MG-060 | P16 | Distinguish available content languages and clearly label fallbacks | Verified | HomeScreen; AssessmentCard; ContentPacksScreen | English fallback identified on activity results and in reading flows. French connected case distinguishes English activity text from Arabic Quran. Assessment and pack cases exercise their language indicators | Connected language and synthetic fixture cases |
 | MG-061 | P16 | Obtain human native-speaker review | Blocked | ACCESSIBILITY; RELEASE_CHECKLIST | Eight locale reviews pending | Human or owner |
 | MG-062 | P17 | Provide dashboard, library, detail, search, favorites, goals, progress and settings | Verified | HomeScreen; MainActivity | Connected UI suites | Baseline / see below |
 | MG-063 | P17 | Provide assessments, privacy, sources/licensing, help, about and contact screens | Verified | AssessmentCard; GuideInformationScreen; HomeScreen | GuideNavigationTest checks the offline routes and Erthi address; AssessmentCardTest exercises all formats with synthetic data. Passed on API 26 and 35 | 99fc632 / run 46235101181 |
-| MG-064 | P17 | Support theme, high contrast, responsive/tablet layouts and state messages | Partial | MainActivity; HomeScreen | Theme, contrast and search-empty coverage | Baseline / see below |
+| MG-064 | P17 | Support theme, high contrast, responsive/tablet layouts and state messages | Verified | MainActivity; HomeScreen; ContentPacksScreen | Light/dark and high-contrast rendering plus live import error, success and empty states. Compact and tablet layouts exercised by the API 35 visual suite | Connected theme/state cases and API 35 visual evidence |
 
 ## Security, stability and verification
 
@@ -139,7 +139,7 @@ Engineering verification is **55/89 (61.8%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Partial | NOTICE; CONTENT_REGISTRY; app/build.gradle.kts | Runtime pins and build-tool inventory recorded. Added publisher digests and POM license records for 24 updated tooling artifacts. Full build/test verification and component notices remain open | Baseline / see below |
+| MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Verified | THIRD_PARTY_NOTICES; DEPENDENCIES; Gradle verification | Publisher-checked pins for 867 build/test metadata and artifact files, all 79 Debug runtime notices and exact provenance, strict Gradle verification. Rights acceptance remains MG-078 | Strict Gradle build, tests and lint |
 | MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Verified | app/build.gradle.kts; Android workflow | Official-publisher digests match 79 distinct runtime artifacts and resolved CycloneDX | 58e2961 / run 46230251173 build |
 | MG-077 | P21 | Generate Debug APK SHA-256 and verify debug signature | Verified | Android workflow | Build job passed | Baseline / see below |
 | MG-078 | P21 | Verify redistribution rights for artwork, fonts, translations and media | Blocked | NOTICE; CONTENT_REVIEW | Rights acceptance pending | Human or owner |

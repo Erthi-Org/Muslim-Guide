@@ -39,4 +39,11 @@ The [advisory register](BUILD_TOOLING_ADVISORIES.tsv) maps each match to its aff
 
 AGP 8.10.1, Gradle 8.14.4, Kotlin/Compose 2.4.21 and Java 17 are retained. Root build classpath constraints align Netty 4.1.137.Final and update Guava, Commons Compress, Commons Lang, jose4j, Bouncy Castle and JDOM. The distinct versions in the original advisory result were queried again after full resolution, along with the remaining classpath and runtime coordinates. A public OSV query on 2026-11-29 returned zero IDs for the 144 resolved build-plugin versions and the 79 Debug runtime versions.
 
-The [build-tool pins](BUILD_TOOLING_PINS.tsv) record publisher-declared license names, POM links and independent artifact SHA-256 for the 24 changed build-tool artifacts fetched from Maven Central. The workflow checks these pins and the complete Debug-runtime pin set after resolution. Strict pre-execution Gradle verification for the full build/test graph and final legal notice approval remain open.
+The [build-tool pins](BUILD_TOOLING_PINS.tsv) record publisher-declared license names, POM links and independent artifact SHA-256 for the 24 changed build-tool artifacts fetched from Maven Central. The workflow checks these pins and the complete Debug-runtime pin set after resolution. Strict Gradle verification now covers the resolved Debug build, JVM, instrumentation, lint and plugin graphs. Final legal approval remains MG-078.
+
+
+## Strict Debug verification and notices
+
+Gradle enables checksum verification when it reads `gradle/verification-metadata.xml`. The 867 artifact and metadata files across 504 components were checked against the configured publisher repositories. Direct publisher SHA-256 or an exact byte download was used where available. Publisher SHA-1 sidecars were compared with the cache bytes when that was the available upstream checksum, and the lock file pins each actual file by SHA-256. For 23 Compose/Lifecycle variant artifacts, Google Maven module metadata maps the Gradle display name to the real filename. The actual files were fetched and matched by SHA-256. The verification file contains no broad trust exceptions.
+
+The [per-component notice catalog](THIRD_PARTY_NOTICES.md) maps all 79 runtime artifacts to upstream POMs and preserves embedded license text. It accompanies the APK and reviewer packet. This engineering evidence covers the current Debug graph. Final signing and redistribution require their existing human gates.
