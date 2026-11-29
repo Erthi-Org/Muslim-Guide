@@ -104,4 +104,13 @@
  <string name="learning_save_error">İlerleme kaydedilemedi. Tekrar deneyin.</string>
  <string name="bookmark_verse">Ayeti işaretle</string>
  <string name="bookmarked_verses">İşaretlenen ayetler</string>
+ <string name="content_packs">İçerik paketleri</string>
+ <string name="pack_import">Paket içe aktar</string>
+ <string name="pack_empty">Yüklü paket yok.</string>
+ <string name="pack_error">Paket yüklenemedi veya kaldırılamadı. Paketin onaylı ve uyumlu olduğunu kontrol edin.</string>
+ <string name="pack_version">Sürüm %1$d · %2$s</string>
+ <string name="pack_installed">Paket yüklendi.</string>
+ <string name="pack_remove">Paketi kaldır</string>
+ <string name="pack_remove_confirm">%1$s paketi bu cihazdan kaldırılsın mı?</string>
+ <string name="pack_removed">Paket kaldırıldı.</string>
 </resources>

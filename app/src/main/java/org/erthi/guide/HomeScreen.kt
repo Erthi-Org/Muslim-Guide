@@ -146,7 +146,12 @@ private fun ReferenceArt(bitmap: ImageBitmap, art: Art, modifier: Modifier) {
 }
 
 @Composable
-fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideModel = viewModel()) {
+fun HomeScreen(
+    onSettings: () -> Unit,
+    onLearningData: () -> Unit,
+    onContentPacks: () -> Unit,
+    model: GuideModel = viewModel()
+) {
     var section by rememberSaveable { mutableStateOf("home") }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedVerse by rememberSaveable { mutableStateOf<String?>(null) }
@@ -451,6 +456,11 @@ fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideM
                         item(key = "source-link") {
                             OutlinedButton(onClick = { section = "sources" }, modifier = Modifier.fillMaxWidth()) {
                                 Text(stringResource(R.string.sources))
+                            }
+                        }
+                        item(key = "content-packs") {
+                            OutlinedButton(onClick = onContentPacks, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.content_packs))
                             }
                         }
                         moduleRows(list, if (compact) 2 else 4, bitmap, false) { selected = it.id }

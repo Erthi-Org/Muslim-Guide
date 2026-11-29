@@ -104,4 +104,13 @@
  <string name="learning_save_error">Der Fortschritt konnte nicht gespeichert werden. Versuche es erneut.</string>
  <string name="bookmark_verse">Vers mit Lesezeichen versehen</string>
  <string name="bookmarked_verses">Verse mit Lesezeichen</string>
+ <string name="content_packs">Inhaltspakete</string>
+ <string name="pack_import">Paket importieren</string>
+ <string name="pack_empty">Keine Pakete installiert.</string>
+ <string name="pack_error">Paket konnte nicht installiert oder entfernt werden. Prüfe Freigabe und Kompatibilität.</string>
+ <string name="pack_version">Version %1$d · %2$s</string>
+ <string name="pack_installed">Paket installiert.</string>
+ <string name="pack_remove">Paket entfernen</string>
+ <string name="pack_remove_confirm">Paket %1$s von diesem Gerät entfernen?</string>
+ <string name="pack_removed">Paket entfernt.</string>
 </resources>

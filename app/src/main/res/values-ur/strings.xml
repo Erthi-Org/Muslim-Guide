@@ -104,4 +104,13 @@
  <string name="learning_save_error">پیش رفت محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
  <string name="bookmark_verse">آیت پر نشانی لگائیں</string>
  <string name="bookmarked_verses">نشان زدہ آیات</string>
+ <string name="content_packs">مواد کے پیک</string>
+ <string name="pack_import">پیک درآمد کریں</string>
+ <string name="pack_empty">کوئی پیک نصب نہیں ہے۔</string>
+ <string name="pack_error">پیک نصب یا ہٹایا نہیں جا سکا۔ پیک کی منظوری اور مطابقت کی جانچ کریں۔</string>
+ <string name="pack_version">ورژن %1$d · %2$s</string>
+ <string name="pack_installed">پیک نصب ہو گیا۔</string>
+ <string name="pack_remove">پیک ہٹائیں</string>
+ <string name="pack_remove_confirm">کیا اس آلے سے پیک %1$s ہٹائیں؟</string>
+ <string name="pack_removed">پیک ہٹا دیا گیا۔</string>
 </resources>

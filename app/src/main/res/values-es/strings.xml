@@ -104,4 +104,13 @@
  <string name="learning_save_error">No se pudo guardar el progreso. Inténtalo de nuevo.</string>
  <string name="bookmark_verse">Marcar versículo</string>
  <string name="bookmarked_verses">Versículos marcados</string>
+ <string name="content_packs">Paquetes de contenido</string>
+ <string name="pack_import">Importar paquete</string>
+ <string name="pack_empty">No hay paquetes instalados.</string>
+ <string name="pack_error">No se pudo instalar o quitar el paquete. Comprueba que esté aprobado y sea compatible.</string>
+ <string name="pack_version">Versión %1$d · %2$s</string>
+ <string name="pack_installed">Paquete instalado.</string>
+ <string name="pack_remove">Quitar paquete</string>
+ <string name="pack_remove_confirm">¿Quitar el paquete %1$s de este dispositivo?</string>
+ <string name="pack_removed">Paquete eliminado.</string>
 </resources>

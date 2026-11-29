@@ -104,4 +104,13 @@
  <string name="learning_save_error">Kemajuan gagal disimpan. Coba lagi.</string>
  <string name="bookmark_verse">Tandai ayat</string>
  <string name="bookmarked_verses">Ayat yang ditandai</string>
+ <string name="content_packs">Paket konten</string>
+ <string name="pack_import">Impor paket</string>
+ <string name="pack_empty">Belum ada paket terpasang.</string>
+ <string name="pack_error">Paket tidak dapat dipasang atau dihapus. Pastikan paket disetujui dan kompatibel.</string>
+ <string name="pack_version">Versi %1$d · %2$s</string>
+ <string name="pack_installed">Paket terpasang.</string>
+ <string name="pack_remove">Hapus paket</string>
+ <string name="pack_remove_confirm">Hapus paket %1$s dari perangkat ini?</string>
+ <string name="pack_removed">Paket dihapus.</string>
 </resources>

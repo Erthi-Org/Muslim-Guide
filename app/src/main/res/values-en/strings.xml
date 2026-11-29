@@ -104,4 +104,13 @@
  <string name="learning_save_error">Could not save progress. Try again.</string>
  <string name="bookmark_verse">Bookmark verse</string>
  <string name="bookmarked_verses">Bookmarked verses</string>
+ <string name="content_packs">Content packs</string>
+ <string name="pack_import">Import pack</string>
+ <string name="pack_empty">No packs installed.</string>
+ <string name="pack_error">Could not install or remove the pack. Check that the pack is approved and compatible.</string>
+ <string name="pack_version">Version %1$d · %2$s</string>
+ <string name="pack_installed">Pack installed.</string>
+ <string name="pack_remove">Remove pack</string>
+ <string name="pack_remove_confirm">Remove pack %1$s from this device?</string>
+ <string name="pack_removed">Pack removed.</string>
 </resources>

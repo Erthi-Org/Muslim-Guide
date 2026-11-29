@@ -69,9 +69,11 @@ class MainActivity : AppCompatActivity() {
                 HomeScreen(
                     onSettings = { nav.navigate("settings") },
                     onLearningData = { nav.navigate("learning-data") },
+                    onContentPacks = { nav.navigate("content-packs") },
                     model = guide
                 )
             }
+            composable("content-packs") { ContentPacksScreen(guide) { nav.popBackStack() } }
             composable("learning-data") { LearningDataScreen(guide) { nav.popBackStack() } }
             composable("settings") { SettingsScreen(appearance, { nav.popBackStack() }) }
         }

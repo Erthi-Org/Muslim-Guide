@@ -84,3 +84,19 @@ for module_id, steps in catalog['modules'].items():
             all_references.extend(references)
 assert set(all_references) == verses and len(all_references) == len(verses)
 print('Lesson schema, stable activity IDs and exact Quran reference coverage: PASS')
+
+pack_registry = json.loads((assets / 'approved-content-packs.json').read_text())
+assert pack_registry['schema'] == 1
+assert set(pack_registry) == {'schema', 'packs'}
+pack_ids = set()
+pack_digests = set()
+for approval in pack_registry['packs']:
+    assert set(approval) == {'id', 'version', 'sha256'}
+    assert re.fullmatch(r'[a-z0-9][a-z0-9-]{0,47}', approval['id'])
+    assert type(approval['version']) is int and approval['version'] > 0
+    assert re.fullmatch(r'[0-9a-f]{64}', approval['sha256'])
+    identifier = (approval['id'], approval['version'])
+    assert identifier not in pack_ids and approval['sha256'] not in pack_digests
+    pack_ids.add(identifier)
+    pack_digests.add(approval['sha256'])
+print('Offline pack approval registry: PASS')

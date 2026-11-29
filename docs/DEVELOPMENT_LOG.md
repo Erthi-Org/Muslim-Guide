@@ -30,3 +30,8 @@
 - Lesson steps use separate scrollable content and controls. CI now captures prayer and source views in English/light and Arabic/dark at 200% system font.
 - Android 12+ backup and device transfer rules explicitly exclude private data in addition to the existing backup switch. The source gate verifies both policies.
 - Debug CI generates CycloneDX inventory and emulator cold-start samples, and records the actual checkout SHA in screenshot artifacts.
+
+## Offline content packs
+
+- Added a local picker and supplementary resource library for trusted ZIP packs. Format validation includes version, compatibility, module coverage, file digests, license and review reference. Whole-archive digests must appear in the application registry.
+- The verifier bounds archive and entry sizes, and atomic storage preserves existing packs when rejected updates fail validation. Installation, upgrade and removal have nonreligious Android test fixtures. The bundled approval list is empty while content review is pending.

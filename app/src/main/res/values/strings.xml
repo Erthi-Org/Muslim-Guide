@@ -104,4 +104,13 @@
  <string name="learning_save_error">تعذّر حفظ التقدّم. حاول مرة أخرى.</string>
  <string name="bookmark_verse">حفظ علامة على الآية</string>
  <string name="bookmarked_verses">الآيات المحفوظة</string>
+ <string name="content_packs">حزم المحتوى</string>
+ <string name="pack_import">استيراد حزمة</string>
+ <string name="pack_empty">لا توجد حزم مثبّتة.</string>
+ <string name="pack_error">تعذّر تثبيت الحزمة أو إزالتها. تحقّق من أن الحزمة معتمدة ومتوافقة.</string>
+ <string name="pack_version">الإصدار %1$d · %2$s</string>
+ <string name="pack_installed">تم تثبيت الحزمة.</string>
+ <string name="pack_remove">إزالة الحزمة</string>
+ <string name="pack_remove_confirm">إزالة الحزمة %1$s من هذا الجهاز؟</string>
+ <string name="pack_removed">تمت إزالة الحزمة.</string>
 </resources>

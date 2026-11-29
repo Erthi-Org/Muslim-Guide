@@ -25,8 +25,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import java.io.ByteArrayOutputStream
-import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -74,7 +72,9 @@ internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
             scope.launch {
                 try {
                     pendingImport = withContext(Dispatchers.IO) {
-                        val text = requireNotNull(resolver.openInputStream(uri)).use(InputStream::readBackup)
+                        val text = requireNotNull(resolver.openInputStream(uri)).use {
+                            it.readBounded(MAX_BACKUP_BYTES).decodeToString(throwOnInvalidSequence = true)
+                        }
                         LearningProgress.fromBackup(text, model.content.paths)
                     }
                 } catch (error: kotlinx.coroutines.CancellationException) {
@@ -139,16 +139,4 @@ internal fun LearningDataScreen(model: GuideModel, back: () -> Unit) {
                 }) { Text(stringResource(if (deleting) R.string.learning_delete else R.string.backup_replace)) }
             })
     }
-}
-
-private fun InputStream.readBackup(): String {
-    val bytes = ByteArrayOutputStream()
-    val buffer = ByteArray(4096)
-    while (true) {
-        val count = read(buffer)
-        if (count < 0) break
-        require(bytes.size() + count <= MAX_BACKUP_BYTES) { "Backup exceeds the supported size" }
-        bytes.write(buffer, 0, count)
-    }
-    return bytes.toByteArray().decodeToString(throwOnInvalidSequence = true)
 }
