@@ -4,7 +4,6 @@ import android.content.ClipboardManager
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.*
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.ResolvedTextDirection
@@ -130,7 +129,9 @@ class GuideNavigationTest {
         searchField.performTextReplacement(title)
         searchField.performImeAction()
         scrollTo(title)
-        rule.onNode(hasText(title) and hasClickAction() and !hasSetTextAction()).assertIsDisplayed()
+        val result = rule.onNode(hasText(title) and hasClickAction() and !hasSetTextAction())
+        rule.waitUntil(15000) { result.isDisplayed() }
+        result.assertIsDisplayed()
         rule.onNodeWithText(rule.activity.getString(R.string.progress)).performClick()
         val total = rule.activity.getString(R.string.activity_progress, 1, 22)
         scrollTo(total)
@@ -239,14 +240,14 @@ class GuideNavigationTest {
         val originalTouchMode = rule.runOnIdle { rule.activity.window.decorView.isInTouchMode }
         instrumentation.setInTouchMode(false)
         try {
-            fun activate(label: Int) {
-                val match = hasText(rule.activity.getString(label)) and hasClickAction()
-                val node = rule.onNode(match)
-                node.performSemanticsAction(SemanticsActions.RequestFocus) { request -> assertTrue(request()) }
-                node.assertIsFocused().performKeyInput { pressKey(Key.Enter) }
+            val keyboard = GuideTestKeyboard(rule)
+            rule.runOnUiThread {
+                rule.activity.window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
             }
+            rule.waitUntil(20000) { rule.activity.hasWindowFocus() }
+            fun activate(label: Int) = keyboard.activate(hasText(rule.activity.getString(label)))
+            if (rule.activity.resources.configuration.fontScale >= 1.5f) activate(R.string.guide_navigation)
             activate(R.string.library)
-            scrollTo(rule.activity.getString(R.string.sources))
             activate(R.string.sources)
             val credit = "CC BY 3.0 · Tanzil Project"
             scrollTo(credit)

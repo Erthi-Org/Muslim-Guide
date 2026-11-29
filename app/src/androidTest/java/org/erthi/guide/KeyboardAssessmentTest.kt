@@ -7,7 +7,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.util.AtomicFile
@@ -20,6 +19,8 @@ import org.junit.Test
 @OptIn(ExperimentalTestApi::class)
 class KeyboardAssessmentTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val keyboard = GuideTestKeyboard(rule)
 
     private val questions = listOf(
         question("choice", AssessmentType.Choice, listOf("Red", "Blue"), listOf("Red")),
@@ -97,10 +98,10 @@ class KeyboardAssessmentTest {
             activate(R.string.next)
 
             activate("false")
-            moveFocusTo(hasText("false"))
-            press(Key.DirectionUp)
+            keyboard.focus(hasText("false"))
+            keyboard.press(Key.DirectionUp)
             rule.onNodeWithText("true").assertIsFocused()
-            press(Key.DirectionCenter)
+            keyboard.press(Key.DirectionCenter)
             rule.onNodeWithText("true").assertIsSelected()
             submit()
             feedback("boolean", correct = true)
@@ -158,30 +159,7 @@ class KeyboardAssessmentTest {
 
     private fun text(id: Int) = rule.activity.getString(id)
 
-    private fun activate(target: SemanticsMatcher) {
-        moveFocusTo(target)
-        press(Key.Enter)
-    }
-
-    private fun moveFocusTo(target: SemanticsMatcher) {
-        val activatable = target and hasClickAction() and isEnabled()
-        val visited = linkedSetOf<String>()
-        repeat(70) {
-            val focused = rule.onAllNodes(isFocused()).fetchSemanticsNodes()
-            if (focused.any(activatable::matches)) return
-            visited += focused.mapNotNull { node ->
-                node.config.getOrNull(SemanticsProperties.Text)?.joinToString()
-                    ?: node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
-            }
-            press(Key.Tab)
-        }
-        error("Tab traversal could not reach ${target.description}. Focused nodes: $visited")
-    }
-
-    private fun press(key: Key) {
-        rule.onRoot().performKeyInput { pressKey(key) }
-        rule.waitForIdle()
-    }
+    private fun activate(target: SemanticsMatcher) = keyboard.activate(target)
 
     private fun question(
         key: String,
