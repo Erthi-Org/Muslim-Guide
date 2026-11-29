@@ -150,7 +150,15 @@ class DocumentFlowTest {
             }
             val firstFile = File(directory, "first.zip").apply { writeBytes(first) }
             val secondFile = File(directory, "second.zip").apply { writeBytes(second) }
-            await(R.string.pack_empty)
+            val emptyMessage = hasText(text(R.string.pack_empty))
+            val importButton = hasText(text(R.string.pack_import)) and hasClickAction()
+            val packList = rule.onNode(hasScrollToIndexAction())
+            packList.performScrollToNode(importButton)
+            rule.waitUntil(10000) {
+                rule.onAllNodes(importButton and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+            }
+            packList.performScrollToNode(emptyMessage)
+            rule.onNode(emptyMessage).assertIsDisplayed()
             pickPack(documents, firstFile)
             await(R.string.pack_installed)
             assertEquals(1, store.installed().single().version)

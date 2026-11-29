@@ -43,15 +43,18 @@ internal fun ContentPacksScreen(model: GuideModel, back: () -> Unit) {
 @Composable
 internal fun ContentPacksScreen(store: ContentPackStore, back: () -> Unit) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope { Dispatchers.Main.immediate }
     var packs by remember { mutableStateOf<List<ContentPack>>(emptyList()) }
     var removePack by remember { mutableStateOf<ContentPack?>(null) }
     var busy by remember { mutableStateOf(true) }
     var status by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(store) {
-        packs = withContext(Dispatchers.IO) { store.installed() }
-        busy = false
+        val installed = withContext(Dispatchers.IO) { store.installed() }
+        withContext(Dispatchers.Main.immediate) {
+            packs = installed
+            busy = false
+        }
     }
     fun update(message: Int, operation: () -> Unit) {
         busy = true
