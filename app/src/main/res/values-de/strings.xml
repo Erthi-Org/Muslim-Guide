@@ -89,4 +89,19 @@
  <string name="search_verses">Verse</string>
  <string name="quran_scholarly_pending">Religionsfachliche Prüfung ausstehend</string>
  <string name="activity_source">Erthi-Lernaktivitäten</string>
+ <string name="learning_data">Lerndaten</string>
+ <string name="learning_data_description">Speichere deinen Fortschritt in einer Datei deiner Wahl oder stelle eine Sicherung wieder her.</string>
+ <string name="backup_export">Fortschritt exportieren</string>
+ <string name="backup_import">Fortschritt importieren</string>
+ <string name="learning_delete">Fortschritt löschen</string>
+ <string name="backup_exported">Fortschritt exportiert.</string>
+ <string name="backup_imported">Fortschritt wiederhergestellt.</string>
+ <string name="learning_deleted">Fortschritt gelöscht.</string>
+ <string name="backup_error">Die Sicherung konnte nicht gelesen oder gespeichert werden.</string>
+ <string name="backup_replace_confirm">Der Fortschritt in dieser Datei ersetzt deinen aktuellen Fortschritt.</string>
+ <string name="backup_replace">Fortschritt ersetzen</string>
+ <string name="learning_delete_confirm">Fortschritt, Lernziele, Favoriten und Lesezeichen werden aus der App auf diesem Gerät gelöscht.</string>
+ <string name="learning_save_error">Der Fortschritt konnte nicht gespeichert werden. Versuche es erneut.</string>
+ <string name="bookmark_verse">Vers mit Lesezeichen versehen</string>
+ <string name="bookmarked_verses">Verse mit Lesezeichen</string>
 </resources>

@@ -60,30 +60,40 @@ val modules=listOf(
     LearningModule("seerah",R.string.seerah),LearningModule("supplications",R.string.supplications),
     LearningModule("zakat",R.string.zakat),LearningModule("fasting",R.string.fasting),LearningModule("hajj",R.string.hajj))
 
-class GuideModel(app: Application): AndroidViewModel(app) {
-    private val prefs=app.getSharedPreferences("guide-learning-v1",0)
+class GuideModel(app: Application) : AndroidViewModel(app) {
     internal val content = GuideContentRepository(app.assets)
-    private val lessonPositions = mutableStateMapOf<String, String>().apply {
-        for ((moduleId, path) in content.paths) {
-            val stored = prefs.getString("lesson-position:$moduleId", null)
-            if (stored != null && path.any { it.id == stored }) put(moduleId, stored)
-        }
-    }
-    internal var readSteps by mutableStateOf(prefs.getStringSet("read-steps", emptySet()).orEmpty().toSet())
+    private val store = LearningProgressStore(app.getSharedPreferences("guide-learning-v1", 0))
+    internal var progress by mutableStateOf(store.load(content.paths))
+        private set
+    val favorites: Set<String> get() = progress.favorites
+    val goals: Set<String> get() = progress.goals
+    val finished: Set<String> get() = progress.finishedGoals
+    val completedActivities: Set<String> get() = progress.completedActivities
+    internal val readSteps: Set<String> get() = progress.completedReadings
+    internal var saveError by mutableStateOf(false)
         private set
 
-    internal fun lessonPosition(moduleId: String): String? = lessonPositions[moduleId]
+    internal fun replaceProgress(updated: LearningProgress): Boolean {
+        if (updated == progress) return true
+        saveError = !store.save(updated, content.paths.keys)
+        if (!saveError) progress = updated
+        return !saveError
+    }
+
+    internal fun dismissSaveError() { saveError = false }
+
+    internal fun lessonPosition(moduleId: String): String? = progress.positions[moduleId]
 
     internal fun saveLessonPosition(moduleId: String, step: LessonStep) {
-        if (lessonPositions[moduleId] == step.id) return
-        if (prefs.edit().putString("lesson-position:$moduleId", step.id).commit()) {
-            lessonPositions[moduleId] = step.id
-        }
+        replaceProgress(progress.copy(positions = progress.positions + (moduleId to step.id)))
     }
 
     internal fun toggleReading(step: LessonStep.Reading) {
-        val updated = if (step.id in readSteps) readSteps - step.id else readSteps + step.id
-        if (prefs.edit().putStringSet("read-steps", updated).commit()) readSteps = updated
+        replaceProgress(progress.copy(completedReadings = readSteps.toggled(step.id)))
+    }
+
+    internal fun toggleBookmark(reference: String) {
+        replaceProgress(progress.copy(bookmarks = progress.bookmarks.toggled(reference)))
     }
 
     internal fun isCompleted(step: LessonStep): Boolean = when (step) {
@@ -91,45 +101,24 @@ class GuideModel(app: Application): AndroidViewModel(app) {
         is LessonStep.Reading -> step.id in readSteps
     }
 
-    var favorites by mutableStateOf(prefs.getStringSet("favorites",emptySet())!!.toSet())
-        private set
-    var goals by mutableStateOf(prefs.getStringSet("goals",emptySet())!!.toSet())
-        private set
-    var finished by mutableStateOf(prefs.getStringSet("finished", emptySet()).orEmpty().toSet())
-        private set
-
-    var completedActivities by mutableStateOf(prefs.getStringSet("completed-activities", emptySet()).orEmpty().toSet())
-        private set
-
     fun toggleActivity(id: String) {
-        val updated = if (id in completedActivities) completedActivities - id else completedActivities + id
-        if (prefs.edit().putStringSet("completed-activities", updated).commit()) completedActivities = updated
+        replaceProgress(progress.copy(completedActivities = completedActivities.toggled(id)))
     }
 
     fun toggleFinished(id: String) {
-        if (id !in goals) return
-        val updated = if (id in finished) finished - id else finished + id
-        if (prefs.edit().putStringSet("finished", updated).commit()) finished = updated
+        if (id in goals) replaceProgress(progress.copy(finishedGoals = finished.toggled(id)))
     }
 
-    fun favorite(id:String) {
-        if(modules.none { it.id==id }) return
-        val updated = if (id in favorites) favorites - id else favorites + id
-        // Publish the selection only after it can survive a process stop.
-        if (prefs.edit().putStringSet("favorites", updated).commit()) {
-            favorites = updated
-        }
+    fun favorite(id: String) {
+        if (id in content.paths) replaceProgress(progress.copy(favorites = favorites.toggled(id)))
     }
-    fun goal(id:String) {
-        if(modules.none { it.id==id }) return
-        if (id in goals) return
-        val updated = goals + id
-        if (prefs.edit().putStringSet("goals", updated).commit()) {
-            goals = updated
-        }
+
+    fun goal(id: String) {
+        if (id in content.paths) replaceProgress(progress.copy(goals = goals + id))
     }
 }
 
+private fun Set<String>.toggled(id: String): Set<String> = if (id in this) this - id else this + id
 
 private data class Art(val x: Int, val y: Int, val w: Int, val h: Int, val color: Long = 0xFF0C3464)
 
@@ -157,7 +146,7 @@ private fun ReferenceArt(bitmap: ImageBitmap, art: Art, modifier: Modifier) {
 }
 
 @Composable
-fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
+fun HomeScreen(onSettings: () -> Unit, onLearningData: () -> Unit, model: GuideModel = viewModel()) {
     var section by rememberSaveable { mutableStateOf("home") }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedVerse by rememberSaveable { mutableStateOf<String?>(null) }
@@ -254,7 +243,7 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                             val verse = verses.firstOrNull { it.reference == selectedVerse }
                             if (verse != null) {
                                 PageTitle(stringResource(detail.title))
-                                QuranReading(detail.id, listOf(verse))
+                                QuranReading(detail.id, listOf(verse), model)
                                 return@Column
                             }
                             if (focused != null) {
@@ -262,7 +251,7 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                                 TextButton(onClick = { selectedActivity = null }) {
                                     Text(stringResource(detail.title))
                                 }
-                                QuranReading(detail.id, verses)
+                                QuranReading(detail.id, verses, model)
                                 return@Column
                             }
                             if (lessonOpen) {
@@ -282,7 +271,7 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                                     is LessonStep.Activity -> LearningActivityCard(
                                         lessons.first { it.id == step.id }, model, language)
                                     is LessonStep.Reading -> {
-                                        QuranReading(detail.id, model.content.verses(step.references))
+                                        QuranReading(detail.id, model.content.verses(step.references), model)
                                         CompletionCheckbox(R.string.reading_finished, model.isCompleted(step)) {
                                             model.toggleReading(step)
                                         }
@@ -325,7 +314,7 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                                 GoalCompletion(done) { model.toggleFinished(detail.id) }
                             }
                             FavoriteButton(detail, model)
-                            QuranReading(detail.id, verses)
+                            QuranReading(detail.id, verses, model)
                         }
                     }
                 } else if (section == "home") {
@@ -409,6 +398,7 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                         if (section == "progress") {
                             Text(stringResource(R.string.goal_progress, model.finished.size, model.goals.size))
                             Text(stringResource(R.string.activity_progress, activityCounts.values.sum(), activities.values.sumOf { it.size }))
+                            OutlinedButton(onClick = onLearningData) { Text(stringResource(R.string.learning_data)) }
                         }
                     }
                     val list = when (section) {
@@ -418,10 +408,27 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
                         }
                         else -> modules
                     }
-                    if (list.isEmpty()) item {
+                    val savedVerses = if (section == "favorites") {
+                        verseIndex.filter { it.verse.reference in model.progress.bookmarks }
+                    } else emptyList()
+                    if (list.isEmpty() && savedVerses.isEmpty()) item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(stringResource(if (section == "favorites") R.string.favorites_hint else R.string.goals_hint))
                             Button(onClick = { section = "library" }) { Text(stringResource(R.string.library)) }
+                        }
+                    }
+                    if (savedVerses.isNotEmpty()) {
+                        item(key = "bookmark-heading") {
+                            Text(stringResource(R.string.bookmarked_verses), style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.semantics { heading() })
+                        }
+                        items(savedVerses, key = { "bookmark-${it.verse.reference}" }) { result ->
+                            OutlinedButton(onClick = {
+                                selected = result.module.id
+                                selectedVerse = result.verse.reference
+                            }, modifier = Modifier.fillMaxWidth()) {
+                                Text("${stringResource(result.module.title)} · ${result.verse.reference}")
+                            }
                         }
                     }
                     if (section == "library") {
@@ -474,6 +481,13 @@ fun HomeScreen(onSettings: () -> Unit, model: GuideModel = viewModel()) {
             )
         }
         GuideNavigation(section, onSettings) { section = it; closeDetail() }
+    }
+    if (model.saveError) {
+        AlertDialog(onDismissRequest = model::dismissSaveError,
+            text = { Text(stringResource(R.string.learning_save_error)) },
+            confirmButton = {
+                TextButton(onClick = model::dismissSaveError) { Text(stringResource(R.string.back)) }
+            })
     }
 }
 
@@ -608,7 +622,7 @@ private fun LearningActivityCard(activity: LearningActivity, model: GuideModel, 
 }
 
 @Composable
-private fun QuranReading(moduleId: String, verses: List<QuranVerse>) {
+private fun QuranReading(moduleId: String, verses: List<QuranVerse>, model: GuideModel) {
     Text(stringResource(if (moduleId == "supplications") R.string.quran_supplications else R.string.quran_reading),
         color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge,
         modifier = Modifier.semantics { heading() })
@@ -622,6 +636,9 @@ private fun QuranReading(moduleId: String, verses: List<QuranVerse>) {
                 }
                 Text(verse.reference, color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.labelMedium.copy(textDirection = TextDirection.Ltr))
+                CompletionCheckbox(R.string.bookmark_verse, verse.reference in model.progress.bookmarks) {
+                    model.toggleBookmark(verse.reference)
+                }
             }
         }
     }

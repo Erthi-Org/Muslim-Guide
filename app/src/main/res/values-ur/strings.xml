@@ -89,4 +89,19 @@
  <string name="search_verses">آیات</string>
  <string name="quran_scholarly_pending">شرعی نظرثانی کا انتظار ہے</string>
  <string name="activity_source">ارثی کی تعلیمی سرگرمیاں</string>
+ <string name="learning_data">تعلیمی ڈیٹا</string>
+ <string name="learning_data_description">اپنی پیش رفت منتخب فائل میں محفوظ کریں یا پچھلی نقل بحال کریں۔</string>
+ <string name="backup_export">پیش رفت برآمد کریں</string>
+ <string name="backup_import">پیش رفت درآمد کریں</string>
+ <string name="learning_delete">پیش رفت حذف کریں</string>
+ <string name="backup_exported">پیش رفت برآمد ہو گئی۔</string>
+ <string name="backup_imported">پیش رفت بحال ہو گئی۔</string>
+ <string name="learning_deleted">پیش رفت حذف ہو گئی۔</string>
+ <string name="backup_error">نقل پڑھی یا محفوظ نہیں کی جا سکی۔</string>
+ <string name="backup_replace_confirm">اس فائل کی پیش رفت موجودہ پیش رفت کی جگہ لے گی۔</string>
+ <string name="backup_replace">پیش رفت بدلیں</string>
+ <string name="learning_delete_confirm">اس آلے پر اس ایپ سے پیش رفت، اہداف، پسندیدہ چیزیں اور نشانیاں حذف ہو جائیں گی۔</string>
+ <string name="learning_save_error">پیش رفت محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
+ <string name="bookmark_verse">آیت پر نشانی لگائیں</string>
+ <string name="bookmarked_verses">نشان زدہ آیات</string>
 </resources>

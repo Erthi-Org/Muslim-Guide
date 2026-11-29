@@ -89,4 +89,19 @@
  <string name="search_verses">Ayetler</string>
  <string name="quran_scholarly_pending">Dinî inceleme bekleniyor</string>
  <string name="activity_source">Erthi öğrenme etkinlikleri</string>
+ <string name="learning_data">Öğrenme verileri</string>
+ <string name="learning_data_description">İlerlemenizi seçtiğiniz bir dosyaya kaydedin veya önceki bir yedeği geri yükleyin.</string>
+ <string name="backup_export">İlerlemeyi dışa aktar</string>
+ <string name="backup_import">İlerlemeyi içe aktar</string>
+ <string name="learning_delete">İlerlemeyi sil</string>
+ <string name="backup_exported">İlerleme dışa aktarıldı.</string>
+ <string name="backup_imported">İlerleme geri yüklendi.</string>
+ <string name="learning_deleted">İlerleme silindi.</string>
+ <string name="backup_error">Yedek okunamadı veya kaydedilemedi.</string>
+ <string name="backup_replace_confirm">Bu dosyadaki ilerleme mevcut ilerlemenizin yerini alacak.</string>
+ <string name="backup_replace">İlerlemeyi değiştir</string>
+ <string name="learning_delete_confirm">İlerlemeniz, hedefleriniz, favorileriniz ve yer işaretleriniz bu cihazdaki uygulamadan silinecek.</string>
+ <string name="learning_save_error">İlerleme kaydedilemedi. Tekrar deneyin.</string>
+ <string name="bookmark_verse">Ayeti işaretle</string>
+ <string name="bookmarked_verses">İşaretlenen ayetler</string>
 </resources>

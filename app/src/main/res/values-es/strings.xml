@@ -89,4 +89,19 @@
  <string name="search_verses">Versículos</string>
  <string name="quran_scholarly_pending">Pendiente de revisión religiosa</string>
  <string name="activity_source">Actividades educativas de Erthi</string>
+ <string name="learning_data">Datos de aprendizaje</string>
+ <string name="learning_data_description">Guarda una copia de tu progreso en el archivo que elijas o restaura una copia anterior.</string>
+ <string name="backup_export">Exportar progreso</string>
+ <string name="backup_import">Importar progreso</string>
+ <string name="learning_delete">Eliminar progreso</string>
+ <string name="backup_exported">Progreso exportado.</string>
+ <string name="backup_imported">Progreso restaurado.</string>
+ <string name="learning_deleted">Progreso eliminado.</string>
+ <string name="backup_error">No se pudo leer o guardar la copia.</string>
+ <string name="backup_replace_confirm">El progreso de este archivo sustituirá tu progreso actual.</string>
+ <string name="backup_replace">Sustituir progreso</string>
+ <string name="learning_delete_confirm">Se eliminarán de esta aplicación tu progreso, objetivos, favoritos y marcadores en este dispositivo.</string>
+ <string name="learning_save_error">No se pudo guardar el progreso. Inténtalo de nuevo.</string>
+ <string name="bookmark_verse">Marcar versículo</string>
+ <string name="bookmarked_verses">Versículos marcados</string>
 </resources>

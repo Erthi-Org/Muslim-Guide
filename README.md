@@ -26,3 +26,9 @@ Debug APK: `app/build/outputs/apk/debug/app-debug.apk`. It uses a disposable Deb
 
 ## Next priorities
 Add sourced, licensed and human-reviewed lessons module by module, followed by real lesson progress, offline content packs and child-focused usability testing. The Canva reference was readable and informed the module structure; no paid assets were imported.
+
+## Move learning progress | نقل التقدّم
+
+Open **Progress → Learning data** to export or restore a JSON backup. Android asks where to save or open the file. Import requires confirmation before replacing the app's current learning data. Keep the exported file private. Appearance and language are configured on each device.
+
+افتح **التقدّم ← بيانات التعلّم** لتصدير نسخة من تقدّمك أو استعادتها. اختر الملف من منتقي ملفات Android، ثم أكّد الاستبدال عند الاستيراد. احتفظ بالملف في مكان خاص.

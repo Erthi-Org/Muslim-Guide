@@ -89,4 +89,19 @@
  <string name="search_verses">Verses</string>
  <string name="quran_scholarly_pending">Awaiting scholarly review</string>
  <string name="activity_source">Erthi learning activities</string>
+ <string name="learning_data">Learning data</string>
+ <string name="learning_data_description">Save a copy of your progress to a file you choose, or restore a previous backup.</string>
+ <string name="backup_export">Export progress</string>
+ <string name="backup_import">Import progress</string>
+ <string name="learning_delete">Delete progress</string>
+ <string name="backup_exported">Progress exported.</string>
+ <string name="backup_imported">Progress restored.</string>
+ <string name="learning_deleted">Progress deleted.</string>
+ <string name="backup_error">Could not read or save the backup.</string>
+ <string name="backup_replace_confirm">The progress in this file will replace your current progress.</string>
+ <string name="backup_replace">Replace progress</string>
+ <string name="learning_delete_confirm">Your progress, goals, favorites and bookmarks will be cleared from this app on this device.</string>
+ <string name="learning_save_error">Could not save progress. Try again.</string>
+ <string name="bookmark_verse">Bookmark verse</string>
+ <string name="bookmarked_verses">Bookmarked verses</string>
 </resources>

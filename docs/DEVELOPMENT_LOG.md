@@ -18,3 +18,9 @@
 
 - Search now indexes the existing verse text and surah/ayah references, including Arabic-Indic digits, and provides module, activity and verse filters. A verse result opens the referenced excerpt with Tanzil attribution. The library provides a local sources and licenses page with explicit pending scholarly review.
 - A duplicate resource key detected during source review was removed. The locale verifier now catches duplicate keys across all eight resources.
+
+## Portable learning data
+
+- Learning state now has a versioned JSON backup via Android's document picker. Import and deletion require confirmation. Files are limited to 32 KiB and validated before committing a replacement atomically to existing keys.
+- Verse bookmarks are distinct from module favorites and can be reopened from Favorites. Backups include both, plus goals, activity and reading confirmations, and resume positions. Appearance and language remain per device.
+- Added instrumentation coverage for backup round trips, invalid inputs, foundation-state compatibility and deletion. The Android run provides build and device evidence.

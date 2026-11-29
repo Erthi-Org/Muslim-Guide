@@ -89,4 +89,19 @@
  <string name="search_verses">الآيات</string>
  <string name="quran_scholarly_pending">بانتظار المراجعة الشرعية</string>
  <string name="activity_source">أنشطة إرثي التعليمية</string>
+ <string name="learning_data">بيانات التعلّم</string>
+ <string name="learning_data_description">احفظ نسخة من تقدمك في ملف تختاره، أو استعد نسخة سبق حفظها.</string>
+ <string name="backup_export">تصدير التقدّم</string>
+ <string name="backup_import">استيراد التقدّم</string>
+ <string name="learning_delete">حذف التقدّم</string>
+ <string name="backup_exported">تم تصدير التقدّم.</string>
+ <string name="backup_imported">تم استعادة التقدّم.</string>
+ <string name="learning_deleted">تم حذف التقدّم.</string>
+ <string name="backup_error">تعذّر قراءة الملف أو حفظه.</string>
+ <string name="backup_replace_confirm">سيحلّ التقدّم الموجود في الملف محل تقدّمك الحالي.</string>
+ <string name="backup_replace">استبدال التقدّم</string>
+ <string name="learning_delete_confirm">سيُحذف تقدّمك وأهدافك ومفضّلاتك وعلامات القراءة من هذا التطبيق على الجهاز.</string>
+ <string name="learning_save_error">تعذّر حفظ التقدّم. حاول مرة أخرى.</string>
+ <string name="bookmark_verse">حفظ علامة على الآية</string>
+ <string name="bookmarked_verses">الآيات المحفوظة</string>
 </resources>

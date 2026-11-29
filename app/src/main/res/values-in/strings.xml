@@ -89,4 +89,19 @@
  <string name="search_verses">Ayat</string>
  <string name="quran_scholarly_pending">Menunggu tinjauan keagamaan</string>
  <string name="activity_source">Aktivitas belajar Erthi</string>
+ <string name="learning_data">Data pembelajaran</string>
+ <string name="learning_data_description">Simpan salinan kemajuan ke berkas pilihan Anda atau pulihkan cadangan sebelumnya.</string>
+ <string name="backup_export">Ekspor kemajuan</string>
+ <string name="backup_import">Impor kemajuan</string>
+ <string name="learning_delete">Hapus kemajuan</string>
+ <string name="backup_exported">Kemajuan diekspor.</string>
+ <string name="backup_imported">Kemajuan dipulihkan.</string>
+ <string name="learning_deleted">Kemajuan dihapus.</string>
+ <string name="backup_error">Cadangan tidak dapat dibaca atau disimpan.</string>
+ <string name="backup_replace_confirm">Kemajuan dalam berkas ini akan menggantikan kemajuan saat ini.</string>
+ <string name="backup_replace">Ganti kemajuan</string>
+ <string name="learning_delete_confirm">Kemajuan, target, favorit, dan penanda akan dihapus dari aplikasi di perangkat ini.</string>
+ <string name="learning_save_error">Kemajuan gagal disimpan. Coba lagi.</string>
+ <string name="bookmark_verse">Tandai ayat</string>
+ <string name="bookmarked_verses">Ayat yang ditandai</string>
 </resources>

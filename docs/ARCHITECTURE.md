@@ -7,3 +7,5 @@
 - Repository source and APK checks run in Android CI. Debug builds support technical testing, with release packaging gated in `app/build.gradle.kts`.
 
 `GuideContentRepository.kt` loads the versioned `lesson-paths.json` asset, localizes activity display and resolves verse references to the unchanged Tanzil asset. Paths use stable step IDs. The `supplications` path contains five steps, while other paths currently contain three. The ViewModel stores per-module cursor and reading confirmations separately from activities and goals, using the existing learning preferences file. An opened lesson advances completion only when the learner explicitly checks a reading or activity.
+
+`LearningProgressStore` reads the existing foundation keys and commits the full learning snapshot in one preferences transaction. `LearningDataScreen` uses Android's document picker for explicit backup/export. Schema 1 validates types, IDs, position ownership, duplicate entries and goal consistency before confirmation. Invalid imports leave the snapshot untouched. Appearance and AppCompat locale settings remain in their own stores.

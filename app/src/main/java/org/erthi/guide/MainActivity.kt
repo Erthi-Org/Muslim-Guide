@@ -47,7 +47,7 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
-@Composable fun ErthiApp(appearance: AppearanceModel = viewModel()) {
+@Composable fun ErthiApp(appearance: AppearanceModel = viewModel(), guide: GuideModel = viewModel()) {
     val dark = when (appearance.appearance) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
     val colors = if (dark) darkColorScheme(
         primary = Color(0xFFE8CE88), onPrimary = Color(0xFF241B04), background = Color(0xFF0B1526),
@@ -65,7 +65,14 @@ class MainActivity : AppCompatActivity() {
     MaterialTheme(colorScheme = contrasted) { Surface(Modifier.fillMaxSize()) {
         val nav = rememberNavController()
         NavHost(nav, startDestination = "home") {
-            composable("home") { HomeScreen(onSettings = { nav.navigate("settings") }) }
+            composable("home") {
+                HomeScreen(
+                    onSettings = { nav.navigate("settings") },
+                    onLearningData = { nav.navigate("learning-data") },
+                    model = guide
+                )
+            }
+            composable("learning-data") { LearningDataScreen(guide) { nav.popBackStack() } }
             composable("settings") { SettingsScreen(appearance, { nav.popBackStack() }) }
         }
     } }

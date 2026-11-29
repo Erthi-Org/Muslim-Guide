@@ -89,4 +89,19 @@
  <string name="search_verses">Versets</string>
  <string name="quran_scholarly_pending">En attente de révision religieuse</string>
  <string name="activity_source">Activités pédagogiques Erthi</string>
+ <string name="learning_data">Données d’apprentissage</string>
+ <string name="learning_data_description">Enregistrez votre progression dans un fichier de votre choix ou restaurez une sauvegarde.</string>
+ <string name="backup_export">Exporter la progression</string>
+ <string name="backup_import">Importer la progression</string>
+ <string name="learning_delete">Supprimer la progression</string>
+ <string name="backup_exported">Progression exportée.</string>
+ <string name="backup_imported">Progression restaurée.</string>
+ <string name="learning_deleted">Progression supprimée.</string>
+ <string name="backup_error">Impossible de lire ou d’enregistrer la sauvegarde.</string>
+ <string name="backup_replace_confirm">Ce fichier remplacera votre progression actuelle.</string>
+ <string name="backup_replace">Remplacer la progression</string>
+ <string name="learning_delete_confirm">Votre progression, vos objectifs, vos favoris et vos marque-pages seront effacés de cette application sur cet appareil.</string>
+ <string name="learning_save_error">Impossible d’enregistrer la progression. Réessayez.</string>
+ <string name="bookmark_verse">Marquer le verset</string>
+ <string name="bookmarked_verses">Versets marqués</string>
 </resources>

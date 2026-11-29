@@ -76,7 +76,7 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-038 | P11 | Provide search filters and categories | Implemented | HomeScreen | Module, activity and verse categories; connected UI validation pending | Integration PR #8 |
 | MG-039 | P11 | Navigate from search results and maintain an offline source library | Implemented | HomeScreen | Direct verse result and offline source detail with review states; connected UI validation pending | Integration PR #8 |
 | MG-040 | P11 | Maintain offline module favorites | Verified | HomeScreen; GuideModel | Navigation and process restart suites | Baseline / see below |
-| MG-041 | P11 | Maintain separate bookmarks and last reading location | Missing | GuideModel | Pending persistence and UI tests | — |
+| MG-041 | P11 | Maintain separate bookmarks and last reading location | Implemented | GuideModel; HomeScreen | Verse bookmarks and reading positions; connected evidence pending | Integration PR #8 |
 
 ## Local state and media
 
@@ -89,9 +89,9 @@ Engineering verification is **15/89 (16.9%)**. The denominator is the fixed orig
 | MG-046 | P13 | Confirm media rights and audio scope | Blocked | NOTICE; CONTENT_REVIEW | Rights and editorial review pending | Human or owner |
 | MG-047 | P13 | Support accessible playback, pause, speed, repeat and audio focus if adopted | Missing | Media services | Pending scope and device tests | — |
 | MG-048 | P14 | Persist favorites, goals and activity completion through restart | Verified | GuideModel; ProcessRestartTest | Existing favorites, goals and activity state survived baseline CI | Baseline / see below |
-| MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; AppearanceModel | Lesson resume and reading persisted; quizzes and bookmarks pending | Integration PR #8 |
-| MG-050 | P14 | Import/export local versioned learning progress and optional backup | Missing | Local persistence; PRIVACY | Pending round-trip tests | — |
-| MG-051 | P14 | Migrate and validate progress, survive write failure and confirm deletion | Missing | GuideModel | Pending migration, fault and deletion tests | — |
+| MG-049 | P14 | Persist lesson progress, quizzes, bookmarks, settings and read location | Partial | GuideModel; LearningProgressStore | Reading, cursor, bookmarks and settings persist; quiz state pending | Integration PR #8 |
+| MG-050 | P14 | Import/export local versioned learning progress and optional backup | Implemented | LearningDataScreen; LearningProgress | Document picker and versioned validated backup; connected evidence pending | Integration PR #8 |
+| MG-051 | P14 | Migrate and validate progress, survive write failure and confirm deletion | Partial | LearningProgressStore; LearningDataScreen | Legacy keys, validation and confirmed deletion; fault-injection pending | Integration PR #8 |
 | MG-052 | P14 | Test rotation, locale, process death and app upgrades | Partial | Android test suites | Rotation and restart covered; upgrade pending | Baseline / see below |
 
 ## Accessibility, language and interface
