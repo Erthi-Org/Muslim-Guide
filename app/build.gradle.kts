@@ -92,6 +92,10 @@ tasks.register("dependencyInventory") {
                 "hashes" to listOf(mapOf("alg" to "SHA-256", "content" to digests.getValue(artifact)))
             )
         }
+        val uniqueComponents = components.groupBy { it.getValue("bom-ref") }.values.map { group ->
+            check(group.distinct().size == 1) { "Conflicting Debug artifacts share ${group.first()["bom-ref"]}" }
+            group.first()
+        }
         val bom = mapOf(
             "bomFormat" to "CycloneDX",
             "specVersion" to "1.5",
@@ -101,7 +105,7 @@ tasks.register("dependencyInventory") {
                 "name" to "org.erthi.guide",
                 "version" to (android.defaultConfig.versionName ?: "0.1.0-alpha") + "-debug"
             )),
-            "components" to components
+            "components" to uniqueComponents
         )
         layout.buildDirectory.file("debug-runtime.cdx.json").get().asFile
             .writeText(JsonOutput.prettyPrint(JsonOutput.toJson(bom)) + "\n")

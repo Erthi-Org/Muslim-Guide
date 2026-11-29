@@ -17,11 +17,16 @@ class ProcessRestartTest {
         val app = instrumentation.targetContext.applicationContext as Application
         val base = File(app.filesDir, "learning-progress-v1.json")
         val marker = File(app.filesDir, "progress-write-staged")
+        val packDirectory = File(app.cacheDir, "interrupted-pack-test")
+        val firstPack = contentPackFixture(1)
+        val packStore = ContentPackStore(packDirectory, fixturePackVerifier(firstPack, contentPackFixture(2)))
         when (phase) {
             "seed" -> {
                 app.deleteSharedPreferences("guide-learning-v1")
                 AtomicFile(base).delete()
                 marker.delete()
+                packDirectory.deleteRecursively()
+                packStore.install(firstPack)
                 instrumentation.runOnMainSync {
                     GuideModel(app).apply {
                         favorite("prayer")
@@ -39,6 +44,10 @@ class ProcessRestartTest {
                 val file = AtomicFile(base)
                 file.startWrite().use { output ->
                     output.write("{".encodeToByteArray())
+                    output.fd.sync()
+                }
+                AtomicFile(File(packDirectory, "course-fixture.zip")).startWrite().use { output ->
+                    output.write(byteArrayOf(0))
                     output.fd.sync()
                 }
                 marker.writeText("pending")
@@ -59,6 +68,10 @@ class ProcessRestartTest {
                     assertEquals(model.progress, GuideModel(app).progress)
                 }
                 assertEquals(setOf("2:43"), model.progress.bookmarks)
+                if (marker.exists()) {
+                    assertEquals(1, packStore.installed().single().version)
+                    assertTrue(!File(packDirectory, "course-fixture.zip.new").exists())
+                }
             }
             else -> error("Missing restart phase")
         }

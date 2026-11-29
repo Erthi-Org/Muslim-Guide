@@ -39,5 +39,5 @@ run_phase() {
   run_phase verify
   adb shell "run-as $package sh -c 'test ! -e files/learning-progress-v1.json.new'"
   adb shell run-as "$package" rm files/progress-write-staged
-  echo "Last committed snapshot survived a process stop during a staged write"
+  echo "Last committed progress and pack survived a process stop during staged writes"
 } 2>&1 | tee "$report"

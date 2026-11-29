@@ -16,7 +16,9 @@ def write_archive(destination, evidence):
     files = {
         name: (ROOT / name).read_bytes()
         for name in ("NOTICE.md", "LICENSE", "docs/CONTENT_REGISTRY.json", "docs/CONTENT_POLICY.md",
-                     "docs/CONTENT_REVIEW.md", "docs/CONTENT_PACKS.md", "docs/FEATURE_PARITY.md")
+                     "docs/CONTENT_REVIEW.md", "docs/CONTENT_PACKS.md", "docs/FEATURE_PARITY.md",
+                     "docs/HUMAN_ACCEPTANCE.md", "docs/RELEASE_CHECKLIST.md",
+                     "docs/DEPENDENCIES.md", "docs/DEBUG_RUNTIME_PINS.tsv")
     }
     for entry in registry["entries"]:
         content = (ROOT / entry["path"]).read_bytes()

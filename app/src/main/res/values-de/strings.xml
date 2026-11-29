@@ -134,4 +134,5 @@
  <string name="lesson_objectives_practice">Bearbeite die Übungen der Lektion.</string>
  <string name="guide_contact_address">admin@erthi.org</string>
  <string name="guide_navigation">Navigation</string>
+ <string name="unit_outline">Aktivitäten %1$d · Verse %2$d</string>
 </resources>

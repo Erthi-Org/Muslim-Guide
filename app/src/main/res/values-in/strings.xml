@@ -134,4 +134,5 @@
  <string name="lesson_objectives_practice">Selesaikan aktivitas latihan dalam pelajaran.</string>
  <string name="guide_contact_address">admin@erthi.org</string>
  <string name="guide_navigation">Navigasi</string>
+ <string name="unit_outline">Aktivitas %1$d · Ayat %2$d</string>
 </resources>

@@ -23,3 +23,5 @@ Read the module list in [the engineering matrix](FEATURE_PARITY.md). Use the ste
 5. Record rights, scholarly and language decisions against the exact asset digest and reviewed revision. Leave unresolved items pending.
 
 The quiz and supplementary pack catalogs remain empty for this review package. Review any future questions, responses, translations and pack resources against their own version and approved record before adding them.
+
+Use the [human acceptance worksheet](HUMAN_ACCEPTANCE.md) for review prompts, decision fields and privacy handling. The Debug runtime check records publisher URLs and POM license declarations. Asset redistribution, actual component notices and human acceptance remain open. Engineering-only synthetic captures remain in the instrumentation artifact.

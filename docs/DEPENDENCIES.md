@@ -6,3 +6,9 @@ Pinned build plugins: AGP 8.10.1, Kotlin/Compose compiler 2.2.21; Gradle 8.11.1;
 This check does not replace reviewing each dependency NOTICE or independently validating initially downloaded artifact digests. Gradle strict verification metadata is added only after it can be generated and inspected; absence is a recorded release blocker, not silently described as verified.
 
 The debug inventory task also generates `app/build/debug-runtime.cdx.json`, a CycloneDX 1.5 catalog of resolved debug-runtime artifacts with SHA-256. The inventory reports bytes resolved during the build. Independent checksum provenance, per-component license verification and release inventory remain open.
+
+## Debug runtime pin set
+
+The 79 distinct artifact identities in [DEBUG_RUNTIME_PINS.tsv](DEBUG_RUNTIME_PINS.tsv) were checked on 2026-11-29. The original runtime report counted 80 resolved entries because Gradle resolved the same AndroidX Core AAR twice with an identical digest. CycloneDX now emits one component per PURL and fails if two artifacts claim the same identity with different digests.
+
+Each pin was calculated from artifact bytes independently fetched from Google Maven or Maven Central and matched to the verified PR #8 Debug report. The listed POM or inherited parent POM declares Apache-2.0. CI checks the freshly resolved artifact list and every SHA-256 against the pins. The pin set covers Debug runtime artifacts. Gradle plugins, compiler/test tooling, redistribution notices and release-specific dependencies require separate review.

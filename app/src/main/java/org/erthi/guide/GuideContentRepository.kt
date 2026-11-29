@@ -16,7 +16,7 @@ internal sealed interface LessonStep {
 
 internal class GuideContentRepository(assets: AssetManager) {
     private val activityData = assets.readJson("learning-activities.json")
-    private val catalog = assets.readJson("lesson-paths.json")
+    private val catalog = assets.readJson("lesson-paths.json").also { require(it.getInt("schema") == 1) }
     private val assessmentData = assets.readJson("lesson-assessments.json").let { catalog ->
         require(catalog.getInt("schema") == 1)
         val entries = catalog.getJSONArray("entries")
@@ -62,6 +62,10 @@ internal class GuideContentRepository(assets: AssetManager) {
     }
 
     fun verses(references: List<String>): List<QuranVerse> = references.map(verses::getValue)
+
+    fun versesInModule(moduleId: String): List<QuranVerse> = verses(
+        paths.getValue(moduleId).filterIsInstance<LessonStep.Reading>().flatMap { it.references }
+    )
 
     fun assessment(id: String, language: String): AssessmentQuestion {
         val entry = assessmentData.getValue(id)

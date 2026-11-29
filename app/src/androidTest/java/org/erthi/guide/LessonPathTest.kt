@@ -96,6 +96,36 @@ class LessonPathTest {
         waitForText(step2Text)
     }
 
+    @Test fun supplicationsUsesItsOwnFiveStepPath() {
+        waitReady()
+        rule.onNodeWithText(rule.activity.getString(R.string.library)).performClick()
+        val title = rule.activity.getString(R.string.supplications)
+        scrollTo(title)
+        rule.onNodeWithText(title).performClick()
+        val outline = rule.activity.getString(R.string.unit_outline, 2, 3)
+        scrollTo(outline)
+        rule.onNodeWithText(outline).assertExists()
+        captureGuideScreen("supplications-outline")
+        val start = rule.activity.getString(R.string.lesson_start)
+        scrollTo(start)
+        rule.onNodeWithText(start).performClick()
+
+        val next = rule.activity.getString(R.string.next)
+        for (step in 1..5) {
+            waitForText(rule.activity.getString(R.string.lesson_step, step, 5))
+            if (step in 2..4) {
+                val reference = listOf("2:201", "7:23", "14:40")[step - 2]
+                scrollTo(reference)
+                rule.onNodeWithText(reference).assertExists()
+            }
+            if (step < 5) {
+                scrollTo(next)
+                rule.onNodeWithText(next).performClick()
+            }
+        }
+        rule.onNodeWithText(next).assertDoesNotExist()
+    }
+
     @Test fun lessonAllDoneBannerShowsWhenBothActivitiesCompleted() {
         waitReady()
         rule.onNodeWithText(rule.activity.getString(R.string.library)).performClick()

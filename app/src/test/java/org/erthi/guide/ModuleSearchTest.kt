@@ -5,20 +5,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ModuleSearchTest {
+    private fun matchesText(text: String, query: String) =
+        matchesIndexedQuery(indexSearchText(text), indexSearchText(query))
+
     @Test fun unaccentedQueryFindsLocalizedTitles() {
-        assertTrue(matchesModuleQuery("Éthique", "  ethique "))
-        assertTrue(matchesModuleQuery("الصَّلَاة", "الصلاة"))
+        assertTrue(matchesText("Éthique", "  ethique "))
+        assertTrue(matchesText("الصَّلَاة", "الصلاة"))
     }
 
     @Test fun findsLocalizedVerseReferencesAndArabicText() {
-        assertTrue(matchesModuleQuery("14:40", "١٤:٤٠"))
+        assertTrue(matchesText("14:40", "١٤:٤٠"))
         val verse = indexVerseText("ٱلسَّمَـٰوَٰتِ")
         assertTrue(matchesIndexedQuery(verse, indexSearchText("السماوات")))
         assertTrue(matchesIndexedQuery(verse, indexSearchText("السموت")))
-        assertFalse(matchesModuleQuery("14:40", "ً"))
+        assertFalse(matchesText("14:40", "ً"))
     }
 
     @Test fun unrelatedQueryDoesNotMatch() {
-        assertFalse(matchesModuleQuery("Éthique", "zakat"))
+        assertFalse(matchesText("Éthique", "zakat"))
     }
 }

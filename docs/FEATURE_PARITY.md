@@ -34,14 +34,14 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | MG-003 | P1 | Integrate foundation, PR #7 and reusable later APK tooling | Implemented | Git tree; PR #8 | Integration present; build and emulator suites passed | a461ffb / run 46210714712 |
 | MG-004 | P1 | Keep cloud AI workflows outside application integration | Implemented | Git tree | Branch comparison | 5e254d2 / local or PR |
 | MG-005 | P2 | Kotlin, Material 3, Compose, ViewModels and offline startup | Verified | MainActivity; HomeScreen | Build and connected suites | Baseline / see below |
-| MG-006 | P2 | Separate UI, content repository, domain and local persistence | Implemented | GuideModel; GuideContentRepository; LearningProgressStore | ViewModel, content, storage and Compose separated; final integration evidence pending | Integration PR #8 |
+| MG-006 | P2 | Separate UI, content repository, domain and local persistence | Implemented | GuideModel; GuideContentRepository; LearningProgressStore | Module registry and search index extracted; content, state and UI remain independently testable | Integration PR #8 |
 | MG-007 | P2 | Versioned, validated content schema independent of UI | Verified | GuideContentRepository; lesson-paths.json | Schema 1, stable IDs and coverage passed in CI | 9e90e6e / run 46208769230 |
 
 ## Original curriculum
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-008 | P3 | Preserve 11 modules with unit introductions and objectives | Partial | HomeScreen; resources | Original 11 titles and common reading/practice objectives; tailored module descriptions pending | Integration PR #8 |
+| MG-008 | P3 | Preserve 11 modules with unit introductions and objectives | Partial | HomeScreen; resources | Original module titles and sourced-content counts; tailored educational descriptions pending | Integration PR #8 |
 | MG-009 | P3 | Cover the units with sequential, sourced lessons | Partial | HomeScreen; content registry | LessonPathTest exercises prayer path | Baseline / see below |
 | MG-010 | P3 | Provide 22 initial bilingual activity prompts | Verified | learning-activities.json | Source checks and activity navigation | Baseline / see below |
 | MG-011 | P3 | Provide unit reviews and per-unit lesson completion | Missing | HomeScreen | Pending domain and UI tests | — |
@@ -60,7 +60,7 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-022 | P7 | Render variable-length, data-driven lesson steps | Implemented | GuideContentRepository; lesson-paths.json; HomeScreen | Static variable-length catalog checks pass; emulator coverage pending | Integration PR #8 |
+| MG-022 | P7 | Render variable-length, data-driven lesson steps | Implemented | GuideContentRepository; lesson-paths.json; HomeScreen | Added a five-step path case alongside the three-step prayer case; continuation CI pending | Integration PR #8 |
 | MG-023 | P7 | Navigate previous/next and resume a step after restart | Verified | HomeScreen; GuideModel | Prior/next and cursor resume passed on both APIs | 9e90e6e / run 46208769230 |
 | MG-024 | P7 | Render text, verses and activities inside paths | Partial | HomeScreen | LessonPathTest | Baseline / see below |
 | MG-025 | P7 | Include licensed lesson media, assessments and review steps where approved | Missing | Content schema; lesson UI | Pending content and tests | — |
@@ -101,9 +101,9 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-053 | P15 | Expose semantics, labels, focus order and status announcements | Partial | HomeScreen; MainActivity | Compose checks cover some state | Baseline / see below |
-| MG-054 | P15 | Ensure accessible navigation, search and assessment controls | Partial | HomeScreen; ACCESSIBILITY | Navigation and search connected tests; assessment missing | Baseline / see below |
-| MG-055 | P15 | Provide high contrast, target sizes and 200% text | Partial | MainActivity; HomeScreen | Prior API 35 200% captures in Arabic/dark and English/light; tablet and physical contrast pending | a461ffb / run 46210714712 |
+| MG-053 | P15 | Expose semantics, labels, focus order and status announcements | Partial | HomeScreen; MainActivity | Added announced empty search state and distinct matching-choice labels; human focus order review pending | Baseline / see below |
+| MG-054 | P15 | Ensure accessible navigation, search and assessment controls | Partial | HomeScreen; ACCESSIBILITY | Search, navigation, sources and quiz UI instrumentation; physical TalkBack acceptance tracked separately | Baseline / see below |
+| MG-055 | P15 | Provide high contrast, target sizes and 200% text | Partial | MainActivity; HomeScreen | Compact 200% search, lesson and source cases; tabletop and physical evidence pending | a461ffb / run 46210714712 |
 | MG-056 | P15 | Exercise RTL/LTR, portrait/landscape, keyboard and media alternatives | Partial | Resources; Android suites | RTL and orientation cases; keyboard/media pending | Baseline / see below |
 | MG-057 | P15 | Conduct TalkBack acceptance on real devices with blind and low-vision users | Blocked | ACCESSIBILITY | Human sessions pending | Human or owner |
 | MG-058 | P16 | Maintain eight nonempty matching resource sets with compatible format arguments | Verified | values resources; verify_foundation.py | Static locale audit | Baseline / see below |
@@ -122,22 +122,22 @@ Engineering verification is **27/89 (30.3%)**. The denominator is the fixed orig
 | MG-066 | P18 | Audit exported components, private data, logging and dependency security | Partial | Manifest; SECURITY; DEPENDENCIES | Manifest inspected; full dependency audit pending | Integration audit |
 | MG-067 | P18 | Validate import, deletion and shared-device privacy controls | Partial | Local persistence and import | Import and confirmed deletion regression tests added; physical shared-device review pending | PR #8 continuation |
 | MG-068 | P19 | Keep minimum API 26 and targeted API 35 coverage | Verified | Gradle; Android workflow | Build and both emulator jobs | Baseline / see below |
-| MG-069 | P19 | Measure startup, modules, search, resource use and APK size reproducibly | Partial | measure_emulator_startup.sh; Android workflow | Cold-start samples and Debug APK artifact; additional metrics pending | Integration PR #8 |
+| MG-069 | P19 | Measure startup, modules, search, resource use and APK size reproducibly | Implemented | measure_emulator_startup.sh; Android workflow | Cold starts, index/load lookup timings, PSS and APK size recorded by emulator runner; continuation CI pending | Integration PR #8 |
 | MG-070 | P19 | Measure long sessions, low-end devices, ANR and memory on real devices | Blocked | Performance evidence | Physical devices pending | Human or owner |
 | MG-071 | P20 | Run JVM, lint, instrumentation and process restart checks on baseline | Verified | Android workflow | Build and both emulator jobs | Baseline / see below |
 | MG-072 | P20 | Cover semantics, Quran integrity, activity persistence, search and locale regression | Partial | Android and Python suites | Existing suites cover subsets | 5e254d2 / local or PR |
-| MG-073 | P20 | Add engine, import, packs, upgrades, storage failure and performance tests | Partial | Test suites; TEST_PLAN | Engine, import, pack, upgrade and fault regression suites added; performance coverage pending | PR #8 continuation |
+| MG-073 | P20 | Add engine, import, packs, upgrades, storage failure and performance tests | Implemented | Test suites; TEST_PLAN | Engine, document, pack, interruption, upgrade and resource tests added; continuation CI pending | PR #8 continuation |
 | MG-074 | P20 | Cover compact/tablet, orientation, 200% font and representative languages | Partial | Android suites | Baseline RTL/LTR API 35 captures at 200% and connected rotation; broader tablet matrix pending | a461ffb / run 46210714712 |
 
 ## Rights, review and release
 
 | ID | Stage | Requirement | Status | Implementation | Verification or remaining work | Revision / human gate |
 | --- | --- | --- | --- | --- | --- | --- |
-| MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Partial | NOTICE; CONTENT_REGISTRY; app/build.gradle.kts | Runtime inventory generated; component licenses pending | Baseline / see below |
-| MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Partial | app/build.gradle.kts; Android workflow | Debug runtime CycloneDX generated; independent dependency verification pending | Integration PR #8 |
+| MG-075 | P21 | Maintain notices, source provenance and dependency inventory | Partial | NOTICE; CONTENT_REGISTRY; app/build.gradle.kts | Component POM declarations and Debug inventory archived; individual redistribution notices pending | Baseline / see below |
+| MG-076 | P21 | Pin trusted dependency digests and generate SBOM | Implemented | app/build.gradle.kts; Android workflow | 79 unique Debug runtime SHA-256 pins checked against official publishers; CI gate pending | Integration PR #8 |
 | MG-077 | P21 | Generate Debug APK SHA-256 and verify debug signature | Verified | Android workflow | Build job passed | Baseline / see below |
 | MG-078 | P21 | Verify redistribution rights for artwork, fonts, translations and media | Blocked | NOTICE; CONTENT_REVIEW | Rights acceptance pending | Human or owner |
-| MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Verified | CONTENT_REVIEW; prepare_content_review.py | Review archive produced from source digests and matching API 26/35 captures | d6d0d4c / run 46210277672 |
+| MG-079 | P22 | Assemble review package with texts, source records, hashes, IDs and captures | Verified | CONTENT_REVIEW; prepare_content_review.py | Prior review archive passed; continuation adds a privacy-preserving acceptance worksheet | d6d0d4c / run 46210277672 |
 | MG-080 | P22 | Obtain scholarly and editorial decisions across all educational material | Blocked | CONTENT_REVIEW | Human review pending | Human or owner |
 | MG-081 | P23 | Maintain developer, build, contributing, privacy and source documentation | Partial | README; CONTRIBUTING; PRIVACY; TEST_PLAN | Build process and source links present | Integration audit |
 | MG-082 | P23 | Complete Arabic/English user, family, teacher, TalkBack and data guides | Missing | Documentation | Pending features and human workflow validation | — |

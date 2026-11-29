@@ -21,3 +21,7 @@ CI records five emulator cold-start samples per API using `am start -W` TotalTim
 - The process-stop suite starts an actual staged private-file write, force-stops the app from ADB and verifies the last committed snapshot after restart.
 - The upgrade suite builds Debug version 1 from `a461ffbeccf40747375adc385dd613322ca9cd02`, seeds its learning state, installs Debug version 2 in place with the same ephemeral key, migrates the snapshot and verifies it after a new process starts.
 - Corruption and limit tests cover bounded UTF-8 and ZIP reads, the pack root-entry allowlist, duplicate approvals/modules, incompatible updates, retry and preservation of the earlier file. The regression fixtures contain no religious content.
+
+## Search and resource measurements
+
+The emulator report captures the API and ABI, index-build and content-load times, five deterministic batches of 500 warm lookups per locale, and instrumented-process PSS. Its workload verifies every returned result and covers Arabic-Indic references, exact references, activity and module titles, and misses. The runner also records the app process's `dumpsys meminfo` after startup, the Debug APK byte count, five cold starts, and the tested revision. These samples characterize emulator behavior. Physical-device thermal, memory-pressure, long-session and ANR acceptance use the [human acceptance packet](HUMAN_ACCEPTANCE.md).

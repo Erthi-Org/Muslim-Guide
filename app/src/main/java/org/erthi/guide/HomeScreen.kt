@@ -50,15 +50,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Stable identifiers survive locale changes; no reviewed religious lessons are fabricated. */
-data class LearningModule(val id: String, val title: Int)
-val modules=listOf(
-    LearningModule("child",R.string.child),LearningModule("prayer",R.string.learn_prayer),
-    LearningModule("hisn",R.string.hisn),LearningModule("prophets",R.string.prophets),
-    LearningModule("manners",R.string.manners),LearningModule("creed",R.string.creed),
-    LearningModule("seerah",R.string.seerah),LearningModule("supplications",R.string.supplications),
-    LearningModule("zakat",R.string.zakat),LearningModule("fasting",R.string.fasting),LearningModule("hajj",R.string.hajj))
-
 private data class Art(val x: Int, val y: Int, val w: Int, val h: Int, val color: Long = 0xFF0C3464)
 
 // Source rectangles contain illustrations only. Text and controls are native Compose elements.
@@ -115,40 +106,14 @@ fun HomeScreen(
     val activityCounts = activities.mapValues { (_, lessons) ->
         lessons.count { it.id in model.completedActivities }
     }
-    val visible = modules.filter {
-        (searchFilter in listOf(SearchFilter.All, SearchFilter.Modules) || query.isBlank()) &&
-            matchesModuleQuery(stringResource(it.title), query)
+    val titles = modules.associateWith { stringResource(it.title) }
+    val searchIndex = remember(titles, activities, model.content) {
+        GuideSearchIndex(titles, activities, model.content)
     }
-    val indexedQuery = remember(query) { indexSearchText(query) }
-    val activityMatches = remember(indexedQuery, activities, searchFilter) {
-        if (indexedQuery.isEmpty() || searchFilter !in listOf(SearchFilter.All, SearchFilter.Activities)) {
-            emptyList()
-        } else {
-            modules.flatMap { module ->
-                activities.getValue(module.id).mapIndexedNotNull { index, activity ->
-                    val matches = listOf(activity.title, activity.body).any {
-                        matchesIndexedQuery(indexSearchText(it), indexedQuery)
-                    }
-                    if (matches) ActivityMatch(module, index, activity) else null
-                }
-            }
-        }
-    }
-    val verseIndex = remember(model.content) {
-        modules.flatMap { module ->
-            val readings = model.content.paths.getValue(module.id).filterIsInstance<LessonStep.Reading>()
-            model.content.verses(readings.flatMap { it.references }).map { verse ->
-                VerseMatch(module, verse, indexVerseText(verse.text))
-            }
-        }
-    }
-    val verseMatches = remember(indexedQuery, searchFilter, verseIndex) {
-        if (searchFilter !in listOf(SearchFilter.All, SearchFilter.Verses)) emptyList()
-        else verseIndex.filter {
-            matchesIndexedQuery(it.verse.reference, indexedQuery) ||
-                matchesIndexedQuery(it.indexedText, indexedQuery)
-        }
-    }
+    val results = remember(query, searchFilter, searchIndex) { searchIndex.find(query, searchFilter) }
+    val visible = results.modules
+    val activityMatches = results.activities
+    val verseMatches = results.verses
     fun closeDetail() {
         selected = null
         selectedActivity = null
@@ -249,8 +214,7 @@ fun HomeScreen(
                             val path = model.content.paths.getValue(detail.id)
                             val cursor = lessonPosition
                             val focused = selectedActivity?.let(lessons::getOrNull)
-                            val verses = model.content.verses(path.filterIsInstance<LessonStep.Reading>()
-                                .flatMap { it.references })
+                            val verses = model.content.versesInModule(detail.id)
                             val verse = verses.firstOrNull { it.reference == selectedVerse }
                             if (verse != null) {
                                 PageTitle(stringResource(detail.title))
@@ -283,6 +247,7 @@ fun HomeScreen(
                                 Text(stringResource(if (cursor == null) R.string.lesson_start else R.string.lesson_resume))
                             }
                             Text(stringResource(R.string.lesson_progress, path.count(model::isCompleted), path.size))
+                            Text(stringResource(R.string.unit_outline, lessons.size, verses.size))
                             lessons.forEach { LearningActivityCard(it, model, language) }
 
                             Button(onClick = { model.goal(detail.id) }, enabled = detail.id !in model.goals) {
@@ -388,7 +353,7 @@ fun HomeScreen(
                         else -> modules
                     }
                     val savedVerses = if (section == "favorites") {
-                        verseIndex.filter { it.verse.reference in model.progress.bookmarks }
+                        searchIndex.verses.filter { it.verse.reference in model.progress.bookmarks }
                     } else emptyList()
                     if (list.isEmpty() && savedVerses.isEmpty()) item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -615,16 +580,6 @@ private fun GuideNavigation(section: String, onSettings: () -> Unit, navigate: (
         }
     }
 }
-
-// Keep the bundled activity order stable because its positions are stored locally.
-private enum class SearchFilter(val label: Int) {
-    All(R.string.search_all), Modules(R.string.search_modules), Activities(R.string.search_activities),
-    Verses(R.string.search_verses)
-}
-
-private data class VerseMatch(val module: LearningModule, val verse: QuranVerse, val indexedText: String)
-
-private data class ActivityMatch(val module: LearningModule, val index: Int, val activity: LearningActivity)
 
 @Composable
 private fun LearningActivityCard(activity: LearningActivity, model: GuideModel, language: String) {

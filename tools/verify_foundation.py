@@ -52,7 +52,7 @@ if (r/'docs/upstream/IMPORT_MANIFEST.json').exists():
 print('Eight locale sets, format arguments, privacy manifest, content registry and credential guards: PASS')
 
 activities = json.loads((r/'app/src/main/assets/learning-activities.json').read_text())
-module_ids = set(re.findall(r'LearningModule\("([^"]+)"', (r/'app/src/main/java/org/erthi/guide/HomeScreen.kt').read_text()))
+module_ids = set(re.findall(r'LearningModule\("([^"]+)"', (r/'app/src/main/java/org/erthi/guide/GuideCurriculum.kt').read_text()))
 assert set(activities) == module_ids
 assert all(len(rows) == 2 and all(len(row) == 4 and all(isinstance(x, str) and x.strip() for x in row) for row in rows) for rows in activities.values())
 print("Offline activities: two bilingual entries per module")
@@ -140,3 +140,11 @@ for approval in pack_registry['packs']:
     pack_ids.add(identifier)
     pack_digests.add(approval['sha256'])
 print('Offline pack approval registry: PASS')
+
+matrix = (r / 'docs/FEATURE_PARITY.md').read_text()
+requirements = re.findall(r'^\| (MG-\d{3}) \| [^|]+ \| [^|]+ \| (\w+) \|', matrix, re.MULTILINE)
+assert [key for key, _ in requirements] == [f'MG-{index:03d}' for index in range(1, 90)]
+assert all(status in {'Blocked', 'Missing', 'Partial', 'Implemented', 'Verified'} for _, status in requirements)
+verified = sum(status == 'Verified' for _, status in requirements)
+assert f'**{verified}/89 ({100 * verified / 89:.1f}%)**' in matrix
+print(f'Requirements matrix: {verified} Verified of 89 tracked')

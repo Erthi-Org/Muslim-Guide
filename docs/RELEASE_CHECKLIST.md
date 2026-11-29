@@ -13,3 +13,5 @@
 Debug is only for technical testing and is signed with a disposable Debug certificate. Production Gradle packaging is blocked. Debug APK availability does not mean the above gates passed. No real religious lessons are fabricated to fill empty screens.
 
 See [the engineering matrix](FEATURE_PARITY.md) and [content review intake](CONTENT_REVIEW.md) for dated evidence and owners of the remaining checks.
+
+The Android CI evidence distinguishes in-place Debug upgrade and local fixture-based document testing from provider and physical-device acceptance. The human review packet includes the [acceptance worksheet](HUMAN_ACCEPTANCE.md) and the declared-license and checksum inventory for Debug runtime.

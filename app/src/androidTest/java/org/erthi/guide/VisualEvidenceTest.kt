@@ -4,6 +4,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -32,6 +33,7 @@ class VisualEvidenceTest {
 
     @Test fun prayerAndSourcesRemainReachableAtDoubleFontScale() {
         assertEquals(2f, rule.activity.resources.configuration.fontScale, 0.05f)
+        assertTrue(rule.activity.resources.configuration.screenWidthDp <= 340)
         for ((code, language, theme) in listOf(
             Triple("en", "English", R.string.light),
             Triple("ar", "العربية", R.string.dark)
@@ -39,6 +41,8 @@ class VisualEvidenceTest {
             chooseDestination(R.string.more)
             chooseSetting(language)
             rule.waitUntil(30000) { rule.activity.resources.configuration.locales[0].language == code }
+            assertEquals(if (code == "ar") android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR,
+                rule.activity.resources.configuration.layoutDirection)
             chooseSetting(rule.activity.getString(theme))
             chooseSetting(rule.activity.getString(R.string.back))
 
@@ -63,6 +67,17 @@ class VisualEvidenceTest {
             rule.onNode(step).assertIsDisplayed()
             capture("lesson-prayer-${code}-200")
             chooseSetting(rule.activity.getString(R.string.back))
+
+            chooseDestination(R.string.home)
+            val search = rule.onNode(hasSetTextAction())
+            search.performTextReplacement("١٤:٤٠")
+            search.performImeAction()
+            rule.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
+            val verseFilter = hasText(rule.activity.getString(R.string.search_verses)) and hasClickAction()
+            rule.onNode(verseFilter).performScrollTo().performClick().assertIsSelected()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("14:40"))
+            rule.onNodeWithText("14:40").assertIsDisplayed()
+            capture("search-${code}-200")
         }
     }
 }

@@ -121,7 +121,7 @@ internal fun contentPackFixture(
             if (extraEntry) put("unexpected.txt", byteArrayOf(0))
         }
         for ((name, content) in entries) {
-            zip.putNextEntry(ZipEntry(name))
+            zip.putNextEntry(ZipEntry(name).apply { time = 0 })
             zip.write(content)
             zip.closeEntry()
         }

@@ -6,7 +6,7 @@ https://erthi.org · admin@erthi.org
 Offline Android alpha with the original 11 modules and 22 Arabic/English activities, sourced Quran excerpts, guided lesson paths, local search and portable learning progress. The original prompts and lesson placement await human review. Activity, reading, quiz and goal state are tracked independently.
 
 ## Test status and scope
-This is 0.1.0-alpha, for technical testing. No scholarly certification, production readiness or physical-device validation is claimed. Erthi is a personal free/open-source initiative; the GitHub organization is not asserted to be an independent legal entity. No legal HifzAI IP assignment is claimed.
+This is 0.1.0-alpha.1, for technical testing. No scholarly certification, production readiness or physical-device validation is claimed. Erthi is a personal free/open-source initiative; the GitHub organization is not asserted to be an independent legal entity. No legal HifzAI IP assignment is claimed.
 
 - Kotlin / Jetpack Compose / Material 3 / ViewModel, Navigation and private local persistence.
 - Arabic-first resources plus English, French, Turkish, Urdu, Indonesian, German and Spanish. AppCompat app-language settings recreate safely; RTL/LTR follows locale. Native-speaker review remains pending.

@@ -60,3 +60,7 @@
 - Resumed from PR head `a461ffbeccf40747375adc385dd613322ca9cd02` and its [verified Android run](https://github.com/Erthi-Org/Muslim-Guide/actions/runs/46210714712). The requirement scope remains 89.
 - Added connected cases for all quiz formats, bookmark reopening, Android document-result backup and pack flows, invalid inputs, and write failure. Synthetic captures are retained in engineering artifacts and excluded from the human content packet.
 - Learning progress now uses a private atomic snapshot. Migration reads the version 1 preferences, preserves a durable copy before deletion of the old preferences and is exercised by an in-place Debug upgrade. The process harness stops the app while a replacement is staged.
+
+- Extracted the stable 11-module registry and reusable offline index. Added a sourced-content outline and a five-step supplications regression without changing curriculum asset bytes.
+- Added compact 320×640-equivalent emulator coverage for search, lesson and sources in RTL/LTR at 200% font, and raw search, stability, memory and APK measurements. The review packet carries a private-record acceptance worksheet.
+- Verified the 79 distinct Debug runtime artifacts against bytes from the official Maven publishers and recorded POM license declarations. The SBOM now removes the one identical duplicate AndroidX Core artifact and fails on conflicting identities.

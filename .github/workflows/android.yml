@@ -28,6 +28,8 @@ jobs:
           python3 -m unittest discover -s tools
       - name: Tests, lint, dependency inventory and Debug APK
         run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:dependencyInventory --no-daemon --stacktrace
+      - name: Verify resolved Debug runtime artifact pins
+        run: python3 tools/verify_runtime_inventory.py app/build/debug-runtime.cdx.json
       - name: Check APK permissions, signature and checksum
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
@@ -102,6 +104,9 @@ jobs:
             app/build/upgrade-report.txt
             app/build/font-scale-report.txt
             app/build/emulator-startup.tsv
+            app/build/emulator-search.tsv
+            app/build/emulator-app-memory.txt
+            app/build/debug-apk-bytes.txt
           if-no-files-found: ignore
   content-review-packet:
     runs-on: ubuntu-latest
