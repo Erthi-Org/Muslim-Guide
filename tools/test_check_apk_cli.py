@@ -1,5 +1,6 @@
 """CLI tests for check_apk.py — argument validation and APK content checks."""
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -11,11 +12,17 @@ SCRIPT = Path(__file__).parent / "check_apk.py"
 PERMISSIONS_OK = "package: org.erthi.guide\n"
 
 
-def _make_apk(*lib_names: str) -> bytes:
+def _make_apk(*lib_names: str, content=True) -> bytes:
     """Return a minimal valid zip (APK) optionally containing named .so entries."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
         zf.writestr("AndroidManifest.xml", "")
+        if content:
+            root = SCRIPT.parent.parent
+            registry = json.loads((root / "docs/CONTENT_REGISTRY.json").read_text())
+            for entry in registry["entries"]:
+                if entry["path"].startswith("app/src/main/assets/"):
+                    zf.write(root / entry["path"], entry["path"].removeprefix("app/src/main/"))
         for name in lib_names:
             zf.writestr(name, "")
     return buf.getvalue()
@@ -72,6 +79,19 @@ class TestApkChecks(unittest.TestCase):
         r = self._run(self.apk_ok, self.perms_ok)
         self.assertEqual(r.returncode, 0)
         self.assertIn("passed", r.stdout)
+
+    def test_missing_registered_asset_fails(self):
+        self.apk_ok.write_bytes(_make_apk(content=False))
+        result = self._run(self.apk_ok, self.perms_ok)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("assets/quran/dua-uthmani-1.1.txt", result.stderr)
+
+    def test_changed_quran_bytes_fail(self):
+        with zipfile.ZipFile(self.apk_ok, "w") as archive:
+            archive.writestr("assets/quran/dua-uthmani-1.1.txt", b"changed")
+        result = self._run(self.apk_ok, self.perms_ok)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("SHA-256 mismatch for assets/quran/", result.stderr)
 
     def test_allowed_library_passes(self):
         apk = self._tmp_dir / "allowed_lib.apk"
