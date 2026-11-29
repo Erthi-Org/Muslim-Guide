@@ -113,4 +113,9 @@
  <string name="pack_remove">Paket entfernen</string>
  <string name="pack_remove_confirm">Paket %1$s von diesem Gerät entfernen?</string>
  <string name="pack_removed">Paket entfernt.</string>
+ <string name="assessment_check">Antwort prüfen</string>
+ <string name="assessment_correct">Richtige Antwort.</string>
+ <string name="assessment_incorrect">Überprüfe deine Antwort und versuche es erneut.</string>
+ <string name="assessment_passed">Du hast dieses Quiz bestanden.</string>
+ <string name="assessment_prerequisites">Schließe zuerst die erforderlichen Schritte ab.</string>
 </resources>

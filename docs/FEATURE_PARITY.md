@@ -62,11 +62,11 @@ Engineering verification is **19/89 (21.3%)**. The denominator is the fixed orig
 | MG-023 | P7 | Navigate previous/next and resume a step after restart | Verified | HomeScreen; GuideModel | Prior/next and cursor resume passed on both APIs | 9e90e6e / run 46208769230 |
 | MG-024 | P7 | Render text, verses and activities inside paths | Partial | HomeScreen | LessonPathTest | Baseline / see below |
 | MG-025 | P7 | Include licensed lesson media, assessments and review steps where approved | Missing | Content schema; lesson UI | Pending content and tests | — |
-| MG-026 | P8 | Define learning paths, prerequisites and objectives | Partial | HomeScreen | Prayer path exists | Baseline / see below |
-| MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Partial | GuideModel; HomeScreen | Lesson position, reading, activity and goal now distinct; quizzes pending | Integration PR #8 |
-| MG-028 | P8 | Implement multiple choice and true/false | Missing | Learning engine | Pending domain and UI tests | — |
-| MG-029 | P8 | Implement matching and ordering | Missing | Learning engine | Pending domain and UI tests | — |
-| MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Missing | Learning engine; CONTENT_REVIEW | Pending engine and sourced items | — |
+| MG-026 | P8 | Define learning paths, prerequisites and objectives | Partial | GuideContentRepository; HomeScreen | Paths and prerequisites implemented; full per-unit objectives and pedagogy pending | Integration PR #8 |
+| MG-027 | P8 | Distinguish lesson opened, reading, activities, quizzes and goals | Implemented | GuideModel; LearningProgress | Cursor, reading, activity, assessment and goal state are distinct; combined CI pending | Integration PR #8 |
+| MG-028 | P8 | Implement multiple choice and true/false | Implemented | AssessmentQuestion; AssessmentCard | Choice and true/false, with synthetic JVM/Compose cases | Integration PR #8 |
+| MG-029 | P8 | Implement matching and ordering | Implemented | AssessmentQuestion; AssessmentCard | Matching and ordering, with synthetic evaluator tests | Integration PR #8 |
+| MG-030 | P8 | Implement reviewed quiz feedback, retry and review sessions | Partial | AssessmentCard; CONTENT_POLICY | Feedback and retry implemented; reviewed items and review sessions pending | Integration PR #8 |
 | MG-031 | P8 | Track personal goals and activity completion independently | Verified | GuideModel; HomeScreen | Navigation and restart suites | Baseline / see below |
 | MG-032 | P9 | Use accessible, short activities and local child-friendly learning | Partial | HomeScreen; privacy | Existing local activity UI | Baseline / see below |
 | MG-033 | P9 | Adopt age levels and optional local family profiles when approved | Missing | Content schema; settings | Pending family scope and tests | — |

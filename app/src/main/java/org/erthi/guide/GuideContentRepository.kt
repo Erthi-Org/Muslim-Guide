@@ -11,11 +11,17 @@ internal sealed interface LessonStep {
 
     data class Activity(override val id: String) : LessonStep
     data class Reading(override val id: String, val references: List<String>) : LessonStep
+    data class Assessment(override val id: String, val prerequisites: Set<String>) : LessonStep
 }
 
 internal class GuideContentRepository(assets: AssetManager) {
     private val activityData = assets.readJson("learning-activities.json")
     private val catalog = assets.readJson("lesson-paths.json")
+    private val assessmentData = assets.readJson("lesson-assessments.json").let { catalog ->
+        require(catalog.getInt("schema") == 1)
+        val entries = catalog.getJSONArray("entries")
+        List(entries.length(), entries::getJSONObject).associateBy { it.getString("id") }
+    }
     val paths = catalog.getJSONObject("modules").let { modules ->
         modules.keys().asSequence().associateWith { moduleId ->
             val steps = modules.getJSONArray(moduleId)
@@ -27,6 +33,10 @@ internal class GuideContentRepository(assets: AssetManager) {
                     "reading" -> {
                         val references = step.getJSONArray("references")
                         LessonStep.Reading(id, List(references.length(), references::getString))
+                    }
+                    "assessment" -> {
+                        val prerequisites = step.getJSONArray("prerequisites")
+                        LessonStep.Assessment(id, List(prerequisites.length(), prerequisites::getString).toSet())
                     }
                     else -> error("Unknown lesson step type: $type")
                 }
@@ -52,6 +62,27 @@ internal class GuideContentRepository(assets: AssetManager) {
     }
 
     fun verses(references: List<String>): List<QuranVerse> = references.map(verses::getValue)
+
+    fun assessment(id: String, language: String): AssessmentQuestion {
+        val entry = assessmentData.getValue(id)
+        require(entry.getString("scholarlyReview") == "approved" && entry.getString("languageReview") == "approved")
+        val copy = entry.getJSONObject("content").let { it.optJSONObject(language) ?: it.getJSONObject("en") }
+        val labels = copy.getJSONObject("options")
+        val answers = entry.getJSONArray("correctAnswers")
+        val matching = copy.optJSONArray("matchingPrompts")
+        return AssessmentQuestion(
+            id = id,
+            type = AssessmentType.valueOf(entry.getString("type")),
+            prompt = copy.getString("prompt"),
+            options = labels.keys().asSequence().map { AnswerOption(it, labels.getString(it)) }.sortedBy { it.id }.toList(),
+            matchingPrompts = matching?.let { List(it.length(), it::getString) }.orEmpty(),
+            correctAnswers = List(answers.length(), answers::getString),
+            source = entry.getString("source")
+        )
+    }
+
+    fun assessmentLanguage(id: String, language: String): String =
+        if (assessmentData.getValue(id).getJSONObject("content").has(language)) language else "en"
 }
 
 private fun AssetManager.readJson(path: String): JSONObject =

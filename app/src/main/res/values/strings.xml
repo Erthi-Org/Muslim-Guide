@@ -113,4 +113,9 @@
  <string name="pack_remove">إزالة الحزمة</string>
  <string name="pack_remove_confirm">إزالة الحزمة %1$s من هذا الجهاز؟</string>
  <string name="pack_removed">تمت إزالة الحزمة.</string>
+ <string name="assessment_check">تحقّق من الإجابة</string>
+ <string name="assessment_correct">إجابة صحيحة.</string>
+ <string name="assessment_incorrect">راجع إجابتك وحاول مرة أخرى.</string>
+ <string name="assessment_passed">أكملت هذا الاختبار.</string>
+ <string name="assessment_prerequisites">أكمل الخطوات المطلوبة أولًا.</string>
 </resources>

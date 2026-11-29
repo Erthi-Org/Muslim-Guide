@@ -113,4 +113,9 @@
  <string name="pack_remove">پیک ہٹائیں</string>
  <string name="pack_remove_confirm">کیا اس آلے سے پیک %1$s ہٹائیں؟</string>
  <string name="pack_removed">پیک ہٹا دیا گیا۔</string>
+ <string name="assessment_check">جواب چیک کریں</string>
+ <string name="assessment_correct">درست جواب۔</string>
+ <string name="assessment_incorrect">اپنے جواب پر غور کریں اور دوبارہ کوشش کریں۔</string>
+ <string name="assessment_passed">آپ یہ آزمائش مکمل کر چکے ہیں۔</string>
+ <string name="assessment_prerequisites">پہلے مطلوبہ مراحل مکمل کریں۔</string>
 </resources>

@@ -13,6 +13,7 @@ internal data class LearningProgress(
     val finishedGoals: Set<String> = emptySet(),
     val completedActivities: Set<String> = emptySet(),
     val completedReadings: Set<String> = emptySet(),
+    val passedAssessments: Set<String> = emptySet(),
     val bookmarks: Set<String> = emptySet(),
     val positions: Map<String, String> = emptyMap()
 ) {
@@ -23,6 +24,7 @@ internal data class LearningProgress(
         .put("finishedGoals", JSONArray(finishedGoals.sorted()))
         .put("completedActivities", JSONArray(completedActivities.sorted()))
         .put("completedReadings", JSONArray(completedReadings.sorted()))
+        .put("passedAssessments", JSONArray(passedAssessments.sorted()))
         .put("bookmarks", JSONArray(bookmarks.sorted()))
         .put("positions", JSONObject(positions.toSortedMap()))
         .toString(2)
@@ -42,6 +44,7 @@ internal data class LearningProgress(
                 "finishedGoals" to paths.keys,
                 "completedActivities" to activities,
                 "completedReadings" to readings.map { it.id }.toSet(),
+                "passedAssessments" to steps.filterIsInstance<LessonStep.Assessment>().map { it.id }.toSet(),
                 "bookmarks" to readings.flatMap { it.references }.toSet()
             )
             JsonReader(StringReader(text)).use { input ->
@@ -92,6 +95,7 @@ internal data class LearningProgress(
                 finishedGoals = finishedGoals,
                 completedActivities = fields.getValue("completedActivities"),
                 completedReadings = fields.getValue("completedReadings"),
+                passedAssessments = fields["passedAssessments"].orEmpty(),
                 bookmarks = fields.getValue("bookmarks"),
                 positions = positions
             )
@@ -111,6 +115,7 @@ internal class LearningProgressStore(private val preferences: SharedPreferences)
             finishedGoals = ids("finished"),
             completedActivities = ids("completed-activities"),
             completedReadings = ids("read-steps"),
+            passedAssessments = ids("passed-assessments"),
             bookmarks = ids("bookmarks"),
             positions = positions
         )
@@ -123,6 +128,7 @@ internal class LearningProgressStore(private val preferences: SharedPreferences)
             .putStringSet("finished", progress.finishedGoals)
             .putStringSet("completed-activities", progress.completedActivities)
             .putStringSet("read-steps", progress.completedReadings)
+            .putStringSet("passed-assessments", progress.passedAssessments)
             .putStringSet("bookmarks", progress.bookmarks)
         for (moduleId in moduleIds) {
             update.putString("lesson-position:$moduleId", progress.positions[moduleId])

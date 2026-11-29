@@ -21,6 +21,8 @@ class LearningProgressTest {
             positions = mapOf("prayer" to "prayer:read:2:43")
         )
         assertEquals(progress, LearningProgress.fromBackup(progress.toBackup(), paths))
+        val older = org.json.JSONObject(progress.toBackup()).apply { remove("passedAssessments") }
+        assertEquals(progress, LearningProgress.fromBackup(older.toString(), paths))
     }
 
     @Test fun rejectsUnknownVersionsForeignIdsDuplicatesAndTrailingInput() {

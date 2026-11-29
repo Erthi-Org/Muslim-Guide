@@ -113,4 +113,9 @@
  <string name="pack_remove">Hapus paket</string>
  <string name="pack_remove_confirm">Hapus paket %1$s dari perangkat ini?</string>
  <string name="pack_removed">Paket dihapus.</string>
+ <string name="assessment_check">Periksa jawaban</string>
+ <string name="assessment_correct">Jawaban benar.</string>
+ <string name="assessment_incorrect">Periksa jawabanmu dan coba lagi.</string>
+ <string name="assessment_passed">Kamu sudah lulus kuis ini.</string>
+ <string name="assessment_prerequisites">Selesaikan langkah yang diperlukan terlebih dahulu.</string>
 </resources>

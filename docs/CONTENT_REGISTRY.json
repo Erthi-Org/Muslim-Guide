@@ -35,6 +35,14 @@
       "version": "Approved archive digest registry schema 1",
       "sha256": "4dc70167ebc411b6473bc25bb65393fa1b067a7f2d0b579e7202c0225f41b7af",
       "review_status": "pending"
+    },
+    {
+      "path": "app/src/main/assets/lesson-assessments.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Assessment catalog schema 1",
+      "sha256": "0ed419d99887f7fdda46ca679d71c606bbaf90dc332535497e42ee3ff620ef4b",
+      "review_status": "pending"
     }
   ]
 }

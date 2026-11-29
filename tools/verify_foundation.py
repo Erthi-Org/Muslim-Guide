@@ -68,7 +68,40 @@ records = [
 ]
 verses = {f'{surah}:{ayah}' for surah, ayah, text in records if text}
 assert len(verses) == len(records) == 16
+assessment_catalog = json.loads((assets / 'lesson-assessments.json').read_text())
+assert assessment_catalog['schema'] == 1
+assessment_ids = set()
+for entry in assessment_catalog['entries']:
+ kind = entry['type']
+ assert kind in {'Choice', 'TrueFalse', 'Matching', 'Ordering'}
+ assert entry['id'] not in assessment_ids
+ assessment_ids.add(entry['id'])
+ assert entry['scholarlyReview'] == entry['languageReview'] == 'approved'
+ assert all(isinstance(entry[field], str) and entry[field].strip()
+            for field in ('source', 'license', 'reviewReference'))
+ assert {'ar', 'en'} <= entry['content'].keys()
+ correct = entry['correctAnswers']
+ assert len(set(correct)) == len(correct)
+ canonical_options = None
+ for translation in entry['content'].values():
+  assert translation['prompt'].strip()
+  options = translation['options']
+  assert 2 <= len(options) <= 10 and all(key.strip() and value.strip() for key, value in options.items())
+  if canonical_options is None:
+   canonical_options = options.keys()
+  assert canonical_options == options.keys()
+  assert set(correct) <= options.keys()
+  if kind == 'TrueFalse':
+   assert set(options) == {'true', 'false'}
+  if kind == 'Matching':
+   matching = translation['matchingPrompts']
+   assert 2 <= len(matching) == len(correct) <= len(options)
+   assert all(value.strip() for value in matching)
+  else:
+   assert not translation.get('matchingPrompts')
+   assert len(correct) == (len(options) if kind == 'Ordering' else 1)
 all_references = []
+linked_assessments = set()
 for module_id, steps in catalog['modules'].items():
     assert len(steps) > 1, module_id
     ids = [step['id'] for step in steps]
@@ -76,12 +109,19 @@ for module_id, steps in catalog['modules'].items():
     assert {step['id'] for step in steps if step['type'] == 'activity'} == {
         f'{module_id}:{index}' for index in range(len(activities[module_id]))
     }, module_id
-    for step in steps:
-        assert step['type'] in {'activity', 'reading'}, step
+    for index, step in enumerate(steps):
+        assert step['type'] in {'activity', 'reading', 'assessment'}, step
         if step['type'] == 'reading':
             references = step['references']
             assert references and step['id'] == f"{module_id}:read:{references[0]}", step
             all_references.extend(references)
+        if step['type'] == 'assessment':
+            assert step['id'].startswith(f'{module_id}:quiz:')
+            assert step['id'] in assessment_ids and step['id'] not in linked_assessments
+            assert set(step['prerequisites']) <= set(ids[:index])
+            assert len(set(step['prerequisites'])) == len(step['prerequisites'])
+            linked_assessments.add(step['id'])
+assert linked_assessments == assessment_ids
 assert set(all_references) == verses and len(all_references) == len(verses)
 print('Lesson schema, stable activity IDs and exact Quran reference coverage: PASS')
 

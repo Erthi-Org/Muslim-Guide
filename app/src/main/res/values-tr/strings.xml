@@ -113,4 +113,9 @@
  <string name="pack_remove">Paketi kaldır</string>
  <string name="pack_remove_confirm">%1$s paketi bu cihazdan kaldırılsın mı?</string>
  <string name="pack_removed">Paket kaldırıldı.</string>
+ <string name="assessment_check">Yanıtı kontrol et</string>
+ <string name="assessment_correct">Doğru yanıt.</string>
+ <string name="assessment_incorrect">Yanıtını gözden geçirip tekrar dene.</string>
+ <string name="assessment_passed">Bu testi geçtin.</string>
+ <string name="assessment_prerequisites">Önce gerekli adımları tamamla.</string>
 </resources>

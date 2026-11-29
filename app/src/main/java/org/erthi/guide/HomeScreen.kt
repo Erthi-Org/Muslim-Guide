@@ -96,9 +96,14 @@ class GuideModel(app: Application) : AndroidViewModel(app) {
         replaceProgress(progress.copy(bookmarks = progress.bookmarks.toggled(reference)))
     }
 
+    internal fun markAssessmentPassed(step: LessonStep.Assessment) {
+        replaceProgress(progress.copy(passedAssessments = progress.passedAssessments + step.id))
+    }
+
     internal fun isCompleted(step: LessonStep): Boolean = when (step) {
         is LessonStep.Activity -> step.id in completedActivities
         is LessonStep.Reading -> step.id in readSteps
+        is LessonStep.Assessment -> step.id in progress.passedAssessments
     }
 
     fun toggleActivity(id: String) {
@@ -267,6 +272,19 @@ fun HomeScreen(
                                 QuranReading(detail.id, model.content.verses(step.references), model)
                                 CompletionCheckbox(R.string.reading_finished, model.isCompleted(step)) {
                                     model.toggleReading(step)
+                                }
+                            }
+                            is LessonStep.Assessment -> {
+                                if (path.any { it.id in step.prerequisites && !model.isCompleted(it) }) {
+                                    Text(stringResource(R.string.assessment_prerequisites))
+                                } else {
+                                    AssessmentCard(
+                                        question = model.content.assessment(step.id, language),
+                                        englishFallback = language != "en" &&
+                                            model.content.assessmentLanguage(step.id, language) == "en",
+                                        passed = model.isCompleted(step),
+                                        onPass = { model.markAssessmentPassed(step) }
+                                    )
                                 }
                             }
                         }

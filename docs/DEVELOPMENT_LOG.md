@@ -35,3 +35,8 @@
 
 - Added a local picker and supplementary resource library for trusted ZIP packs. Format validation includes version, compatibility, module coverage, file digests, license and review reference. Whole-archive digests must appear in the application registry.
 - The verifier bounds archive and entry sizes, and atomic storage preserves existing packs when rejected updates fail validation. Installation, upgrade and removal have nonreligious Android test fixtures. The bundled approval list is empty while content review is pending.
+
+## Assessment engine
+
+- Added assessment IDs and prerequisites in lesson paths, editable answer choices, retry and feedback, and durable passed state independent of readings, activities and goals.
+- Choice, true/false, matching and ordering use a single evaluator and an offline Compose entry point. The catalog permits only approved referenced entries, and currently contains zero questions. Tests use synthetic prompts.
