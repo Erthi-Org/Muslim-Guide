@@ -1,5 +1,9 @@
 # Development log
 
+## 1.0 owner acceptance handoff
+
+The [final acceptance worksheet](https://github.com/Erthi-Org/Muslim-Guide/blob/work/release-readiness/docs/review/V1_FINAL_ACCEPTANCE.md) binds the existing internal APK and review archives to the owner decisions, physical-device journey, and release signing sequence. The executable source and the 89-row evidence matrix retain their verified baseline. No human gates changed.
+
 ## 1.0 stabilization and scope freeze
 
 The owner froze functional expansion and requested the first-release acceptance package. The [1.0 scope](V1_RELEASE_SCOPE.md) inventories the current workflows, pending content, deferred features, required device evidence, candidate signing and Play checklist. The assessment fixtures stay inside instrumentation, and the existing production packaging gate stays active. The 89-row matrix retains its original scope and acceptance decisions.

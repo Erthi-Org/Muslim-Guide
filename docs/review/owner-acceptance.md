@@ -1,5 +1,7 @@
 # قرارات القبول والإصدار | Owner acceptance and release decisions
 
+راجع [ملف القبول النهائي لإصدار 1.0](https://github.com/Erthi-Org/Muslim-Guide/blob/work/release-readiness/docs/review/V1_FINAL_ACCEPTANCE.md) للاختبارات على الأجهزة وقرارات النشر ذات الأولوية.
+
 استخدم معرّف النسخة المختبرة وبصمات SHA-256 داخل الحزمة نفسها. سجّل القرار ودور المراجع والتاريخ والأثر والمرجع في نموذج القبول الخاص. نتيجة الهندسة وقبول المحتوى والحقوق والإتاحة والتوزيع قرارات مستقلة.
 
 Use the tested revision and SHA-256 manifest from this archive. Record the decision, reviewer role, date, impact and evidence in the private acceptance form. Engineering results, content, rights, accessibility and distribution each have their own acceptance criteria.
