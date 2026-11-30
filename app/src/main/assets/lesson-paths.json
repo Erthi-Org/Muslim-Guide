@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "modules": {
+    "child": [
+      {
+        "id": "child:0",
+        "type": "activity"
+      },
+      {
+        "id": "child:read:31:13",
+        "type": "reading",
+        "references": [
+          "31:13"
+        ]
+      },
+      {
+        "id": "child:1",
+        "type": "activity"
+      }
+    ],
+    "prayer": [
+      {
+        "id": "prayer:0",
+        "type": "activity"
+      },
+      {
+        "id": "prayer:read:2:43",
+        "type": "reading",
+        "references": [
+          "2:43"
+        ]
+      },
+      {
+        "id": "prayer:1",
+        "type": "activity"
+      }
+    ],
+    "hisn": [
+      {
+        "id": "hisn:0",
+        "type": "activity"
+      },
+      {
+        "id": "hisn:read:13:28",
+        "type": "reading",
+        "references": [
+          "13:28"
+        ]
+      },
+      {
+        "id": "hisn:1",
+        "type": "activity"
+      }
+    ],
+    "prophets": [
+      {
+        "id": "prophets:0",
+        "type": "activity"
+      },
+      {
+        "id": "prophets:read:12:111",
+        "type": "reading",
+        "references": [
+          "12:111"
+        ]
+      },
+      {
+        "id": "prophets:1",
+        "type": "activity"
+      }
+    ],
+    "manners": [
+      {
+        "id": "manners:0",
+        "type": "activity"
+      },
+      {
+        "id": "manners:read:49:11",
+        "type": "reading",
+        "references": [
+          "49:11"
+        ]
+      },
+      {
+        "id": "manners:1",
+        "type": "activity"
+      }
+    ],
+    "creed": [
+      {
+        "id": "creed:0",
+        "type": "activity"
+      },
+      {
+        "id": "creed:read:112:1",
+        "type": "reading",
+        "references": [
+          "112:1",
+          "112:2",
+          "112:3",
+          "112:4"
+        ]
+      },
+      {
+        "id": "creed:1",
+        "type": "activity"
+      }
+    ],
+    "seerah": [
+      {
+        "id": "seerah:0",
+        "type": "activity"
+      },
+      {
+        "id": "seerah:read:33:21",
+        "type": "reading",
+        "references": [
+          "33:21"
+        ]
+      },
+      {
+        "id": "seerah:1",
+        "type": "activity"
+      }
+    ],
+    "supplications": [
+      {
+        "id": "supplications:0",
+        "type": "activity"
+      },
+      {
+        "id": "supplications:read:2:201",
+        "type": "reading",
+        "references": [
+          "2:201"
+        ]
+      },
+      {
+        "id": "supplications:read:7:23",
+        "type": "reading",
+        "references": [
+          "7:23"
+        ]
+      },
+      {
+        "id": "supplications:read:14:40",
+        "type": "reading",
+        "references": [
+          "14:40"
+        ]
+      },
+      {
+        "id": "supplications:1",
+        "type": "activity"
+      }
+    ],
+    "zakat": [
+      {
+        "id": "zakat:0",
+        "type": "activity"
+      },
+      {
+        "id": "zakat:read:2:110",
+        "type": "reading",
+        "references": [
+          "2:110"
+        ]
+      },
+      {
+        "id": "zakat:1",
+        "type": "activity"
+      }
+    ],
+    "fasting": [
+      {
+        "id": "fasting:0",
+        "type": "activity"
+      },
+      {
+        "id": "fasting:read:2:183",
+        "type": "reading",
+        "references": [
+          "2:183"
+        ]
+      },
+      {
+        "id": "fasting:1",
+        "type": "activity"
+      }
+    ],
+    "hajj": [
+      {
+        "id": "hajj:0",
+        "type": "activity"
+      },
+      {
+        "id": "hajj:read:22:27",
+        "type": "reading",
+        "references": [
+          "22:27"
+        ]
+      },
+      {
+        "id": "hajj:1",
+        "type": "activity"
+      }
+    ]
+  }
+}

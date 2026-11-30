@@ -10,7 +10,44 @@
       "license": "CC BY 3.0; Tanzil verbatim redistribution terms and notice",
       "version": "Uthmani 1.1; 16 verbatim verses across 11 modules",
       "sha256": "08f04afce3d58d22f7e487a7cb2f7c75bb3e20ec43d29164bb70079f0cdf0fd5",
-      "review_status": "pending"
+      "review_status": "pending",
+      "last_content_change": "2026-11-09"
+    },
+    {
+      "path": "app/src/main/assets/learning-activities.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Original bilingual alpha prompts",
+      "sha256": "5e2a37672196bfdaa884a05cd02a450ecef23a485e38736d6e706ad792eab44c",
+      "review_status": "pending",
+      "last_content_change": "2026-11-09"
+    },
+    {
+      "path": "app/src/main/assets/lesson-paths.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Lesson path schema 1",
+      "sha256": "a28b87c5c262951db9bb0fded88158080cd371a78a0594a4b90e800ac1273fd2",
+      "review_status": "pending",
+      "last_content_change": "2026-11-29"
+    },
+    {
+      "path": "app/src/main/assets/approved-content-packs.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Approved archive digest registry schema 1",
+      "sha256": "4dc70167ebc411b6473bc25bb65393fa1b067a7f2d0b579e7202c0225f41b7af",
+      "review_status": "pending",
+      "last_content_change": "2026-11-29"
+    },
+    {
+      "path": "app/src/main/assets/lesson-assessments.json",
+      "source": "Erthi project",
+      "license": "Apache-2.0",
+      "version": "Assessment catalog schema 1",
+      "sha256": "0ed419d99887f7fdda46ca679d71c606bbaf90dc332535497e42ee3ff620ef4b",
+      "review_status": "pending",
+      "last_content_change": "2026-11-29"
     }
   ]
 }

@@ -2,9 +2,12 @@ package org.erthi.guide
 
 import android.app.Application
 import android.os.Bundle
+import android.view.Window
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.core.content.edit
+import androidx.core.view.WindowCompat
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.selection.toggleable
@@ -20,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -36,45 +40,81 @@ class AppearanceModel(app: Application) : AndroidViewModel(app) {
         private set
     var contrast by mutableStateOf(prefs.getBoolean("contrast", false))
         private set
-    fun appearance(value: String) { appearance = value; prefs.edit().putString("mode", value).apply() }
-    fun contrast(value: Boolean) { contrast = value; prefs.edit().putBoolean("contrast", value).apply() }
+    fun appearance(value: String) {
+        appearance = value
+        prefs.edit { putString("mode", value) }
+    }
+
+    fun contrast(value: Boolean) {
+        contrast = value
+        prefs.edit { putBoolean("contrast", value) }
+    }
 }
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { ErthiApp() }
+        setContent { ErthiApp(window) }
     }
 }
 
-@Composable fun ErthiApp(appearance: AppearanceModel = viewModel()) {
+@Composable
+private fun ErthiApp(window: Window, appearance: AppearanceModel = viewModel(), guide: GuideModel = viewModel()) {
     val dark = when (appearance.appearance) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
+    val view = LocalView.current
+    SideEffect {
+        val systemBars = WindowCompat.getInsetsController(window, view)
+        systemBars.isAppearanceLightStatusBars = !dark
+        systemBars.isAppearanceLightNavigationBars = !dark
+    }
+    val contrasted = remember(dark, appearance.contrast) { guideColorScheme(dark, appearance.contrast) }
+    MaterialTheme(colorScheme = contrasted) { Surface(Modifier.fillMaxSize()) {
+        val nav = rememberNavController()
+        NavHost(nav, startDestination = "home") {
+            composable("home") {
+                HomeScreen(
+                    onSettings = { nav.navigate("settings") },
+                    onLearningData = { nav.navigate("learning-data") },
+                    onContentPacks = { nav.navigate("content-packs") },
+                    model = guide
+                )
+            }
+            composable("content-packs") { ContentPacksScreen(guide) { nav.popBackStack() } }
+            composable("learning-data") { LearningDataScreen(guide) { nav.popBackStack() } }
+            composable("settings") {
+                SettingsScreen(appearance, back = { nav.popBackStack() },
+                    openInfo = { nav.navigate("information/${it.name}") })
+            }
+            for (info in GuideInformation.entries) {
+                composable("information/${info.name}") {
+                    GuideInformationScreen(info) { nav.popBackStack() }
+                }
+            }
+        }
+    } }
+}
+
+internal fun guideColorScheme(dark: Boolean, highContrast: Boolean): ColorScheme {
     val colors = if (dark) darkColorScheme(
         primary = Color(0xFFE8CE88), onPrimary = Color(0xFF241B04), background = Color(0xFF0B1526),
         surface = Color(0xFF111E33), onSurface = Color(0xFFF6F3EA), onBackground = Color(0xFFF6F3EA),
         secondary = Color(0xFF78DDD0), surfaceVariant = Color(0xFF25334B), onSurfaceVariant = Color(0xFFF1EBDD)
     ) else lightColorScheme(primary = Color(0xFF69500C), background = Color(0xFFFAF7EF), surface = Color(0xFFFAF7EF),
         onSurface = Color(0xFF111827), onBackground = Color(0xFF111827), secondary = Color(0xFF006A61))
-    val contrasted = if (!appearance.contrast) colors else colors.copy(
+    return if (!highContrast) colors else colors.copy(
         background = if (dark) Color.Black else Color.White,
         surface = if (dark) Color.Black else Color.White,
         onBackground = if (dark) Color.White else Color.Black,
         onSurface = if (dark) Color.White else Color.Black,
         onSurfaceVariant = if (dark) Color.White else Color.Black,
         surfaceVariant = if (dark) Color.Black else Color.White)
-    MaterialTheme(colorScheme = contrasted) { Surface(Modifier.fillMaxSize()) {
-        val nav = rememberNavController()
-        NavHost(nav, startDestination = "home") {
-            composable("home") { HomeScreen(onSettings = { nav.navigate("settings") }) }
-            composable("settings") { SettingsScreen(appearance, { nav.popBackStack() }) }
-        }
-    } }
 }
 
 @Composable fun PageTitle(text: String) { Text(text, style = MaterialTheme.typography.headlineMedium,
     modifier = Modifier.semantics { heading() }.padding(vertical = 8.dp)) }
 
-@Composable fun SettingsScreen(model: AppearanceModel, back: () -> Unit) {
+@Composable
+internal fun SettingsScreen(model: AppearanceModel, back: () -> Unit, openInfo: (GuideInformation) -> Unit) {
     val localeNames = listOf("العربية", "English", "Français", "Türkçe", "اردو", "Bahasa Indonesia", "Deutsch", "Español")
     val localeCodes = listOf("ar", "en", "fr", "tr", "ur", "id", "de", "es")
     val chosen = AppCompatDelegate.getApplicationLocales().toLanguageTags().ifBlank {
@@ -110,6 +150,11 @@ class MainActivity : AppCompatActivity() {
             Text(stringResource(R.string.high_contrast), Modifier.weight(1f))
             Switch(checked = model.contrast, onCheckedChange = null)
         } }
+        items(GuideInformation.entries) { info ->
+            OutlinedButton(onClick = { openInfo(info) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(info.title))
+            }
+        }
         item { Text(stringResource(R.string.review_notice)); Spacer(Modifier.height(20.dp)) }
     }
 }

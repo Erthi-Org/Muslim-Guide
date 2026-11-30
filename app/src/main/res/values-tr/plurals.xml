@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <plurals name="unit_activities">
+  <item quantity="one">%1$d etkinlik</item>
+  <item quantity="other">%1$d etkinlik</item>
+ </plurals>
+ <plurals name="unit_verses">
+  <item quantity="one">%1$d ayet</item>
+  <item quantity="other">%1$d ayet</item>
+ </plurals>
+ <plurals name="goal_progress">
+  <item quantity="one">%2$d hedeften %1$d tamamlandı</item>
+  <item quantity="other">%2$d hedeften %1$d tamamlandı</item>
+ </plurals>
+</resources>

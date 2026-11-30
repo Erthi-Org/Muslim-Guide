@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <plurals name="unit_activities">
+  <item quantity="one">%1$d actividad</item>
+  <item quantity="many">%1$d actividades</item>
+  <item quantity="other">%1$d actividades</item>
+ </plurals>
+ <plurals name="unit_verses">
+  <item quantity="one">%1$d versículo</item>
+  <item quantity="many">%1$d versículos</item>
+  <item quantity="other">%1$d versículos</item>
+ </plurals>
+ <plurals name="goal_progress">
+  <item quantity="one">%1$d de %2$d objetivo completado</item>
+  <item quantity="many">%1$d de %2$d objetivos completados</item>
+  <item quantity="other">%1$d de %2$d objetivos completados</item>
+ </plurals>
+</resources>
